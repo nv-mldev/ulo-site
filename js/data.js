@@ -21,6 +21,8 @@ window.ULO = {
     tagline: "The bath, revisited.",          // PROVISIONAL: the one tagline setting, used in the hero, footer and page title
     line: "Bath care, with its rituals.",     // PROVISIONAL: short descriptive line under the tagline
     stock: "khaki",                           // the brand's own paper colour (hero, pilot card)
+    parent: "Radhu's",                        // parent company, shown in the footer
+    parentNote: "Supriya is starting Radhu's to bring her mother's ideas to life.",  // PLACEHOLDER wording from the founders
     proprietor: "Supriya AR",
     location: "Vellayani, Thiruvananthapuram, Kerala, India",
     email: "hello@ulobodycare.com",           // PLACEHOLDER: mailbox not confirmed
