@@ -1,0 +1,6 @@
+.DS_Store
+_screens/
+_test/
+DESIGN.md
+.venv/
+__pycache__/
