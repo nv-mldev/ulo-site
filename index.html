@@ -1,4 +1,63 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ULO</title>
-<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#8a8256;color:#1b1813;font:300 2.5rem/1 system-ui,sans-serif;letter-spacing:.5em}</style></head>
-<body><div>ULO</div></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ULO — The bath, revisited.</title>
+<meta name="description" content="The bath, revisited. Bath care with its rituals: what to use, how to use it, and in its right order.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#8b8354">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ULO — The bath, revisited.">
+<meta property="og:description" content="Bath care, with its rituals. Not on sale yet: join the list.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Fonts: Jost (the wordmark's thin geometric capitals) and Spectral (reading).
+     Local-script names use the device's own Malayalam font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/ulo.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<p class="notice" id="notice"></p>
+
+<header class="top" id="top">
+  <a class="top__logo" href="#/" aria-label="ULO, home" data-logo="wordmark"></a>
+  <nav class="top__nav" aria-label="Main">
+    <a href="#/shop" data-nav="shop"><span class="nav-ring" aria-hidden="true"></span>Shop</a>
+    <a href="#/rituals" data-nav="rituals"><span class="nav-ring" aria-hidden="true"></span>Rituals</a>
+    <a href="#/story" data-nav="story"><span class="nav-ring" aria-hidden="true"></span>Our story</a>
+  </nav>
+  <a class="top__bath" href="#/bath" data-nav="bath">
+    <span class="bath-ring" aria-hidden="true"><span data-count>0</span></span>
+    <span class="top__bath-label" data-cartname>Your bath</span>
+    <span class="sr" data-count-sr>0 items</span>
+  </a>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot" id="foot"></footer>
+
+<!-- Phone navigation: four thumb targets, always visible. -->
+<nav class="tabs" aria-label="Main, bottom">
+  <a href="#/shop" data-nav="shop"><span class="tab-ico" data-ico="one" aria-hidden="true"></span>Shop</a>
+  <a href="#/rituals" data-nav="rituals"><span class="tab-ico" data-ico="two" aria-hidden="true"></span>Rituals</a>
+  <a href="#/story" data-nav="story"><span class="tab-ico" data-ico="three" aria-hidden="true"></span>Story</a>
+  <a href="#/bath" data-nav="bath"><span class="tab-ico tab-ico--count" aria-hidden="true"><span data-count>0</span></span><span data-cartname>Your bath</span></a>
+</nav>
+
+<div class="toast" role="status" aria-live="polite" id="toast"></div>
+
+<noscript><p style="padding:24px">This prototype needs JavaScript. ULO: the bath, revisited.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
