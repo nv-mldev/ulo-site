@@ -418,24 +418,24 @@ window.ULO = {
       "ULO began at home. When Supriya's daughter was treated for a deep vein thrombosis, the scrubs and soaps she had always used suddenly felt harsh on her skin. She went looking for what her grandmother had used: rice, coconut milk and a few plants from the yard, mixed fresh. She worked out the recipes for herself, batch by batch. Supriya watched, used them too, and decided they should not stay in one house.",
       "That home is in Kerala, in the south of India, where the bath was a ritual: coconut milk pressed that morning, rice ground at home, and a grandmother who knew the order of things. ULO is a small company run from Vellayani, Thiruvananthapuram, by Supriya AR.",
       "Our first collection is called Paal, the Malayalam word for milk, and coconut milk is in all six of its products: a wash, a cleansing oil, a weekly polish, and the bar and balms you use after the bath.",
-      "This is a company started by a woman, and we want to build it with women. As we grow, our plan is to make the products ourselves in Kerala, in our own licensed unit, and to train women from low-income households to run it. We are at the beginning of that, and we will report what we actually do here, not what we hope to do."
+      "This is a company started by a family. As we grow, our plan is to make the products ourselves in Kerala, in our own licensed unit, and to train women from low-income households to run it. We are at the beginning of that, and we will report what we actually do here, not what we hope to do."
     ],
     /* The team. PLACEHOLDER: names and roles to be confirmed by the founders.
        Add `photo: { src, alt }` to a member later; a ring is drawn when there is none. */
     team: {
       title: "The team",
-      note: "A small team, to begin with.",
+      note: "A family, to begin with.",
       members: [
-        { name: "Supriya AR", role: "Founder and proprietor" },
-        { name: "Apoorva",    role: "Team member" },
-        { name: "Nithin",     role: "Technology and smart manufacturing" }
+        { name: "Supriya AR", role: "Co-founder and proprietor" },
+        { name: "Apoorva",    role: "Co-founder" },
+        { name: "Nithin",     role: "Co-founder, technology and smart manufacturing" }
       ]
     },
     pull: "When we say ritual, we mean traditional plants and the knowledge of how to use them, brought into modern life.",
     teaserLabel: "Where it began",
     teaser: "ULO began at home, with a daughter whose skin could no longer take scrubs and soaps, and a grandmother's bath of rice, coconut milk and a few plants from the yard.",
     portrait: { src: "images/supriya.jpg", alt: "Supriya AR holding Maakri the cat", w: 900, h: 900,
-                caption: "Supriya AR, founder and proprietor, with Maakri." },
+                caption: "Supriya AR, co-founder and proprietor, with Maakri." },
     lead: { src: "images/coconut-milk.jpg", alt: "Hands cracking a coconut, milk pouring out", w: 1200, h: 800,
             caption: "Stock photograph by Roberto Muñoz." }
   },
