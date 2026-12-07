@@ -750,6 +750,14 @@
       '<blockquote class="pull">' + LOGO.mark("mark--ink") + "<p>" + esc(S.pull) + "</p></blockquote>" +
       '<div class="prose prose--story">' + ps.slice(3).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
       '<p><a class="more" href="#/rituals">See the rituals <span aria-hidden="true">→</span></a></p></div></div></article>';
+    var T = S.team;
+    if (T && T.members && T.members.length) {
+      html += '<section class="team wrap" aria-labelledby="team-h"><p class="label">' + esc(T.note || "") + '</p><h2 class="h-serif" id="team-h">' + esc(T.title) + '</h2><ul class="team__list">' +
+        T.members.map(function (m, i) {
+          var face = m.photo ? '<img class="team__face" src="' + esc(m.photo.src) + '" alt="' + esc(m.photo.alt || "") + '" loading="lazy">' : '<span class="team__ring" aria-hidden="true">' + (i + 1) + "</span>";
+          return '<li class="team__m">' + face + '<div><h3 class="team__name">' + esc(m.name) + '</h3><p class="team__role">' + esc(m.role || "") + "</p></div></li>";
+        }).join("") + "</ul></section>";
+    }
     return { title: S.title, html: html + pilotStrip() };
   };
 

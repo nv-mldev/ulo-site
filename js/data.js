@@ -420,6 +420,17 @@ window.ULO = {
       "Our first collection is called Paal, the Malayalam word for milk, and coconut milk is in all six of its products: a wash, a cleansing oil, a weekly polish, and the bar and balms you use after the bath.",
       "This is a company started by a woman, and we want to build it with women. As we grow, our plan is to make the products ourselves in Kerala, in our own licensed unit, and to train women from low-income households to run it. We are at the beginning of that, and we will report what we actually do here, not what we hope to do."
     ],
+    /* The team. PLACEHOLDER: names and roles to be confirmed by the founders.
+       Add `photo: { src, alt }` to a member later; a ring is drawn when there is none. */
+    team: {
+      title: "The team",
+      note: "A small team, to begin with.",
+      members: [
+        { name: "Supriya AR", role: "Founder and proprietor" },
+        { name: "Apoorva",    role: "Team member" },
+        { name: "Nithin",     role: "Technology and smart manufacturing" }
+      ]
+    },
     pull: "When we say ritual, we mean traditional plants and the knowledge of how to use them, brought into modern life.",
     teaserLabel: "Where it began",
     teaser: "ULO began at home, with a daughter whose skin could no longer take scrubs and soaps, and a grandmother's bath of rice, coconut milk and a few plants from the yard.",
