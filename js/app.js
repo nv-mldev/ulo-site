@@ -35,6 +35,9 @@
   function collectionLabel(c) { var i = (D.collections || []).indexOf(c); return "Collection " + words(i + 1); }
   function collectionPanel(c) {
     var n = D.products.filter(function (p) { return p.collection === c.id; }).length;
+    if (c.showTitle === false) {   // title block hidden in data.js: only the mark and the note
+      return '<section class="coll coll--plain" aria-label="' + esc(c.name) + '">' + LOGO.mark("mark--ink") + '<p class="coll__note">' + esc(c.note || "") + "</p></section>";
+    }
     return '<section class="coll" aria-labelledby="coll-' + c.id + '">' + LOGO.mark("mark--ink") +
       '<div class="coll__head"><p class="label">' + esc(collectionLabel(c)) + '</p><h2 class="coll__name" id="coll-' + c.id + '">' + esc(c.name) + "</h2>" +
       '<p class="coll__meta">' + [c.meaning ? "“" + esc(c.meaning) + "”" : "", esc(c.origin || ""), n + (n === 1 ? " product" : " products")].filter(Boolean).join(' <span aria-hidden="true">·</span> ') + "</p></div>" +

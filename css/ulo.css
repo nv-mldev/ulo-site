@@ -769,3 +769,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   .coll__note { grid-column: auto; font-size: 21px; }
   .coll .mark { height: 110px; }
 }
+
+/* collection with its title block hidden (showTitle: false): mark and note only */
+.coll.coll--plain { grid-template-columns: auto 1fr; align-items: center; }
+.coll.coll--plain .coll__note { grid-column: auto; }

@@ -61,7 +61,8 @@ window.ULO = {
       name: "Paal",
       meaning: "milk",
       origin: "Kerala, India",
-      note: "Our first collection: body care made with the nourishing goodness of coconut milk. Paal is the Malayalam word for milk. Two washes, a weekly polish, and a bar and two balms for after the bath."
+      showTitle: false,                       // false hides the big "Collection one / PAAL" title block; the note still shows
+      note: "Paal (Malayalam: പാൽ) is the Malayalam word for milk, for the coconut milk in our products."
     }
   ],
 
@@ -414,9 +415,11 @@ window.ULO = {
   story: {
     title: "Our story",
     paragraphs: [
-      "The bath used to be a ritual, not a rush: the right things, used in the right order. ULO is that bath, revisited.",
+      "ULO is a skincare brand started with the idea of bringing back bathing rituals, as a way of caring for yourself and reclaiming yourself.",
+      "Our founders grew up in Kerala, the land of Ayurveda, with its age-old wisdom: a place blessed with the herbs that grow on the monsoon-fed slopes of the Sahyadri, and with coconut in abundance. Out of these came bathing rituals that nourish the skin and also calm and centre the body. Through these rituals we aim to bring a person back to their core, their body, their ultimate home.",
+      "That is why we chose the name Ulo, the Igbo word for home: at Ulo, beauty feels at home. These rituals involve self-massage and touch, so the beauty they make is not merely skin deep; a few unhurried minutes of them can calm you and lift your mood. That is why we say: at Ulo, come home to your body.",
       "ULO began at home, out of necessity. When Supriya's daughter was diagnosed with a deep vein thrombosis and was under treatment, the scrubs and soaps she had always used suddenly became harsh on her skin. So she went looking for what her grandmother had traditionally used: rice, coconut milk and a few plants from the backyard, mixed fresh. She worked out the recipes for herself, batch by batch, and the gentle mixes suited her skin through her recovery. Supriya watched, used them too, and decided the knowledge should not stay in one house.",
-      "That home is in Kerala, in the south of India: the land of Ayurveda, where self-care is part of the culture and bathing was a ritual, not a rush. Coconut milk pressed that morning, rice ground at home, and a grandmother who knew the order of things. Kerala lies between the Arabian Sea and the Sahyadri mountains, whose slopes take the full force of the monsoon; in that warm, wet climate medicinal herbs grow in plenty, some of them found nowhere else. This led to the beginning of ULO, a small company run from Vellayani, Thiruvananthapuram, by Supriya AR.",
+      "In Kerala self-care is part of the culture, and bathing was a ritual, not a rush: coconut milk pressed that morning, rice ground at home, and a grandmother who knew the order of things. This led to the beginning of ULO, a small company run from Vellayani, Thiruvananthapuram, by Supriya AR.",
       "Our first collection is called Paal, from the Malayalam word for milk, because it is built around coconut milk, dried to a powder. Coconut milk is traditionally used in Kerala as a gentle cleanser, and it is moisturising and soothing on the skin. The collection has a wash, a cleansing oil, a weekly body polish you mix with water in place of soap, and the bar and balms you use after the bath to keep skin moisturised.",
       "We are transparent about where we buy our ingredients and what goes into each product. The full ingredient list is on every product page.",
       "ULO is started by a family, and we want to build it with women. Our aim is to make the products in Kerala, in our own licensed unit, and to train women from low-income households to run it. We are at the beginning of that, and we will report what we actually do here, not what we hope to do."
@@ -467,10 +470,10 @@ window.ULO = {
       {
         id: "home-trials",
         name: "Home trials",
-        note: "People are using the products at home and telling us what to change.",
+        note: "We are collecting feedback from the first set of our users.",
         notice: ["Not on sale yet. We are still trialling these at home.", "No payment is taken."],
-        bandTitle: "Not on sale yet",
-        bandText: "The products are still being trialled at home and have not been lab-tested. Leave your name and we will tell you when you can buy. No payment is taken.",
+        bandTitle: "We are at the home trial stage",
+        bandText: "The products are still being trialled at home and have not been lab-tested. Leave your name and contact details and we will inform you when they are ready. This is only a list: nothing is on sale and no payment is taken.",
         listTitle: "Tell me when it opens",
         listBody: "Nothing is for sale yet. We are a new company and the products are still being trialled at home; they have not been lab-tested. After the home trials comes a bench test, then a small pilot, then sale. We cannot yet say when. Leave your name and WhatsApp number and we will message you when you can buy.",
         done: "We will message {phone} when you can buy. Nothing has been charged, and nothing is on sale yet."
@@ -518,7 +521,7 @@ window.ULO = {
   },
 
   legal: {
-    disclaimer: "Our products are cosmetics. They clean, smooth and moisturise skin. They do not treat or cure any condition. All contain coconut. Full ingredient lists, including preservatives, are on each product page and printed on the pack.",
+    disclaimer: "Disclaimer: Our products are cosmetics. They clean, smooth and moisturise skin. They do not treat or cure any condition. All contain coconut. Full ingredient lists, including preservatives, are on each product page and printed on the pack.",
     photos: "Photographs by Roberto Muñoz and Polina Tankilevitch, via Pexels."
   }
 };
