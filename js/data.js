@@ -61,7 +61,7 @@ window.ULO = {
       name: "Paal",
       meaning: "milk",
       origin: "Kerala, India",
-      note: "Our first collection. Paal is the Malayalam word for milk, and coconut milk is in all six: two washes, a weekly polish, and a bar and two balms for after the bath."
+      note: "Our first collection: body care made with the nourishing goodness of coconut milk. Paal is the Malayalam word for milk. Two washes, a weekly polish, and a bar and two balms for after the bath."
     }
   ],
 
@@ -104,13 +104,13 @@ window.ULO = {
     { id: "euxyl",               name: "Euxyl PE 9010", detail: "preservative" },
     { id: "patchouli-oil",       name: "Patchouli essential oil", note: "The scent." },
     { id: "vitamin-e",           name: "Vitamin E" },
-    { id: "chamba-granules",     name: "Chamba rice granules", detail: "roasted", note: "Chamba red rice from a mill in Thrissur." },
+    { id: "chamba-granules",     name: "Chamba rice granules", detail: "roasted", note: "Chamba red rice from the paddy fields of Thrissur." },
     { id: "chamba-flour",        name: "Chamba rice flour", detail: "roasted" },
     { id: "bamboo-silica",       name: "Bamboo silica" },
     { id: "kaolin",              name: "Kaolin" },
     { id: "precipitated-silica", name: "Precipitated silica" },
     { id: "panthenol",           name: "DL-panthenol" },
-    { id: "jasmine-oil",         name: "Jasmine essential oil", note: "The scent. Mulla is the small Kerala jasmine that goes into a bride's hair." },
+    { id: "jasmine-oil",         name: "Jasmine essential oil", note: "The scent. Mulla is the small, intoxicatingly fragrant jasmine of Kerala, also worn as flowers in a bride's hair." },
     { id: "niacinamide",         name: "Niacinamide" },
     { id: "licorice",            name: "Licorice root extract" },
     { id: "squalane",            name: "Squalane" },
@@ -227,8 +227,8 @@ window.ULO = {
     {
       id: "chamba",
       name: "Chamba",
-      descriptor: "Coconut milk, rice and jasmine mask polish",
-      format: "Dry powder, mixed with water. Rinse-off.",
+      descriptor: "Coconut milk, rice and jasmine mask body polish",
+      format: "Dry powder, mixed with water before use. A soapless rinse-off body polish.",
       pack: "100 g sifter, with a desiccant packet",
       when: "weekly",
       scent: "jasmine",
@@ -237,11 +237,11 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "rust",
       art: "grain",
-      short: "Our signature. Coconut milk and roasted Chamba red rice, in a powder you mix with water into a paste. Spread it on, leave it, massage and rinse.",
+      short: "Our signature body polish, a tropical cousin of the ubtan. Roasted Chamba red rice from the paddy fields of Thrissur and dried coconut milk, in a powder you mix with water into a soft paste. Apply it to the body, leave it on for a few minutes, then massage and rinse: the rice polishes without scratching and cleanses as it goes, so no soap is needed. Try it once a week. Leaves skin smooth and polished.",
       steps: [
         { verb: "Shake",   text: "Shake the closed container. Pour 3 level tablespoons (30 g) into a dry bowl." },
         { verb: "Mix",     text: "Mix with 7 teaspoons (36 ml) of water." },
-        { verb: "Spread",  text: "Spread over damp skin with flat hands." },
+        { verb: "Apply",   text: "Apply over damp skin with flat hands." },
         { verb: "Leave",   text: "Leave 5–10 minutes. Do not let it dry." },
         { verb: "Massage", text: "Wet your hands and massage in slow circles for 1–2 minutes." },
         { verb: "Rinse",   text: "Rinse lukewarm." }
@@ -277,7 +277,7 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "kokum",
       art: "flower",
-      short: "A jasmine-scented bar of kokum butter and coconut oil that you glide over skin after the bath. Named for mulla, the Kerala jasmine.",
+      short: "A moisturising lotion in bar form, for after the bath. Kokum butter, coconut oil and dried coconut milk in a firm, dry-finish bar, without the mess of a liquid or cream lotion. Inspired by the after-bath oil rituals of Kerala homes. Named after mulla, the Kerala jasmine: the same scent as in Chamba, but lighter, so the two pair well.",
       steps: [
         { verb: "Pat",    text: "After the bath, pat skin almost dry." },
         { verb: "Glide",  text: "Glide the bar over arms and legs." },
@@ -382,7 +382,7 @@ window.ULO = {
       name: "The weekly polish",
       when: "Once a week",
       perWeek: 1,
-      intro: "A ritual, not a rush. Once a week, a paste of rice and coconut milk, left on, worked in and rinsed off.",
+      intro: "A ritual, not a rush. Once a week, a paste of rice and coconut milk, applied, left on, massaged in and rinsed off. No soap needed.",
       need: "A dry bowl, a spoon and water.",
       products: ["chamba"],
       then: "after-the-bath"
@@ -392,7 +392,7 @@ window.ULO = {
       name: "After the bath",
       when: "After every bath",
       perWeek: 7,
-      intro: "Inspired by the after-bath oil ritual. A scented bar, an unscented balm, or a cardamom balm for colder weather. It follows the daily wash or the weekly polish.",
+      intro: "Inspired by the after-bath oil rituals of Kerala homes. A scented bar, an unscented balm, or a cardamom balm for colder weather. It follows the daily wash or the weekly polish.",
       products: ["mulla", "venna", "elam"],
       pick: "one"
     }
@@ -415,10 +415,11 @@ window.ULO = {
     title: "Our story",
     paragraphs: [
       "The bath used to be a ritual, not a rush: the right things, used in the right order. ULO is that bath, revisited.",
-      "ULO began at home. When Supriya's daughter was treated for a deep vein thrombosis, the scrubs and soaps she had always used suddenly felt harsh on her skin. She went looking for what her grandmother had used: rice, coconut milk and a few plants from the yard, mixed fresh. She worked out the recipes for herself, batch by batch. Supriya watched, used them too, and decided they should not stay in one house.",
-      "That home is in Kerala, in the south of India, where the bath was a ritual: coconut milk pressed that morning, rice ground at home, and a grandmother who knew the order of things. ULO is a small company run from Vellayani, Thiruvananthapuram, by Supriya AR.",
-      "Our first collection is called Paal, the Malayalam word for milk, and coconut milk is in all six of its products: a wash, a cleansing oil, a weekly polish, and the bar and balms you use after the bath.",
-      "This is a company started by a family. As we grow, our plan is to make the products ourselves in Kerala, in our own licensed unit, and to train women from low-income households to run it. We are at the beginning of that, and we will report what we actually do here, not what we hope to do."
+      "ULO began at home, out of necessity. When Supriya's daughter was diagnosed with a deep vein thrombosis and was under treatment, the scrubs and soaps she had always used suddenly became harsh on her skin. So she went looking for what her grandmother had traditionally used: rice, coconut milk and a few plants from the backyard, mixed fresh. She worked out the recipes for herself, batch by batch, and the gentle mixes suited her skin through her recovery. Supriya watched, used them too, and decided the knowledge should not stay in one house.",
+      "That home is in Kerala, in the south of India: the land of Ayurveda, where self-care is part of the culture and bathing was a ritual, not a rush. Coconut milk pressed that morning, rice ground at home, and a grandmother who knew the order of things. Kerala lies between the Arabian Sea and the Sahyadri mountains, whose slopes take the full force of the monsoon; in that warm, wet climate medicinal herbs grow in plenty, some of them found nowhere else. This led to the beginning of ULO, a small company run from Vellayani, Thiruvananthapuram, by Supriya AR.",
+      "Our first collection is called Paal, from the Malayalam word for milk, because it is built around coconut milk, dried to a powder. Coconut milk is traditionally used in Kerala as a gentle cleanser, and it is moisturising and soothing on the skin. The collection has a wash, a cleansing oil, a weekly body polish you mix with water in place of soap, and the bar and balms you use after the bath to keep skin moisturised.",
+      "We are transparent about where we buy our ingredients and what goes into each product. The full ingredient list is on every product page.",
+      "ULO is started by a family, and we want to build it with women. Our aim is to make the products in Kerala, in our own licensed unit, and to train women from low-income households to run it. We are at the beginning of that, and we will report what we actually do here, not what we hope to do."
     ],
     /* The team. PLACEHOLDER: names and roles to be confirmed by the founders.
        Add `photo: { src, alt }` to a member later; a ring is drawn when there is none. */
@@ -433,7 +434,7 @@ window.ULO = {
     },
     pull: "When we say ritual, we mean traditional plants and the knowledge of how to use them, brought into modern life.",
     teaserLabel: "Where it began",
-    teaser: "ULO began at home, with a daughter whose skin could no longer take scrubs and soaps, and a grandmother's bath of rice, coconut milk and a few plants from the yard.",
+    teaser: "ULO began at home, with a daughter whose skin could no longer take scrubs and soaps, and a grandmother's bath of rice, coconut milk and a few plants from the backyard.",
     portrait: { src: "images/supriya.jpg", alt: "Supriya AR holding Maakri the cat", w: 900, h: 900,
                 caption: "Supriya AR, co-founder and proprietor, with Maakri." },
     lead: { src: "images/coconut-milk.jpg", alt: "Hands cracking a coconut, milk pouring out", w: 1200, h: 800,
@@ -496,7 +497,7 @@ window.ULO = {
         cartCta: "Reserve in the pilot",
         priceNote: "Prices are confirmed when we message you.",
         listTitle: "Join the pilot",
-        listBody: "We are selling a small pilot batch. Leave your name and WhatsApp number and we will message you to confirm what you asked for. No payment is taken now.",
+        listBody: "We are a new company, and we are excited and curious to know what you think of our products. We are starting with a small pilot batch. Leave your name and WhatsApp number and we will message you when your products are ready, and we will be glad to hear how you find them. No payment is taken now.",
         done: "We will message {phone} about the pilot batch. Nothing has been charged."
       },
       {

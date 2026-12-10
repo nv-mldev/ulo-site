@@ -1,3 +1,0 @@
-- coconut-milk.jpg: Roberto Muñoz, Pexels (photo 13821842). Pexels licence.
-- chamba-rice.jpg: Polina Tankilevitch, Pexels (photo 4110253). Pexels licence.
-- supriya.jpg: own photo, Supriya AR.
