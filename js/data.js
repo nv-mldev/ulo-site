@@ -7,8 +7,8 @@
   The schema is documented in DESIGN.md.
 
   Values that are not decided are marked PLACEHOLDER. Search for that word.
-  Ingredient lists are names in descending order only: no quantities, no
-  percentages and no making steps belong anywhere in this file.
+  Only main ingredients appear here, by name: no full lists, quantities,
+  percentages or making steps belong anywhere in this file (it is public).
 */
 window.ULO = {
 
@@ -46,6 +46,7 @@ window.ULO = {
     butter:   "#e2d7ab",
     pod:      "#4f6843",
     sandal:   "#b58a5c",
+    gram:     "#5f7a3a",
     bark:     "#4a4433"
   },
 
@@ -79,57 +80,56 @@ window.ULO = {
     { id: "jasmine",   name: "Jasmine" },
     { id: "patchouli", name: "Patchouli" },
     { id: "cardamom",  name: "Cardamom" },
+    { id: "vanilla",   name: "Vanilla" },
     { id: "unscented", name: "Unscented" }
   ],
 
-  /* CATEGORIES (optional, unused). If products are ever grouped by kind,
-     list the kinds here and give products a `category`; the shop shows a
-     filter once two or more are in use. The logo's SKIN / SOUL / HOME is
-     the brand triad, not a product category. */
-  categories: [],
+  /* CATEGORIES: what the product is for, as on the pamphlet (body, face,
+     hair). The shop shows a filter once two or more are in use. */
+  categories: [
+    { id: "body", name: "Body" },
+    { id: "face", name: "Face" },
+    { id: "hair", name: "Hair" }
+  ],
 
   /* ------------------------------------------------------------------
-     INGREDIENTS: one entry per ingredient, shared by every product that
-     uses it. Only `id` and `name` are required. `detail` is a short
-     plain gloss shown beside the name; `note` is shown when a product
-     marks the ingredient as key.
+     INGREDIENTS: the main ingredients only, the ones the site shows with
+     a photograph. Full ingredient lists are NOT on the website: they are
+     printed on the pack (kept privately in ../full-ingredient-lists.md).
+     `id`*, `name`*; `local` is the Malayalam name; `note` is one or two
+     plain sentences (no claims); `photo` is { src, alt, w, h, credit, href }.
+     Order here is the order on the home page and the Ingredients page.
   ------------------------------------------------------------------ */
+  ingredientsIntro: "A few things from a Kerala house and garden. These are the ingredients each product is built around.",  // PROVISIONAL copy
   ingredients: [
-    { id: "coconut-milk-powder", name: "Coconut milk powder", note: "In every product of the Paal collection. Paal is the Malayalam word for milk." },
-    { id: "glycerin",            name: "Glycerin" },
-    { id: "sci",                 name: "SCI", detail: "sodium cocoyl isethionate" },
-    { id: "hibiscus",            name: "Hibiscus flower powder" },
-    { id: "rice-starch",         name: "Rice starch" },
-    { id: "grape-seed",          name: "Grape seed extract" },
-    { id: "green-tea",           name: "Green tea extract" },
-    { id: "euxyl",               name: "Euxyl PE 9010", detail: "preservative" },
-    { id: "patchouli-oil",       name: "Patchouli essential oil", note: "The scent." },
-    { id: "vitamin-e",           name: "Vitamin E" },
-    { id: "chamba-granules",     name: "Chamba rice granules", detail: "roasted", note: "Chamba red rice from the paddy fields of Thrissur." },
-    { id: "chamba-flour",        name: "Chamba rice flour", detail: "roasted" },
-    { id: "bamboo-silica",       name: "Bamboo silica" },
-    { id: "kaolin",              name: "Kaolin" },
-    { id: "precipitated-silica", name: "Precipitated silica" },
-    { id: "panthenol",           name: "DL-panthenol" },
-    { id: "jasmine-oil",         name: "Jasmine essential oil", note: "The scent. Mulla is the small, intoxicatingly fragrant jasmine of Kerala, also worn as flowers in a bride's hair." },
-    { id: "niacinamide",         name: "Niacinamide" },
-    { id: "licorice",            name: "Licorice root extract" },
-    { id: "squalane",            name: "Squalane" },
-    { id: "glycine",             name: "Glycine" },
-    { id: "allantoin",           name: "Allantoin" },
-    { id: "jojoba",              name: "Jojoba oil" },
-    { id: "aloe",                name: "Aloe vera powder" },
-    { id: "kokum-butter",        name: "Kokum butter" },
-    { id: "coconut-oil",         name: "Coconut oil" },
-    { id: "cct",                 name: "Caprylic/capric triglyceride" },
-    { id: "rice-bran-wax",       name: "Rice bran wax" },
-    { id: "isoamyl-laurate",     name: "Isoamyl laurate" },
-    { id: "beeswax",             name: "Beeswax" },
-    { id: "silica",              name: "Silica" },
-    { id: "sal-butter",          name: "Sal butter" },
-    { id: "cardamom-oil",        name: "Cardamom essential oil", note: "The scent." },
-    { id: "fractionated-coconut-oil", name: "Fractionated coconut oil" },
-    { id: "polysorbate-80",      name: "Polysorbate 80" }
+    { id: "coconut-milk", name: "Coconut milk", local: "തേങ്ങാപ്പാൽ",
+      note: "Our grandmothers scrubbed us clean with coconut milk. Ours is pressed from grated coconut and dried to a powder. Paal, the name of our first collection, is the Malayalam word for milk.",
+      photo: { src: "images/coconut-milk.jpg", alt: "Hands breaking a coconut, milk pouring out", w: 1200, h: 800,
+               credit: "Stock photograph by Roberto Muñoz, Pexels" } },
+    { id: "hibiscus", name: "Hibiscus", local: "ചെമ്പരത്തി",
+      note: "Every Kerala house had a hibiscus hedge, and its leaves and flowers were crushed in water into thaali, a soft, slippery wash. We use the flower, dried and ground to a powder.",
+      photo: { src: "images/hibiscus.jpg", alt: "A red hibiscus flower among green leaves", w: 1200, h: 857,
+               credit: "Krzysztof Ziarnek (Kenraiz), CC BY-SA 4.0, via Wikimedia Commons",
+               href: "https://commons.wikimedia.org/wiki/File:Hibiscus_rosa-sinensis_kz01.jpg" } },
+    { id: "chamba-rice", name: "Chamba red rice",
+      note: "Kerala's red parboiled chamba rice, roasted and milled to flour and soft granules.",
+      photo: { src: "images/chamba-rice.jpg", alt: "Red rice on a wooden spoon", w: 1200, h: 800,
+               credit: "Stock photograph by Polina Tankilevitch, Pexels" } },
+    { id: "green-gram", name: "Green gram", local: "ചെറുപയർ",
+      note: "Cherupayar podi, ground green gram, was the soap of the Kerala bathroom before soap.",
+      photo: { src: "images/green-gram.jpg", alt: "A heap of whole green gram", w: 1200, h: 800,
+               credit: "Sanjay Acharya, CC BY-SA 4.0, via Wikimedia Commons",
+               href: "https://commons.wikimedia.org/wiki/File:Green_Mung_Beans.jpg" } },
+    { id: "jasmine", name: "Jasmine", local: "മുല്ല",
+      note: "Jasmine, mulla, was strung fresh into Kerala hair every morning. It is the scent of Mulla and Chamba, as an essential oil.",
+      photo: { src: "images/jasmine.jpg", alt: "White jasmine flowers and buds on a green bush", w: 1200, h: 675,
+               credit: "Mokkie, CC BY-SA 3.0, via Wikimedia Commons",
+               href: "https://commons.wikimedia.org/wiki/File:Jasmine_(Jasminum_sambac).jpg" } },
+    { id: "kokum", name: "Kokum butter",
+      note: "The fat of a Western Ghats fruit tree, pressed from the seeds of the kokum fruit.",
+      photo: { src: "images/kokum.jpg", alt: "Dark red kokum fruits, some cut open, on a steel plate", w: 1200, h: 1034,
+               credit: "Kokum fruit. Phadke09, CC BY-SA 4.0, via Wikimedia Commons",
+               href: "https://commons.wikimedia.org/wiki/File:Garcinia_indica_fruit.jpg" } }
   ],
 
   /* ------------------------------------------------------------------
@@ -137,16 +137,14 @@ window.ULO = {
      shown on every product page and every ritual page.
   ------------------------------------------------------------------ */
   safety: {
-    title: "On every ULO product",
+    title: "For every ULO product",
     items: [
-      "External use only.",
-      "Patch-test on the inner forearm before first use.",
-      "Stop if irritation occurs.",
-      "Not for broken or irritated skin.",
-      "Contains coconut.",
-      "Body only, never face or scalp.",
-      "Keep away from children.",
-      "Store below 30 °C, out of sunlight."
+      "For external use only.",
+      "Patch-test on the inner arm 24 hours before first use.",
+      "Stop if the skin becomes red, itchy or irritated.",
+      "Use within 8 weeks of the date on the pack (Podi keeps longer if dry).",
+      "Store below 30 °C, out of direct sunlight.",
+      "Keep out of reach of children."
     ]
   },
 
@@ -154,207 +152,184 @@ window.ULO = {
      PRODUCTS
      `steps` is how the product is used. The ritual pages are built from
      these steps, so the how-to-use is written in one place only.
-     `ingredients` is the full list in descending order; an entry is an
-     ingredient id, or { id, key: true } to feature it above the list.
+     `main` lists the main ingredients (ids from `ingredients`) shown with
+     photos. Full lists are not on the website; they are on the pack.
   ------------------------------------------------------------------ */
   products: [
     {
       id: "chembarathi",
       name: "Chembarathi",
       local: "ചെമ്പരത്തി",
-      descriptor: "Coconut milk and hibiscus wash paste",
-      format: "Waterless glycerin paste. Rinse-off body wash.",
+      descriptor: "Hibiscus and coconut milk body wash",
+      format: "Water-free paste. Rinse-off body wash.",
       pack: "90 ml tube",
       when: "daily",
       scent: "patchouli",
+      category: "body",
       collection: "paal",
       status: "available",                    // "available" = can be added, "coming" = shown only
       price: null,                            // PLACEHOLDER
       stock: "hibiscus",
       art: "hibiscus",
-      short: "A daily body wash in a waterless paste, made with coconut milk and hibiscus. Add water in your palm and it lathers.",
+      short: "Every Kerala house had a hibiscus hedge, and its leaves and flowers were crushed in water into thaali, a soft, slippery wash. Chembarathi keeps that wash as a water-free paste with hibiscus flower and coconut milk, and a mild cleanser that lathers without stripping.",
       steps: [
-        { verb: "Squeeze", text: "Squeeze about a tablespoon (15 g) onto a dry palm." },
-        { verb: "Lather",  text: "Add a little water and massage over wet skin." },
-        { verb: "Leave",   text: "Leave the lather 30–60 seconds behind the ears and on the neck, chest and upper back." },
-        { verb: "Rinse",   text: "Rinse well." },
-        { verb: "Close",   text: "Close the cap at once." }
+        { verb: "Squeeze", text: "About a tablespoon into a dry palm." },
+        { verb: "Lather",  text: "Add a little water and work up." },
+        { verb: "Massage", text: "Massage over wet skin." },
+        { verb: "Rinse",   text: "Rinse well." }
       ],
-      ingredients: [
-        "glycerin", "sci", { id: "hibiscus", key: true }, { id: "coconut-milk-powder", key: true }, "rice-starch",
-        "grape-seed", "green-tea", "euxyl", { id: "patchouli-oil", key: true }, "vitamin-e"
-      ],
+      main: ["hibiscus", "coconut-milk"],
       cautions: [
-        "Keep the tube outside the shower, closed, cap up, away from light.",
-        "Use within 4 weeks of opening. Discard if it swells, smells sour or shows spots.",
-        "Keep out of the eyes. Rinse with water if it gets in.",
-        "May tint pale towels and grout. Rinse the floor.",
-        "May feel slightly warm on wet skin. That is the glycerin.",
-        "Contains patchouli essential oil."
+        "Avoid the eyes; rinse with water if it gets in.",
+        "Close the cap and keep the tube out of the shower.",
+        "May tint pale towels.",
+        "Contains coconut and patchouli essential oil."
       ]
     },
     {
-      id: "enna",
-      name: "Enna",
-      local: "എണ്ണ",
-      descriptor: "Coconut cleansing oil",
-      format: "Clear, waterless oil. Rinse-off body cleansing.",
-      pack: "90 ml tube",
+      id: "podi",
+      name: "Podi",
+      local: "പൊടി",
+      descriptor: "Green gram face wash powder",
+      format: "Dry powder, woken with water. Rinse-off wash for face and body.",
+      pack: "Jar",                            // PLACEHOLDER: size not given on the pamphlet
       when: "daily",
-      scent: "patchouli",
+      scent: "unscented",
+      category: "face",
       collection: "paal",
       status: "available",
       price: null,                            // PLACEHOLDER
-      stock: "oil",
-      art: "drop",
-      short: "A clear, waterless coconut oil for daily cleansing. Massage it on, add water until it turns milky, then rinse.",
+      stock: "gram",
+      art: "leaf",
+      short: "Cherupayar podi, ground green gram, was the soap of the Kerala bathroom before soap. Podi keeps green gram at its heart, so it never leaves skin dry, with a little mild cleanser for a light lather. It stays dry until you wake it with water.",
       steps: [
-        { verb: "Squeeze", text: "Squeeze a little into dry hands." },
-        { verb: "Massage", text: "Massage over dry or damp skin." },
-        { verb: "Add water", text: "Add water until it turns milky." },
-        { verb: "Rinse",   text: "Rinse." },
-        { verb: "Close",   text: "Close the cap at once." }
+        { verb: "Wet",     text: "One level teaspoon in a wet palm, with a teaspoon of water or rose water." },
+        { verb: "Lather",  text: "Work it into a lather." },
+        { verb: "Massage", text: "Massage for 30–60 seconds." },
+        { verb: "Rinse",   text: "Rinse." }
       ],
-      ingredients: [
-        { id: "fractionated-coconut-oil", key: true }, "polysorbate-80", "euxyl", { id: "patchouli-oil", key: true }, "vitamin-e"
-      ],
+      main: ["green-gram"],
       cautions: [
-        "Makes the shower floor very slippery. Rinse the floor and take care stepping out.",
-        "Keep out of the eyes. Rinse with water if it gets in.",
-        "Keep the tube closed and out of the shower. Discard if it turns cloudy or smells off.",
-        "Contains patchouli essential oil."
+        "A wash, not a mask: rinse it off.",
+        "Keep away from the eye area.",
+        "Dry spoon only; close the lid; keep the jar out of the bathroom."
       ]
-    },
-    {
-      id: "chamba",
-      name: "Chamba",
-      descriptor: "Coconut milk, rice and jasmine mask body polish",
-      format: "Dry powder, mixed with water before use. A soapless rinse-off body polish.",
-      pack: "100 g sifter, with a desiccant packet",
-      when: "weekly",
-      scent: "jasmine",
-      collection: "paal",
-      status: "available",
-      price: null,                            // PLACEHOLDER
-      stock: "rust",
-      art: "grain",
-      short: "Our signature body polish, a tropical cousin of the ubtan. Roasted Chamba red rice from the paddy fields of Thrissur and dried coconut milk, in a powder you mix with water into a soft paste. Apply it to the body, leave it on for a few minutes, then massage and rinse: the rice polishes without scratching and cleanses as it goes, so no soap is needed. Try it once a week. Leaves skin smooth and polished.",
-      steps: [
-        { verb: "Shake",   text: "Shake the closed container. Pour 3 level tablespoons (30 g) into a dry bowl." },
-        { verb: "Mix",     text: "Mix with 7 teaspoons (36 ml) of water." },
-        { verb: "Apply",   text: "Apply over damp skin with flat hands." },
-        { verb: "Leave",   text: "Leave 5–10 minutes. Do not let it dry." },
-        { verb: "Massage", text: "Wet your hands and massage in slow circles for 1–2 minutes." },
-        { verb: "Rinse",   text: "Rinse lukewarm." }
-      ],
-      ingredients: [
-        { id: "coconut-milk-powder", key: true }, { id: "chamba-granules", key: true }, "chamba-flour", "bamboo-silica", "kaolin",
-        "precipitated-silica", "panthenol", { id: "jasmine-oil", key: true }, "niacinamide", "licorice", "squalane", "glycine",
-        "euxyl", "allantoin", "jojoba", "vitamin-e", "aloe"
-      ],
-      cautions: [
-        "Once a week only.",
-        "Never on broken, sunburnt, freshly shaved or waxed skin.",
-        "Fine powder: do not inhale. Pour gently.",
-        "Leaves the floor slippery. Rinse the shower floor.",
-        "Keep it closed and dry. Never pour with wet hands.",
-        "Leave the desiccant packet in. It is not to be eaten or mixed in.",
-        "Contains jasmine essential oil."
-      ],
-      photo: { src: "images/chamba-rice.jpg", alt: "Red rice on a wooden spoon", w: 1200, h: 800,
-               caption: "Red rice. Stock photograph by Polina Tankilevitch, until we have our own." }
     },
     {
       id: "mulla",
       name: "Mulla",
       local: "മുല്ല",
-      descriptor: "Coconut milk and kokum lotion bar",
-      format: "Leave-on bar, made without water.",
-      pack: "About 45 g, wrapped in butter paper inside a jar",
-      when: "after",
+      descriptor: "Conditioning shampoo butter",
+      format: "Whipped, water-free shampoo butter. Rinse-off, for hair and scalp.",
+      pack: "Jar",                            // PLACEHOLDER: size not given on the pamphlet
       scent: "jasmine",
+      category: "hair",
       collection: "paal",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "kokum",
       art: "flower",
-      short: "A moisturising lotion in bar form, for after the bath. Kokum butter, coconut oil and dried coconut milk in a firm, dry-finish bar, without the mess of a liquid or cream lotion. Inspired by the after-bath oil rituals of Kerala homes. Named after mulla, the Kerala jasmine: the same scent as in Chamba, but lighter, so the two pair well.",
+      short: "Jasmine, mulla, was strung fresh into Kerala hair every morning. Mulla is a whipped, water-free shampoo butter that washes and conditions in one: a mild cleanser softened with kokum butter and coconut milk. Hair comes out clean and conditioned, not squeaky.",
       steps: [
-        { verb: "Pat",    text: "After the bath, pat skin almost dry." },
-        { verb: "Glide",  text: "Glide the bar over arms and legs." },
-        { verb: "Smooth", text: "Smooth in with the palms." },
-        { verb: "Keep",   text: "Keep it in its paper and jar, out of the bathroom and sun." }
+        { verb: "Scoop", text: "An almond-sized scoop, with dry fingers." },
+        { verb: "Rub",   text: "Rub it between wet palms." },
+        { verb: "Wash",  text: "Work it into wet hair and scalp." },
+        { verb: "Rinse", text: "Rinse well." }
       ],
-      ingredients: [
-        { id: "kokum-butter", key: true }, "coconut-oil", "cct", "rice-bran-wax", "squalane", "jojoba", "isoamyl-laurate",
-        { id: "coconut-milk-powder", key: true }, "rice-starch", "euxyl", { id: "jasmine-oil", key: true }, "vitamin-e"
-      ],
+      main: ["kokum", "coconut-milk", "jasmine"],
       cautions: [
-        "Keep off the back and chest.",
-        "Softens in heat: not in a car, the sun or a steamy bathroom.",
-        "Contains jasmine essential oil."
+        "Avoid the eyes; rinse with water if it gets in.",
+        "Keep water out of the jar.",
+        "Contains coconut and jasmine essential oil."
+      ]
+    },
+    {
+      id: "chamba",
+      name: "Chamba",
+      local: "ചമ്പ",
+      descriptor: "Coconut milk, red rice and jasmine mask polish",
+      format: "Dry powder, mixed with water before use. A rinse-off mask and body polish.",
+      pack: "100 g sifter, with a desiccant packet",
+      when: "weekly",
+      scent: "jasmine",
+      category: "body",
+      collection: "paal",
+      status: "available",
+      price: null,                            // PLACEHOLDER
+      stock: "rust",
+      art: "grain",
+      short: "Our grandmothers' coconut-milk scrub. Kerala's red parboiled chamba rice is roasted and milled to flour and soft granules, and blended with coconut milk. With water it turns milky: a mask first, then a gentle polish.",
+      steps: [
+        { verb: "Shake",   text: "Shake the closed container." },
+        { verb: "Mix",     text: "Mix 3 level tablespoons with 7 teaspoons of water." },
+        { verb: "Spread",  text: "Spread on damp skin." },
+        { verb: "Leave",   text: "Leave 5–10 minutes." },
+        { verb: "Massage", text: "Massage for 1–2 minutes." },
+        { verb: "Rinse",   text: "Rinse. Follow with Venna or Elam." }
+      ],
+      main: ["chamba-rice", "coconut-milk", "jasmine"],
+      cautions: [
+        "Not on broken, sunburnt, freshly shaved or waxed skin.",
+        "Pour, do not puff; avoid breathing in the powder.",
+        "Rinse the floor; it can be slippery.",
+        "Keep the bottle dry.",
+        "Contains coconut and jasmine essential oil."
       ]
     },
     {
       id: "venna",
       name: "Venna",
       local: "വെണ്ണ",
-      descriptor: "Coconut milk and kokum balm",
-      format: "Unscented leave-on balm with beeswax, made without water.",
+      descriptor: "Kokum and coconut milk body balm",
+      format: "Leave-on body balm, made without water. For all year.",
       pack: "About 45 g, in a jar",
       when: "after",
-      scent: "unscented",
+      scent: "vanilla",
+      category: "body",
       collection: "paal",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "butter",
       art: "wave",
-      short: "An unscented balm of kokum butter, with beeswax. Warm a little between your palms and smooth it over skin after the bath.",
+      short: "Venna is the soft white butter churned at home. Our balm is built on kokum, the fat of a Western Ghats fruit tree, and carried with coconut milk. It melts at skin warmth into a light film that holds in the moisture of the bath.",
       steps: [
-        { verb: "Pat",    text: "After the bath, pat skin almost dry." },
-        { verb: "Warm",   text: "Warm a little between dry palms." },
-        { verb: "Smooth", text: "Smooth over arms and legs." }
+        { verb: "Pat",   text: "After the bath, on almost-dry skin." },
+        { verb: "Warm",  text: "A little with dry fingers, warmed between the palms." },
+        { verb: "Press", text: "Press it on." }
       ],
-      ingredients: [
-        { id: "kokum-butter", key: true }, "cct", "coconut-oil", "squalane", "jojoba", { id: "beeswax", key: true },
-        { id: "coconut-milk-powder", key: true }, "silica", "euxyl", "vitamin-e"
-      ],
+      main: ["kokum", "coconut-milk"],
       cautions: [
-        "Contains beeswax, so it is not vegan. Unscented.",
-        "Keep off the back and chest.",
-        "Softens or melts in heat. It may turn grainy if it melts and resets, but is still safe to use.",
-        "Scoop with dry hands and keep water out of the jar."
+        "Keep water out of the jar.",
+        "Softens in heat; keep it cool.",
+        "Contains coconut, beeswax and vanilla essential oil."
       ]
     },
     {
       id: "elam",
       name: "Elam",
       local: "ഏലം",
-      descriptor: "Coconut milk and sal balm",
-      format: "Cardamom-scented leave-on balm, for colder weather.",
+      descriptor: "Sal butter and cardamom winter balm",
+      format: "Leave-on body balm, made without water. For colder weather.",
       pack: "About 45 g, in a jar",
       when: "after",
       scent: "cardamom",
+      category: "body",
       collection: "paal",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "pod",
       art: "seed",
-      short: "A cardamom-scented balm of sal butter, for colder weather. Warm a little between your palms and smooth it over skin after the bath.",
+      short: "Elam is cardamom, grown in the misty hills of Idukki. Venna's winter sister, Elam is made on sal butter, a softer Indian fat that stays easy to spread in the cold, with coconut milk and the warm, clean scent of cardamom.",
       steps: [
-        { verb: "Pat",    text: "After the bath, pat skin almost dry." },
-        { verb: "Warm",   text: "Warm a little between dry palms." },
-        { verb: "Smooth", text: "Smooth over arms and legs." }
+        { verb: "Pat",   text: "After the bath, on almost-dry skin." },
+        { verb: "Warm",  text: "A little, warmed between dry palms." },
+        { verb: "Press", text: "Press it over the skin." }
       ],
-      ingredients: [
-        { id: "sal-butter", key: true }, "cct", "coconut-oil", "squalane", "jojoba", { id: "coconut-milk-powder", key: true },
-        "rice-bran-wax", "silica", "euxyl", { id: "cardamom-oil", key: true }, "vitamin-e"
-      ],
+      main: ["coconut-milk"],
       cautions: [
-        "Melts sooner than Venna, so it is a cold-weather balm. It may turn grainy if it melts and resets, but is still safe.",
-        "Keep off the back and chest.",
-        "Scoop with dry hands and keep water out of the jar.",
-        "Contains cardamom essential oil."
+        "Keep water out of the jar.",
+        "Melts sooner than Venna in a warm room.",
+        "Contains coconut and cardamom essential oil."
       ]
     }
   ],
@@ -369,32 +344,31 @@ window.ULO = {
   ------------------------------------------------------------------ */
   rituals: [
     {
-      id: "daily-wash",
-      name: "The daily wash",
+      id: "cleanse",
+      name: "Cleanse",
       when: "Every day",
       perWeek: 7,
-      intro: "The everyday bath. A wash paste or a cleansing oil: choose the one that suits you.",
-      products: ["chembarathi", "enna"],
-      pick: "one",
-      then: "after-the-bath"
+      intro: "Let go. Chembarathi for the body, Podi for the face, Mulla for the hair.",
+      products: ["chembarathi", "podi", "mulla"],
+      then: "seal"
     },
     {
-      id: "weekly-polish",
-      name: "The weekly polish",
+      id: "polish",
+      name: "Polish",
       when: "Once a week",
       perWeek: 1,
-      intro: "A ritual, not a rush. Once a week, a paste of rice and coconut milk, applied, left on, massaged in and rinsed off. No soap needed.",
+      intro: "Renew. Chamba, once a week: mask and polish in one.",
       need: "A dry bowl, a spoon and water.",
       products: ["chamba"],
-      then: "after-the-bath"
+      then: "seal"
     },
     {
-      id: "after-the-bath",
-      name: "After the bath",
-      when: "After every bath",
+      id: "seal",
+      name: "Seal",
+      when: "After the bath",
       perWeek: 7,
-      intro: "Inspired by the after-bath oil rituals of Kerala homes. A scented bar, an unscented balm, or a cardamom balm for colder weather. It follows the daily wash or the weekly polish.",
-      products: ["mulla", "venna", "elam"],
+      intro: "Build up. Venna all year, Elam when it turns cold.",
+      products: ["venna", "elam"],
       pick: "one"
     }
   ],
@@ -406,10 +380,10 @@ window.ULO = {
   home: {
     sub: "Things for the bath, each with the ritual that goes with it: what to use, how to use it, and in its right order. Choose a ritual and everything it needs comes with it.",   // PROVISIONAL
     sequenceTitle: "The order of things",
-    sequenceIntro: "A bath has an order. Here it is, written down: wash, polish once a week, and finish.",
+    sequenceIntro: "A bath has an order. Here it is, written down: cleanse, polish once a week, and seal.",
     builderTitle: "Build your bath",
     builderIntro: "One choice for each ritual. Change any of them, then add the lot.",
-    sequence: ["daily-wash", "weekly-polish", "after-the-bath"]
+    sequence: ["cleanse", "polish", "seal"]
   },
 
   story: {
@@ -420,8 +394,8 @@ window.ULO = {
       "That is why we chose the name Ulo, the Igbo word for home: at Ulo, beauty feels at home. These rituals involve self-massage and touch, so the beauty they make is not merely skin deep; a few unhurried minutes of them can calm you and lift your mood. That is why we say: at Ulo, come home to your body.",
       "ULO began at home, out of necessity. When Supriya's daughter was diagnosed with a deep vein thrombosis and was under treatment, the scrubs and soaps she had always used suddenly became harsh on her skin. So she went looking for what her grandmother had traditionally used: rice, coconut milk and a few plants from the backyard, mixed fresh. She worked out the recipes for herself, batch by batch, and the gentle mixes suited her skin through her recovery. Supriya watched, used them too, and decided the knowledge should not stay in one house.",
       "In Kerala self-care is part of the culture, and bathing was a ritual, not a rush: coconut milk pressed that morning, rice ground at home, and a grandmother who knew the order of things. This led to the beginning of ULO, a small company run from Vellayani, Thiruvananthapuram, by Supriya AR.",
-      "Our first collection is called Paal, from the Malayalam word for milk, because it is built around coconut milk, dried to a powder. Coconut milk is traditionally used in Kerala as a gentle cleanser, and it is moisturising and soothing on the skin. The collection has a wash, a cleansing oil, a weekly body polish you mix with water in place of soap, and the bar and balms you use after the bath to keep skin moisturised.",
-      "We are transparent about where we buy our ingredients and what goes into each product. The full ingredient list is on every product page.",
+      "Our first collection is called Paal, from the Malayalam word for milk, because it is built around coconut milk, dried to a powder. Coconut milk is traditionally used in Kerala as a gentle cleanser, and it is moisturising and soothing on the skin. The collection has a body wash, a face wash powder, a shampoo butter, a weekly mask polish you mix with water, and two balms for after the bath, one for all year and one for when it turns cold.",
+      "We are transparent about where we buy our ingredients and what goes into each product. Each product page shows its main ingredients, and the full ingredient list is printed on every pack.",
       "ULO is started by a family, and we want to build it with women. Our aim is to make the products in Kerala, in our own licensed unit, and to train women from low-income households to run it. We are at the beginning of that, and we will report what we actually do here, not what we hope to do."
     ],
     /* The team. PLACEHOLDER: names and roles to be confirmed by the founders.
@@ -521,7 +495,7 @@ window.ULO = {
   },
 
   legal: {
-    disclaimer: "Disclaimer: Our products are cosmetics. They clean, smooth and moisturise skin. They do not treat or cure any condition. All contain coconut. Full ingredient lists, including preservatives, are on each product page and printed on the pack.",
-    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch, via Pexels."
+    disclaimer: "Disclaimer: Our products are cosmetics. They clean and condition skin and hair. They do not treat or cure any condition. Most contain coconut; each product's cautions say what it contains. Full ingredient lists, including preservatives, are printed on the pack.",
+    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch (Pexels), and Krzysztof Ziarnek, Mokkie and Phadke09 (Wikimedia Commons, CC BY-SA). Each is credited under its picture."
   }
 };

@@ -1,3 +1,7 @@
 - coconut-milk.jpg: Roberto Muñoz, Pexels (photo 13821842). Pexels licence.
 - chamba-rice.jpg: Polina Tankilevitch, Pexels (photo 4110253). Pexels licence.
+- hibiscus.jpg: Krzysztof Ziarnek (Kenraiz), Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hibiscus_rosa-sinensis_kz01.jpg (resized to 1200 px)
+- jasmine.jpg: Mokkie, Wikimedia Commons, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Jasmine_(Jasminum_sambac).jpg (resized to 1200 px)
+- kokum.jpg: Phadke09, Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Garcinia_indica_fruit.jpg (resized to 1200 px; shows kokum fruit)
+- green-gram.jpg: Sanjay Acharya, Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Green_Mung_Beans.jpg (resized to 1200 px)
 - supriya.jpg: own photo, Supriya AR.

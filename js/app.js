@@ -67,6 +67,9 @@
   function whenName(p) { var w = find(D.whens, p.when); return w ? w.name : ""; }
   function scentName(p) { var s = find(D.scents, p.scent); return s ? s.name : ""; }
   function verbs(p) { return (p.steps || []).map(function (s) { return s.verb; }); }
+  function ingredient(id) { return find(D.ingredients, id); }
+  function mainOf(p) { return (p.main || []).map(ingredient).filter(Boolean); }
+  function productsWith(i) { return D.products.filter(function (p) { return (p.main || []).indexOf(i.id) > -1; }); }
 
   /* ============================== colour ===============================
      A stock is a paper colour. Text colour, and the highlight and shadow
@@ -344,6 +347,7 @@
       '<div class="card__body">' +
         '<h3 class="card__name"><a href="' + href + '">' + esc(p.name) + "</a></h3>" +
         '<p class="card__desc">' + esc(p.descriptor) + "</p>" +
+        (mainOf(p).length ? '<p class="card__ings"><span class="sr">Main ingredients: </span>' + mainOf(p).map(function (i) { return esc(i.name); }).join(" · ") + "</p>" : "") +
         (meta ? '<p class="card__meta">' + esc(meta) + "</p>" : "") +
         ritualLinks(p) +
         '<div class="card__buy">' + (buyable(p) ? price(p) + addBtn(p) : '<span class="card__later">Not yet for sale</span>') + "</div>" +
@@ -432,6 +436,34 @@
       '" loading="lazy" decoding="async"><figcaption>' + esc(ph.caption || "") + "</figcaption></figure>";
   }
 
+  /* A main ingredient: its photograph, its name, and where it is used.
+     Full ingredient lists are not shown anywhere on the site. */
+  function credit(ph) {
+    if (!ph || !ph.credit) return "";
+    return ph.href ? '<a href="' + esc(ph.href) + '" rel="noopener">' + esc(ph.credit) + "</a>" : esc(ph.credit);
+  }
+  function ingPhoto(i, cls) {
+    var ph = i.photo;
+    if (!ph) return '<span class="ingt__none ' + (cls || "") + '" aria-hidden="true">' + ring(null, "ring--empty") + "</span>";
+    return '<img class="' + (cls || "") + '" src="' + esc(ph.src) + '" alt="' + esc(ph.alt || "") + '" width="' + ph.w + '" height="' + ph.h + '" loading="lazy" decoding="async">';
+  }
+  function usedIn(i, except) {
+    var ps = productsWith(i).filter(function (p) { return p !== except; });
+    if (!ps.length) return "";
+    return '<p class="ingt__in"><span class="label">' + (except ? "Also in" : "In") + "</span> " +
+      ps.map(function (p) { return '<a href="#/product/' + p.id + '">' + esc(p.name) + "</a>"; }).join('<span aria-hidden="true"> · </span>') + "</p>";
+  }
+  function ingTile(i, opts) {
+    opts = opts || {};
+    return '<li class="ingt"><a class="ingt__img" href="#/ingredients#ing-' + i.id + '" tabindex="-1" aria-hidden="true">' + ingPhoto(i) + "</a>" +
+      '<h3 class="ingt__name"><a href="#/ingredients#ing-' + i.id + '">' + esc(i.name) + "</a>" + local(i.local) + "</h3>" +
+      (opts.note && i.note ? '<p class="ingt__note">' + esc(i.note) + "</p>" : "") +
+      (opts.used ? usedIn(i, opts.except) : "") + "</li>";
+  }
+  function ingStrip(list, opts) {
+    return '<ul class="ings" data-n="' + list.length + '">' + list.map(function (i) { return ingTile(i, opts); }).join("") + "</ul>";
+  }
+
   function atlas(intro) {
     if (!(D.future || []).length) return "";
     return '<section class="sec wrap atlas"><header class="sec__head"><p class="label">Future chapters</p><h2 class="h-serif">Other baths, later</h2>' +
@@ -474,6 +506,13 @@
         '<div class="hero__act"><button class="btn btn--lg" type="button" data-scroll="sequence">Start with the rituals</button>' +
         '<a class="btn btn--ghost btn--lg" href="#/shop">Shop all ' + words(D.products.length) + "</a></div></div>" +
       "</div></section>";
+
+    if ((D.ingredients || []).length) {
+      html += '<section class="sec wrap" id="ingredients" aria-labelledby="ings-h"><header class="sec__head"><p class="label">' + cap(words(D.ingredients.length)) + " main ingredients</p>" +
+        '<h2 class="h-serif" id="ings-h">What it is made from</h2><p class="lede">' + esc(D.ingredientsIntro || "") + "</p></header>" +
+        ingStrip(D.ingredients, { used: true }) +
+        '<p class="ings__more"><a class="more" href="#/ingredients">About each ingredient <span aria-hidden="true">→</span></a></p></section>';
+    }
 
     html += '<section class="sec wrap" id="sequence" tabindex="-1">' +
       '<header class="sec__head"><p class="label">' + cap(words(seq.length)) + " ritual" + (seq.length === 1 ? "" : "s") + ", in order</p>" +
@@ -556,11 +595,7 @@
     if (!p) return views.missing();
     var rs = ritualsOf(p.id);
     var cat = find(D.categories, p.category);
-    var ings = (p.ingredients || []).map(function (x) {
-      var iid = typeof x === "string" ? x : x.id;
-      return { base: find(D.ingredients, iid) || { name: iid }, key: !!x.key, why: x.why };
-    });
-    var keys = ings.filter(function (i) { return i.key; });
+    var mains = mainOf(p);
     var facts = [["What", p.format], ["Pack", p.pack], ["When", whenName(p)], ["Scent", scentName(p)], ["Collection", (collectionOf(p) || {}).name ? collectionOf(p).name + (collectionOf(p).origin ? ", " + collectionOf(p).origin : "") : ""]].filter(function (x) { return x[1]; });
 
     var html = '<article class="pdp" style="' + pStock(p) + '">' +
@@ -578,7 +613,7 @@
 
     html += '<nav class="jump wrap" aria-label="On this page">' +
       ((p.steps || []).length ? '<button type="button" data-scroll="p-use">How to use</button>' : "") +
-      (ings.length ? '<button type="button" data-scroll="p-ing">Ingredients</button>' : "") +
+      '<button type="button" data-scroll="p-ing">' + (mains.length ? "Main ingredients" : "Details") + "</button>" +
       '<button type="button" data-scroll="p-care">Good to know</button></nav>';
 
     if ((p.steps || []).length || rs.length) {
@@ -596,27 +631,38 @@
         }).join("") + "</div></div></section>";
     }
 
-    if (ings.length) {
-      html += '<section class="sec wrap ing" id="p-ing" tabindex="-1"><header class="sec__head"><p class="label">Ingredients</p><h2 class="h-serif">What is in it</h2></header>' +
-        '<div class="ing__grid"><div>' +
-        (keys.length ? '<ul class="ing__keys">' + keys.map(function (i) {
-          return "<li>" + ring(null, "ring--dot") + '<h3 class="ing__name">' + esc(i.base.name) + local(i.base.local) + "</h3>" +
-            "<p>" + esc([i.why, i.base.note].filter(Boolean).join(" ")) + "</p></li>";
-        }).join("") + "</ul>" : "") +
-        '<dl class="facts">' + facts.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></div>" +
-        '<div class="ing__label"><div class="ing__label-in"><h3 class="label">Full list · ' + ings.length + " ingredients, most first</h3>" +
-        '<ol class="ing__list' + (ings.length > 9 ? " is-long" : "") + '">' + ings.map(function (i) {
-          return "<li><span>" + esc(i.base.name) + (i.base.detail ? " <em>" + esc(i.base.detail) + "</em>" : "") + "</span></li>";
-        }).join("") + "</ol>" +
-        (p.ingredientsNote ? '<p class="fine">' + esc(p.ingredientsNote) + "</p>" : "") + "</div></div></div>" +
-        figure(p.photo, "about__fig") + "</section>";
-    }
+    html += '<section class="sec wrap ing" id="p-ing" tabindex="-1"><header class="sec__head"><p class="label">' + (mains.length ? "Main ingredients" : "Details") + "</p>" +
+      '<h2 class="h-serif">' + (mains.length ? "Made around " + esc(listNames(mains).toLowerCase()) : "What it is") + "</h2></header>" +
+      (mains.length ? ingStrip(mains, { note: true, used: true, except: p }) : "") +
+      '<div class="ing__foot"><dl class="facts">' + facts.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      '<p class="fine">The full ingredient list is printed on the pack.</p></div></section>';
 
     html += '<section class="sec wrap care" id="p-care" tabindex="-1"><header class="sec__head"><p class="label">Care and cautions</p><h2 class="h-serif">Good to know</h2></header>' +
       '<div class="care__grid">' + ((p.cautions || []).length ? '<div><h3 class="label">About ' + esc(p.name) + "</h3>" + cautionList(p) + "</div>" : "") + safetyBlock() + "</div></section>";
 
     html += "</article>";
     return { title: p.name + ", " + p.descriptor.toLowerCase(), html: html + pilotStrip() };
+  };
+
+  views.ingredients = function (arg, q) {
+    var list = D.ingredients || [];
+    var html = '<section class="page-head wrap"><p class="label">Ingredients</p><h1 class="h-serif h-serif--xl">What it is made from</h1>' +
+      '<p class="lede">' + esc(D.ingredientsIntro || "") + "</p>" +
+      '<nav class="ingnav" aria-label="Ingredients on this page">' + list.map(function (i) {
+        return '<button type="button" data-scroll="ing-' + i.id + '">' + esc(i.name) + "</button>";
+      }).join("") + "</nav></section>" +
+      '<div class="wrap feats">' + list.map(function (i, n) {
+        var ps = productsWith(i);
+        return '<section class="feat' + (n % 2 ? " feat--flip" : "") + '" id="ing-' + i.id + '" tabindex="-1" aria-labelledby="ing-' + i.id + '-h">' +
+          '<figure class="feat__fig">' + ingPhoto(i) + (i.photo && i.photo.credit ? "<figcaption>" + credit(i.photo) + "</figcaption>" : "") + "</figure>" +
+          '<div class="feat__txt"><p class="label">' + cap(words(n + 1)) + "</p>" +
+          '<h2 class="feat__name" id="ing-' + i.id + '-h">' + esc(i.name) + "</h2>" + local(i.local, "feat__local") +
+          (i.note ? '<p class="feat__note">' + esc(i.note) + "</p>" : "") +
+          (ps.length ? '<p class="label label--rule">Used in</p><ul class="rows">' + ps.map(function (p) { return row(p); }).join("") + "</ul>" : "") +
+          "</div></section>";
+      }).join("") + "</div>" +
+      '<p class="wrap fine ings__fine">These are the main ingredients. The full ingredient list of each product, including preservatives, is printed on its pack.</p>';
+    return { title: "Ingredients", html: html + pilotStrip() };
   };
 
   views.rituals = function () {
@@ -655,7 +701,7 @@
         return '<div class="rit__with"><h3 class="rit__with-h"><span class="dot stock" style="' + pStock(p) + '" aria-hidden="true"></span>With ' + esc(p.name) + local(p.local) + "</h3>" +
           '<p class="rit__with-d">' + esc(p.descriptor) + (p.pack ? ". " + esc(p.pack) : "") + ".</p>" +
           stepsList(p, "steps--big") +
-          '<div class="rit__with-act">' + addBtn(p, { cls: "btn--lg", long: true }) + '<a class="more" href="#/product/' + p.id + '">Ingredients and details <span aria-hidden="true">→</span></a></div>' +
+          '<div class="rit__with-act">' + addBtn(p, { cls: "btn--lg", long: true }) + '<a class="more" href="#/product/' + p.id + '">Main ingredients and details <span aria-hidden="true">→</span></a></div>' +
           ((p.cautions || []).length ? '<details class="fold"><summary>Good to know about ' + esc(p.name) + "</summary>" + cautionList(p) + "</details>" : "") + "</div>";
       }).join("") + "</section>" +
 
@@ -773,6 +819,7 @@
   var ICONS = {
     one: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/></svg>',
     two: '<svg viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="3.6"/><circle cx="12" cy="12" r="3.6"/><circle cx="12" cy="19.4" r="3.6"/></svg>',
+    four: '<svg viewBox="0 0 24 24"><path d="M12 21C6 17 4.5 12 6 6c4 0 7.5 1.5 9 5"/><path d="M12 21c0-5 2.5-9.5 7-12 .8 5.5-1.5 10.5-7 12z"/></svg>',
     three: '<svg viewBox="0 0 24 24"><path d="M3.5 11 12 3.5 20.5 11v9.5h-17z"/><circle cx="12" cy="14" r="2.6"/></svg>'
   };
   function paintChrome() {
@@ -786,7 +833,7 @@
     document.querySelectorAll("[data-cartname]").forEach(function (el) { el.textContent = B.cartName; });
     document.getElementById("foot").innerHTML =
       '<div class="wrap foot__in"><div class="foot__brand">' + LOGO.lockup(B.name, B.triad) + '<p class="foot__tag">' + esc(B.tagline) + "</p></div>" +
-      '<nav class="foot__nav" aria-label="Footer"><a href="#/shop">Shop</a><a href="#/rituals">Rituals</a><a href="#/story">Our story</a><a href="#/bath">' + esc(B.cartName) + '</a><a href="#/list">' + esc(L.cta) + "</a></nav>" + '' +
+      '<nav class="foot__nav" aria-label="Footer"><a href="#/shop">Shop</a><a href="#/ingredients">Ingredients</a><a href="#/rituals">Rituals</a><a href="#/story">Our story</a><a href="#/bath">' + esc(B.cartName) + '</a><a href="#/list">' + esc(L.cta) + "</a></nav>" + '' +
       '<div class="foot__legal">' + (B.parent ? "<p>" + esc(B.name) + " is a " + esc(B.parent) + " brand." + (B.parentNote ? " " + esc(B.parentNote) : "") + "</p>" : "") + "<p>" + esc(B.name) + "™ · Proprietor: " + esc(B.proprietor) + " · " + esc(B.location) + "</p>" +
       "<p>Write to " + esc(B.proprietor.split(" ")[0]) + ': <a href="mailto:' + esc(B.email) + '">' + esc(B.email) + "</a></p>" +
       "<p>" + esc(D.legal.disclaimer) + "</p><p>" + esc(D.legal.photos) + "</p>" +
@@ -797,13 +844,14 @@
 
   var lastPath = null;
   function parse() {
-    var h = location.hash.replace(/^#\/?/, ""), qi = h.indexOf("?"), q = {};
+    var h = location.hash.replace(/^#\/?/, ""), qi = h.indexOf("?"), q = {}, hi = h.indexOf("#"), anchor = null;
+    if (hi > -1) { anchor = h.slice(hi + 1); h = h.slice(0, hi); qi = h.indexOf("?"); }
     if (qi > -1) {
       h.slice(qi + 1).split("&").forEach(function (kv) { var a = kv.split("="); q[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || ""); });
       h = h.slice(0, qi);
     }
     var parts = h.split("/").filter(Boolean);
-    return { name: parts[0] || "home", arg: parts[1], q: q, path: parts.join("/") };
+    return { name: parts[0] || "home", arg: parts[1], q: q, path: parts.join("/"), anchor: anchor };
   }
   function render(keepScroll) {
     var r = parse();
@@ -825,6 +873,7 @@
       main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
     }
     lastPath = r.path;
+    if (r.anchor && document.getElementById(r.anchor)) setTimeout(function () { scrollToId(r.anchor); }, 30);
   }
 
   /* Step rings press in as they are reached. Unpressed rings are still legible. */

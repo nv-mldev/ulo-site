@@ -773,3 +773,58 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 /* collection with its title block hidden (showTitle: false): mark and note only */
 .coll.coll--plain { grid-template-columns: auto 1fr; align-items: center; }
 .coll.coll--plain .coll__note { grid-column: auto; }
+
+/* ------------------------- main ingredients -------------------------
+   Photo tiles (home, product page) and the Ingredients page features.
+   Full ingredient lists are not shown on the site. */
+.tabs { grid-template-columns: repeat(5, 1fr); }
+.tabs a { letter-spacing: .08em; font-size: 9.5px; }
+
+.ings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+.ingt { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.ingt__img { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--ground-2); }
+.ingt__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.ingt:hover .ingt__img img { transform: scale(1.04); }
+.ingt__none { display: grid; place-items: center; width: 100%; height: 100%; }
+.ingt__name { font: 400 15px/1.25 var(--sans); letter-spacing: .16em; text-transform: uppercase; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.ingt__name a { text-decoration: none; }
+.ingt__name a:hover { text-decoration: underline; }
+.ingt__name .local { font-size: 15px; letter-spacing: 0; color: var(--ink-soft); text-transform: none; }
+.ingt__note { font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+.ingt__in { font: 400 13.5px/1.5 var(--sans); }
+.ingt__in .label { display: inline; margin-right: 6px; }
+.ings__more { margin-top: 18px; }
+.ing__foot { display: grid; gap: 14px; margin-top: 36px; max-width: 560px; }
+.ing .facts { margin-top: 0; }
+.card__ings { font: 400 13px/1.4 var(--sans); letter-spacing: .04em; margin-top: 6px; }
+
+.ingnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.ingnav button { font: 500 11.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; min-height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; }
+.ingnav button:hover { background: var(--ink); color: var(--ground); }
+.feats { display: grid; gap: 64px; padding-bottom: 40px; }
+.feat { display: grid; gap: 22px; scroll-margin-top: 90px; }
+.feat__fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.feat__fig figcaption { font: 400 12px/1.4 var(--sans); color: var(--ink-soft); margin-top: 8px; }
+.feat__fig figcaption a { color: inherit; }
+.feat__txt { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.feat__name { font: 200 clamp(38px, 9vw, 64px)/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; overflow-wrap: anywhere; }
+.feat__local { font-size: 24px; color: var(--ink-soft); }
+.feat__note { font-size: 19px; line-height: 1.5; max-width: 34em; }
+.ings__fine { padding-bottom: 48px; }
+
+@media (min-width: 600px) {
+  .ings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 20px; }
+}
+@media (min-width: 900px) {
+  .ings { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 40px 24px; }
+  .ings[data-n="1"], .ings[data-n="2"] { grid-template-columns: repeat(auto-fill, minmax(220px, 300px)); }
+  .feats { gap: 104px; }
+  .feat { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; align-items: center; }
+  .feat--flip .feat__fig { order: 2; }
+}
+@media (min-width: 900px) {
+  .ings[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .ings[data-n="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
