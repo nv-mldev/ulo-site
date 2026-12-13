@@ -416,7 +416,7 @@ window.ULO = {
         text: ["Each product page shows the main ingredients. The full ingredient list, including preservatives, is printed on the pack.",
                "Our products are cosmetics. They clean and condition skin and hair. They do not treat or cure anything."] },
       { title: "Who we are",
-        text: ["Three co-founders: Supriya AR (proprietor), Apoorva and Nithin. Ulo is the Igbo word for home. Our aim is to make the products in our own licensed unit in Kerala, run by women we train. We have not started that yet; we will say so here when we do."] }
+        text: ["Supriya AR (founder and managing director) with co-founders Nithin and Apoorva. Ulo is the Igbo word for home. Our aim is to make the products in our own licensed unit in Kerala, run by women we train. We have not started that yet; we will say so here when we do."] }
     ],
     /* The team, shown as a row of photos under "Who we are", in this order
        (Supriya in the middle). Only members with a `photo` are shown.
@@ -425,9 +425,9 @@ window.ULO = {
       members: [
         { name: "Apoorva",    role: "Co-founder, branding, design and packaging",
           photo: { src: "images/apoorva.jpg", alt: "Apoorva holding sunflowers" } },
-        { name: "Supriya AR", role: "Co-founder and proprietor",
+        { name: "Supriya AR", role: "Founder and managing director",
           photo: { src: "images/supriya.jpg", alt: "Supriya AR holding Maakri the cat" } },
-        { name: "Nithin",     role: "Co-founder, technology and manufacturing",
+        { name: "Nithin",     role: "Co-founder, manufacturing, technology, sales and marketing",
           photo: { src: "images/nithin.jpg", alt: "Nithin" } }
       ]
     },
@@ -435,7 +435,7 @@ window.ULO = {
     teaserLabel: "Where it began",
     teaser: "ULO began at home, with a daughter whose skin could no longer take scrubs and soaps, and a grandmother's bath of rice, coconut milk and a few plants from the backyard.",
     portrait: { src: "images/supriya.jpg", alt: "Supriya AR holding Maakri the cat", w: 900, h: 900,
-                caption: "Supriya AR, co-founder and proprietor, with Maakri." },
+                caption: "Supriya AR, founder and managing director, with Maakri." },
     lead: { src: "images/coconut-milk.jpg", alt: "Hands cracking a coconut, milk pouring out", w: 1200, h: 800,
             caption: "Stock photograph by Roberto Muñoz." }
   },
