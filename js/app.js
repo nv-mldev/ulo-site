@@ -790,24 +790,22 @@
   };
   views.pilot = views.list;
 
+  /* Our story: one plain column of short sections. */
   views.story = function () {
-    var S = D.story, ps = S.paragraphs;
-    var html = '<article class="story"><section class="story__top stock"><div class="wrap story__top-in"><div><p class="label">' + esc(B.location.split(",").slice(0, 2).join(",")) + "</p>" +
-      '<h1 class="h-serif h-serif--xl">' + esc(S.title) + '</h1><p class="story__first">' + esc(ps[0]) + "</p></div>" + figure(S.lead, "story__lead") + "</div></section>" +
-      '<div class="wrap story__body"><div class="prose prose--story">' + ps.slice(1, 3).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" +
-      figure(S.portrait, "story__portrait") +
-      '<blockquote class="pull">' + LOGO.mark("mark--ink") + "<p>" + esc(S.pull) + "</p></blockquote>" +
-      '<div class="prose prose--story">' + ps.slice(3).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
-      '<p><a class="more" href="#/rituals">See the rituals <span aria-hidden="true">→</span></a></p></div></div></article>';
-    var T = S.team;
-    if (T && T.members && T.members.length) {
-      html += '<section class="team wrap" aria-labelledby="team-h"><p class="label">' + esc(T.note || "") + '</p><h2 class="h-serif" id="team-h">' + esc(T.title) + '</h2><ul class="team__list">' +
-        T.members.map(function (m, i) {
-          var face = m.photo ? '<img class="team__face" src="' + esc(m.photo.src) + '" alt="' + esc(m.photo.alt || "") + '" loading="lazy">' : '<span class="team__ring" aria-hidden="true">' + (i + 1) + "</span>";
-          return '<li class="team__m">' + face + '<div><h3 class="team__name">' + esc(m.name) + '</h3><p class="team__role">' + esc(m.role || "") + "</p></div></li>";
-        }).join("") + "</ul></section>";
-    }
-    return { title: S.title, html: html + pilotStrip() };
+    var S = D.story, T = S.team;
+    var html = '<article class="wrap tale"><header class="tale__head"><p class="label">' + esc(S.title) + '</p>' +
+      '<h1 class="h-serif h-serif--xl">' + esc(S.heading || "Who we are, plainly") + "</h1>" +
+      '<p class="lede">' + esc(S.lede || "") + "</p></header>" +
+      (S.sections || []).map(function (x) {
+        return '<section class="tale__sec"><h2 class="tale__h">' + esc(x.title) + '</h2><div class="tale__body">' +
+          (x.text || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+          ((x.list || []).length ? '<ul class="tale__list">' + x.list.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+          (x.track ? stageTrack() + '<p><a class="more" href="#/list">' + esc(L.cta) + ' <span aria-hidden="true">→</span></a></p>' : "") +
+          "</div></section>";
+      }).join("") +
+      (S.portrait ? '<figure class="tale__fig"><img src="' + esc(S.portrait.src) + '" alt="' + esc(S.portrait.alt) + '" width="' + S.portrait.w + '" height="' + S.portrait.h + '" loading="lazy"><figcaption>' + esc(S.portrait.caption || "") + "</figcaption></figure>" : "") +
+      '<p class="tale__contact">Questions? Write to <a href="mailto:' + esc(B.email) + '">' + esc(B.email) + "</a>.</p></article>";
+    return { title: S.title, html: html };
   };
 
   views.missing = function () {

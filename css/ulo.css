@@ -828,3 +828,25 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 @media (min-width: 1200px) {
   .ings[data-n="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+/* ---------------------- our story: plain column ---------------------- */
+.tale { max-width: 720px; padding-block: 48px 72px; }
+.tale__head { display: grid; gap: 14px; padding-bottom: 28px; border-bottom: 1.5px solid var(--ink); }
+.tale__sec { display: grid; gap: 12px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+.tale__body { display: grid; gap: 12px; min-width: 0; }
+.tale .track > .label, .tale .track__note { display: none; }
+.tale__h { font: 500 13px/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
+.tale__sec p { font-size: 18px; line-height: 1.6; max-width: 62ch; }
+.tale__list { display: grid; gap: 6px; }
+.tale__list li { font-size: 17.5px; line-height: 1.45; padding-left: 18px; position: relative; }
+.tale__list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; border: 1.3px solid currentColor; }
+.tale__sec .track { margin-top: 8px; }
+.tale__fig { margin-top: 32px; max-width: 320px; }
+.tale__fig img { width: 100%; border-radius: var(--radius); }
+.tale__fig figcaption { font: 400 12.5px/1.4 var(--sans); color: var(--ink-soft); margin-top: 8px; }
+.tale__contact { margin-top: 28px; font-size: 17px; }
+@media (min-width: 900px) {
+  .tale { padding-block: 72px 110px; }
+  .tale__sec { grid-template-columns: 200px minmax(0, 1fr); column-gap: 40px; align-items: start; }
+  .tale__h { padding-top: 5px; }
+}

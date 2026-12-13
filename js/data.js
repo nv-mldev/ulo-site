@@ -390,15 +390,33 @@ window.ULO = {
 
   story: {
     title: "Our story",
-    paragraphs: [
-      "ULO is a skincare brand started with the idea of bringing back bathing rituals, as a way of caring for yourself and reclaiming yourself.",
-      "Our founders grew up in Kerala, the land of Ayurveda, with its age-old wisdom: a place blessed with the herbs that grow on the monsoon-fed slopes of the Sahyadri, and with coconut in abundance. Out of these came bathing rituals that nourish the skin and also calm and centre the body. Through these rituals we aim to bring a person back to their core, their body, their ultimate home.",
-      "That is why we chose the name Ulo, the Igbo word for home: at Ulo, beauty feels at home. These rituals involve self-massage and touch, so the beauty they make is not merely skin deep; a few unhurried minutes of them can calm you and lift your mood. That is why we say: at Ulo, come home to your body.",
-      "ULO began at home, out of necessity. When Supriya's daughter was diagnosed with a deep vein thrombosis and was under treatment, the scrubs and soaps she had always used suddenly became harsh on her skin. So she went looking for what her grandmother had traditionally used: rice, coconut milk and a few plants from the backyard, mixed fresh. She worked out the recipes for herself, batch by batch, and the gentle mixes suited her skin through her recovery. Supriya watched, used them too, and decided the knowledge should not stay in one house.",
-      "In Kerala self-care is part of the culture, and bathing was a ritual, not a rush: coconut milk pressed that morning, rice ground at home, and a grandmother who knew the order of things. This led to the beginning of ULO, a small company run from Vellayani, Thiruvananthapuram, by Supriya AR.",
-      "Our first edition is Neeratu, the Kerala edition. Neeratu is the Malayalam word for the ritual bath, and the edition is built on what the Kerala bath was made from: coconut milk, hibiscus, red rice and green gram. Coconut milk is traditionally used in Kerala as a gentle cleanser, and it is moisturising and soothing on the skin. The edition has a body wash, a face wash powder, a shampoo butter, a weekly mask polish you mix with water, and two balms for after the bath, one for all year and one for when it turns cold.",
-      "We are transparent about where we buy our ingredients and what goes into each product. Each product page shows its main ingredients, and the full ingredient list is printed on every pack.",
-      "ULO is started by a family, and we want to build it with women. Our aim is to make the products in Kerala, in our own licensed unit, and to train women from low-income households to run it. We are at the beginning of that, and we will report what we actually do here, not what we hope to do."
+    /* The story page: short sections, plain words. A section is
+       { title, text: [paragraphs] } and may add `list: [lines]` or
+       `track: true` (shows the launch-stage track). PROVISIONAL copy,
+       taken mostly from the pamphlet (Ulo-Pamphlet-2pp.pdf). */
+    lede: "ULO makes bath products from the old household bathing traditions of Kerala. We are a family business in Vellayani, Thiruvananthapuram, and we are not on sale yet.",
+    sections: [
+      { title: "Why we started",
+        text: ["ULO began out of necessity. After a serious illness, one of us could no longer use the skincare she had always relied on. She went back to how the bath was made at home in Kerala: fresh coconut milk, crushed hibiscus, rice, green gram, a spoon of oil. It suited her skin, and we wanted to keep that knowledge from dying out."] },
+      { title: "What we make",
+        text: ["Six products, in our first edition, Neeratu (the Kerala edition):"],
+        list: ["Chembarathi: hibiscus and coconut milk body wash",
+               "Podi: green gram face wash powder",
+               "Mulla: conditioning shampoo butter",
+               "Chamba: red rice and coconut milk mask polish, once a week",
+               "Venna: kokum body balm, for all year",
+               "Elam: sal butter and cardamom balm, for colder weather"] },
+      { title: "How we make them",
+        text: ["We stay as close as we can to the original ingredients. Modern cosmetic science comes in only where it helps: a mild cleanser in place of harsh soap, water-free formulas that do not spoil, and a gentle preservative where one is needed.",
+               "We are not selling Ayurveda as a label. This is how the bath was done in ordinary Kerala homes, by women who never called it anything."] },
+      { title: "Where we are now",
+        text: ["We are trying the products at home with our first users and collecting their feedback. They have not been lab-tested yet, and nothing is for sale. We will sell only once the cosmetic manufacturing licence is issued and the products have passed safety and stability testing."],
+        track: true },
+      { title: "What we tell you, and what we do not claim",
+        text: ["Each product page shows the main ingredients. The full ingredient list, including preservatives, is printed on the pack.",
+               "Our products are cosmetics. They clean and condition skin and hair. They do not treat or cure anything."] },
+      { title: "Who we are",
+        text: ["A family: Supriya AR (proprietor), Apoorva and Nithin. Ulo is the Igbo word for home. Our aim is to make the products in our own licensed unit in Kerala, run by women we train. We have not started that yet; we will say so here when we do."] }
     ],
     /* The team. PLACEHOLDER: names and roles to be confirmed by the founders.
        Add `photo: { src, alt }` to a member later; a ring is drawn when there is none. */
