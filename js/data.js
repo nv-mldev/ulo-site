@@ -394,7 +394,7 @@ window.ULO = {
        { title, text: [paragraphs] } and may add `list: [lines]` or
        `track: true` (shows the launch-stage track). PROVISIONAL copy,
        taken mostly from the pamphlet (Ulo-Pamphlet-2pp.pdf). */
-    lede: "ULO makes bath products from the old household bathing traditions of Kerala. We are a family business in Vellayani, Thiruvananthapuram, and we are not on sale yet.",
+    lede: "ULO makes bath products from the old household bathing traditions of Kerala. We are a small business started by three co-founders in Vellayani, Thiruvananthapuram, and we are not on sale yet.",
     sections: [
       { title: "Why we started",
         text: ["ULO began out of necessity. After a serious illness, one of us could no longer use the skincare she had always relied on. She went back to how the bath was made at home in Kerala: fresh coconut milk, crushed hibiscus, rice, green gram, a spoon of oil. It suited her skin, and we wanted to keep that knowledge from dying out."] },
@@ -416,7 +416,7 @@ window.ULO = {
         text: ["Each product page shows the main ingredients. The full ingredient list, including preservatives, is printed on the pack.",
                "Our products are cosmetics. They clean and condition skin and hair. They do not treat or cure anything."] },
       { title: "Who we are",
-        text: ["A family: Supriya AR (proprietor), Apoorva and Nithin. Ulo is the Igbo word for home. Our aim is to make the products in our own licensed unit in Kerala, run by women we train. We have not started that yet; we will say so here when we do."] }
+        text: ["Three co-founders: Supriya AR (proprietor), Apoorva and Nithin. Ulo is the Igbo word for home. Our aim is to make the products in our own licensed unit in Kerala, run by women we train. We have not started that yet; we will say so here when we do."] }
     ],
     /* The team, shown as a row of photos under "Who we are", in this order
        (Supriya in the middle). Only members with a `photo` are shown.
