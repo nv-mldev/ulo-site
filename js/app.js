@@ -803,7 +803,11 @@
           (x.track ? stageTrack() + '<p><a class="more" href="#/list">' + esc(L.cta) + ' <span aria-hidden="true">→</span></a></p>' : "") +
           "</div></section>";
       }).join("") +
-      (S.portrait ? '<figure class="tale__fig"><img src="' + esc(S.portrait.src) + '" alt="' + esc(S.portrait.alt) + '" width="' + S.portrait.w + '" height="' + S.portrait.h + '" loading="lazy"><figcaption>' + esc(S.portrait.caption || "") + "</figcaption></figure>" : "") +
+      (T && (T.members || []).some(function (m) { return m.photo; }) ? '<ul class="tale__team" data-n="' + T.members.filter(function (m) { return m.photo; }).length + '" aria-label="The team">' + T.members.filter(function (m) { return m.photo; }).map(function (m) {
+        return '<li class="mate">' + (m.photo ? '<img class="mate__img" src="' + esc(m.photo.src) + '" alt="' + esc(m.photo.alt || m.name) + '" width="600" height="600" loading="lazy">'
+            : '<span class="mate__img mate__img--none" aria-hidden="true">' + ring(null, "ring--empty") + "</span>") +
+          '<p class="mate__name">' + esc(m.name) + '</p><p class="mate__role">' + esc(m.role || "") + "</p></li>";
+      }).join("") + "</ul>" : "") +
       '<p class="tale__contact">Questions? Write to <a href="mailto:' + esc(B.email) + '">' + esc(B.email) + "</a>.</p></article>";
     return { title: S.title, html: html };
   };

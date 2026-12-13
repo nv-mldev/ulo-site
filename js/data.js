@@ -418,15 +418,16 @@ window.ULO = {
       { title: "Who we are",
         text: ["A family: Supriya AR (proprietor), Apoorva and Nithin. Ulo is the Igbo word for home. Our aim is to make the products in our own licensed unit in Kerala, run by women we train. We have not started that yet; we will say so here when we do."] }
     ],
-    /* The team. PLACEHOLDER: names and roles to be confirmed by the founders.
-       Add `photo: { src, alt }` to a member later; a ring is drawn when there is none. */
+    /* The team, shown as a row of photos under "Who we are", in this order
+       (Supriya in the middle). Only members with a `photo` are shown.
+       PLACEHOLDER: Apoorva's photo to come; add `photo` to show her. */
     team: {
-      title: "The team",
-      note: "A family, to begin with.",
       members: [
-        { name: "Supriya AR", role: "Co-founder and proprietor" },
         { name: "Apoorva",    role: "Co-founder" },
-        { name: "Nithin",     role: "Co-founder, technology and smart manufacturing" }
+        { name: "Supriya AR", role: "Co-founder and proprietor",
+          photo: { src: "images/supriya.jpg", alt: "Supriya AR holding Maakri the cat" } },
+        { name: "Nithin",     role: "Co-founder, technology and manufacturing",
+          photo: { src: "images/nithin.jpg", alt: "Nithin" } }
       ]
     },
     pull: "When we say ritual, we mean traditional plants and the knowledge of how to use them, brought into modern life.",
