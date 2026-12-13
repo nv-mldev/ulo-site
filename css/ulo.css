@@ -859,3 +859,13 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .mate__areas { font-size: 13px; line-height: 1.4; color: var(--ink-soft); opacity: .85; }
 @media (min-width: 600px) { .tale__team { gap: 24px; } .mate__name { font-size: 13.5px; } .mate__role { font-size: 16px; } .mate__areas { font-size: 13.5px; } }
 .tale__team[data-n="1"], .tale__team[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 220px)); }
+
+/* Team row on phones: one member per row, photo left, name and title right (13 Dec 2026). */
+@media (max-width: 599px) {
+  .tale__team, .tale__team[data-n="1"], .tale__team[data-n="2"] { grid-template-columns: 1fr; gap: 18px; }
+  .mate { grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; align-content: center; }
+  .mate__img { grid-row: 1 / span 3; margin-bottom: 0; align-self: center; }
+  .mate__name { align-self: end; }
+  .mate__role { font-size: 16px; }
+  .mate__areas { font-size: 14px; align-self: start; }
+}
