@@ -420,10 +420,11 @@ window.ULO = {
     ],
     /* The team, shown as a row of photos under "Who we are", in this order
        (Supriya in the middle). Only members with a `photo` are shown.
-       PLACEHOLDER: Apoorva's photo to come; add `photo` to show her. */
+       All three photos in (Apoorva added 13 Dec 2026). */
     team: {
       members: [
-        { name: "Apoorva",    role: "Co-founder" },
+        { name: "Apoorva",    role: "Co-founder, branding, design and packaging",
+          photo: { src: "images/apoorva.jpg", alt: "Apoorva holding sunflowers" } },
         { name: "Supriya AR", role: "Co-founder and proprietor",
           photo: { src: "images/supriya.jpg", alt: "Supriya AR holding Maakri the cat" } },
         { name: "Nithin",     role: "Co-founder, technology and manufacturing",
