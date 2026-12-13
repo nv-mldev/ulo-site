@@ -103,7 +103,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .seal, .mark { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .seal { stroke-width: 1.7; width: 100%; height: auto; }
 .seal--sm { stroke-width: 1.6; }
-.mark { stroke-width: 1.3; height: 92px; width: auto; flex: none; }
+.mark { stroke-width: 1.3; height: 60px; width: auto; flex: none; }
 .e-lo { stroke: var(--lo); }
 .e-hi { stroke: var(--hi); }
 .e-mid { stroke: rgba(0, 0, 0, .1); }
@@ -163,7 +163,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   border-bottom: 1px solid var(--rule);
 }
 .top__logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; }
-.top__logo .mark { height: 36px; stroke-width: 2.2; }
+.top__logo .mark { height: 27px; stroke-width: 2.4; }
 .wordmark { font: 300 23px/1 var(--sans); letter-spacing: .44em; margin-right: -.44em; }
 .top__nav { display: none; }
 .top__bath { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; font: 500 12px var(--sans); letter-spacing: .18em; text-transform: uppercase; }
@@ -216,8 +216,11 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .lockup__t { font: 500 12px/1 var(--sans); letter-spacing: .36em; margin-right: -.36em; text-transform: uppercase; width: 5.6em; }
 .lockup__row .lockup__t:first-child { text-align: right; margin-right: 0; }
 .lockup__row .lockup__t:last-child { text-align: left; }
-.lockup__t--below { margin-top: 10px; width: auto; }
-.lockup .mark { height: clamp(76px, 22vw, 112px); stroke-width: 1.5; }
+.lockup__t--below { margin-top: 8px; width: auto; }
+.lockup { --mh: clamp(58px, 16vw, 82px); }
+.lockup .mark { height: var(--mh); stroke-width: 1.5; }
+.lockup__row { align-items: flex-start; }
+.lockup__row .lockup__t { margin-top: calc(var(--mh) * .28 - .5em); }
 .hero__h { font: 300 clamp(36px, 9.6vw, 64px)/1.04 var(--serif); letter-spacing: -.015em; max-width: 12em; }
 .hero__sub { margin-top: 18px; font-size: 19px; line-height: 1.5; max-width: 34em; }
 .hero__act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
@@ -414,7 +417,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .terms li { padding: 11px 0 11px 26px; border-bottom: 1px solid var(--rule); position: relative; font-size: 16.5px; }
 .terms li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid currentColor; }
 .pilot__card { padding: 22px 20px; border-radius: var(--radius); display: grid; gap: 16px; align-content: start; }
-.pilot__card .mark { height: 64px; stroke-width: 1.6; }
+.pilot__card .mark { height: 44px; stroke-width: 1.6; }
 .mini li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 9px 0; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); font: 500 14px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
 .mini small { font: 400 15.5px var(--serif); letter-spacing: 0; text-transform: none; }
 .mini .dot { box-shadow: 0 0 0 1.5px var(--b-stock), 0 0 0 2.5px currentColor; }
@@ -444,7 +447,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .prose--story { font-size: 19px; line-height: 1.6; }
 .story__portrait { max-width: 440px; width: 100%; }
 .pull { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; padding: 26px 0; border-block: 1.5px solid var(--ink); max-width: 760px; }
-.pull .mark { height: 84px; stroke-width: 1.6; }
+.pull .mark { height: 56px; stroke-width: 1.6; }
 .pull p { font: italic 400 clamp(22px, 5vw, 30px)/1.3 var(--serif); }
 
 /* team: a ruled list, each member a ring (or a photo) and two lines */
@@ -481,7 +484,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .foot .lockup { align-items: flex-start; }
 .foot .lockup__word { font-size: 72px; color: #2a261d; }
 .foot .lockup__row { gap: 14px; margin-top: 10px; }
-.foot .lockup .mark { height: 60px; }
+.foot .lockup { --mh: 44px; }
 .foot .lockup__t { font-size: 10px; color: #3a3529; width: 5.2em; }
 .foot .lockup__t--below { align-self: center; margin-left: 0; }
 .foot .lockup { width: max-content; align-items: center; }
@@ -668,7 +671,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .caut li { position: relative; padding: 12px 0 12px 28px; border-bottom: 1px solid var(--rule); font-size: 17.5px; line-height: 1.45; }
 .caut li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid currentColor; }
 .safety { display: grid; grid-template-columns: auto 1fr; gap: 18px; padding: 20px 18px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--ground-2); align-self: start; }
-.safety .mark { height: 62px; stroke-width: 1.8; margin-top: 2px; }
+.safety .mark { height: 42px; stroke-width: 1.8; margin-top: 2px; }
 .safety ul { margin-top: 10px; display: grid; gap: 5px; }
 .safety li { font: 400 15px/1.45 var(--sans); }
 .fold { margin-top: 18px; border-block: 1px solid var(--rule); }
@@ -756,7 +759,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 
 /* collection: presented like a first title */
 .coll { display: grid; gap: 14px 20px; grid-template-columns: auto 1fr; align-items: start; padding: 24px 20px; border-block: 1.5px solid var(--ink); }
-.coll .mark { height: 78px; stroke-width: 1.6; margin-top: 4px; }
+.coll .mark { height: 52px; stroke-width: 1.6; margin-top: 4px; }
 .coll__name { font: 200 clamp(52px, 15vw, 96px)/.95 var(--sans); letter-spacing: .16em; text-transform: uppercase; margin-top: 10px; overflow-wrap: anywhere; }
 .coll__meta { font: 400 14px/1.5 var(--sans); letter-spacing: .06em; margin-top: 10px; }
 .coll__note { grid-column: 1 / -1; font-size: 19px; line-height: 1.5; max-width: 34em; color: var(--ink-soft); }
@@ -767,7 +770,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 @media (min-width: 900px) {
   .coll { grid-template-columns: auto minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; padding: 44px 0; align-items: center; }
   .coll__note { grid-column: auto; font-size: 21px; }
-  .coll .mark { height: 110px; }
+  .coll .mark { height: 72px; }
 }
 
 /* collection with its title block hidden (showTitle: false): mark and note only */

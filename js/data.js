@@ -16,7 +16,7 @@ window.ULO = {
   brand: {
     name: "ULO",
     domain: "ulobodycare.com",
-    triad: ["Skin", "Soul", "Home"],          // the three words in the logo lockup
+    triad: ["Body", "Soul", "Home"],          // the three words in the logo lockup
     localLang: "ml",                          // language code of the `local` names (Malayalam)
     tagline: "The bath, revisited.",          // PROVISIONAL: the one tagline setting, used in the hero, footer and page title
     line: "Bath care, with its rituals.",     // PROVISIONAL: short descriptive line under the tagline

@@ -2,20 +2,21 @@
   ULO — the logo, in one place.
 
   The interim mark is redrawn here as type and inline SVG (thin wide capitals,
-  three stacked concentric-ring circles, SKIN / SOUL / HOME). When the final
+  three concentric-ring circles in a triangle, one for each of BODY / SOUL / HOME (13 Dec 2026; was a vertical stack and SKIN). When the final
   logo arrives, replace the three functions below and nothing else changes.
 */
 window.ULO_LOGO = (function () {
 
-  /* Three stacked circles, each of three concentric rings. */
+  /* Three circles of three concentric rings, in a triangle:
+     top left = Body, top right = Soul, bottom = Home. */
   function mark(cls) {
     var rings = "";
-    [17, 46, 75].forEach(function (cy) {
+    [[16, 16], [47, 16], [31.5, 42.8]].forEach(function (c) {
       [15, 10, 5].forEach(function (r) {
-        rings += '<circle cx="20" cy="' + cy + '" r="' + r + '"/>';
+        rings += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + r + '"/>';
       });
     });
-    return '<svg class="mark ' + (cls || "") + '" viewBox="0 0 40 92" aria-hidden="true" focusable="false">' +
+    return '<svg class="mark ' + (cls || "") + '" viewBox="-1 -1 65 61" aria-hidden="true" focusable="false">' +
              '<g class="e-lo" transform="translate(-.6 -.6)">' + rings + '</g>' +
              '<g class="e-hi" transform="translate(.6 .6)">' + rings + '</g>' +
              '<g class="e-mid">' + rings + '</g>' +
