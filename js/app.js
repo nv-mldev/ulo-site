@@ -32,7 +32,7 @@
   function product(id) { return find(D.products, id); }
   function ritual(id) { return find(D.rituals, id); }
   function collectionOf(p) { return find(D.collections, p.collection); }
-  function collectionLabel(c) { var i = (D.collections || []).indexOf(c); return "Collection " + words(i + 1); }
+  function collectionLabel(c) { var i = (D.collections || []).indexOf(c); return c.label || "Collection " + words(i + 1); }
   function collectionPanel(c) {
     var n = D.products.filter(function (p) { return p.collection === c.id; }).length;
     if (c.showTitle === false) {   // title block hidden in data.js: only the mark and the note
@@ -573,7 +573,7 @@
 
     html += '<section class="wrap" aria-labelledby="all-h"><h2 class="sr" id="all-h">Products</h2>' +
       '<nav class="chips" aria-label="Filter products">' + '<div class="chips__g">' + chip("all", "All", D.products.length) + "</div>" +
-      group("Collection", "k:", colls) + group("When", "w:", whens) + group("Scent", "s:", scents) + group("For", "c:", cats) +
+      group("Edition", "k:", colls) + group("When", "w:", whens) + group("Scent", "s:", scents) + group("For", "c:", cats) +
       (anyComing ? '<div class="chips__g">' + chip("coming", "Coming later") + "</div>" : "") + "</nav>" +
       '<div class="grid" id="grid">' + (list.length ? list.map(card).join("") : '<p class="empty">Nothing here yet.</p>') + "</div></section>";
 
@@ -596,7 +596,7 @@
     var rs = ritualsOf(p.id);
     var cat = find(D.categories, p.category);
     var mains = mainOf(p);
-    var facts = [["What", p.format], ["Pack", p.pack], ["When", whenName(p)], ["Scent", scentName(p)], ["Collection", (collectionOf(p) || {}).name ? collectionOf(p).name + (collectionOf(p).origin ? ", " + collectionOf(p).origin : "") : ""]].filter(function (x) { return x[1]; });
+    var facts = [["What", p.format], ["Pack", p.pack], ["When", whenName(p)], ["Scent", scentName(p)], ["Edition", (collectionOf(p) || {}).name ? collectionOf(p).name + (collectionOf(p).origin ? ", " + collectionOf(p).origin : "") : ""]].filter(function (x) { return x[1]; });
 
     var html = '<article class="pdp" style="' + pStock(p) + '">' +
       '<section class="pdp__top"><div class="pdp__plate stock">' + seal(p) + local(p.local, "pdp__local emboss") + "</div>" +

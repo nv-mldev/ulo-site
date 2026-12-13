@@ -46,7 +46,7 @@ window.ULO = {
     butter:   "#e2d7ab",
     pod:      "#4f6843",
     sandal:   "#b58a5c",
-    gram:     "#5f7a3a",
+    rose:     "#e6c3c1",              // Podi: light pink powder (green gram, hibiscus and rose petals)
     bark:     "#4a4433"
   },
 
@@ -58,12 +58,14 @@ window.ULO = {
   ------------------------------------------------------------------ */
   collections: [
     {
-      id: "paal",
-      name: "Paal",
-      meaning: "milk",
+      id: "neeratu",
+      name: "Neeratu",
+      local: "നീരാട്ട്",
+      label: "The Kerala edition",            // shown in place of "Collection one"
+      meaning: "the ritual bath",
       origin: "Kerala, India",
-      showTitle: false,                       // false hides the big "Collection one / PAAL" title block; the note still shows
-      note: "Paal (Malayalam: പാൽ) is the Malayalam word for milk, for the coconut milk in our products."
+      showTitle: false,                       // false hides the big "The Kerala edition / NEERATU" title block; the note still shows
+      note: "Neeratu (Malayalam: നീരാട്ട്) means the ritual bath. This is our Kerala edition: the bath as it was made at home in Kerala, from the kitchen and the garden."
     }
   ],
 
@@ -103,7 +105,7 @@ window.ULO = {
   ingredientsIntro: "A few things from a Kerala house and garden. These are the ingredients each product is built around.",  // PROVISIONAL copy
   ingredients: [
     { id: "coconut-milk", name: "Coconut milk", local: "തേങ്ങാപ്പാൽ",
-      note: "Our grandmothers scrubbed us clean with coconut milk. Ours is pressed from grated coconut and dried to a powder. Paal, the name of our first collection, is the Malayalam word for milk.",
+      note: "Our grandmothers scrubbed us clean with coconut milk. Ours is pressed from grated coconut and dried to a powder.",
       photo: { src: "images/coconut-milk.jpg", alt: "Hands breaking a coconut, milk pouring out", w: 1200, h: 800,
                credit: "Stock photograph by Roberto Muñoz, Pexels" } },
     { id: "hibiscus", name: "Hibiscus", local: "ചെമ്പരത്തി",
@@ -166,7 +168,7 @@ window.ULO = {
       when: "daily",
       scent: "patchouli",
       category: "body",
-      collection: "paal",
+      collection: "neeratu",
       status: "available",                    // "available" = can be added, "coming" = shown only
       price: null,                            // PLACEHOLDER
       stock: "hibiscus",
@@ -196,10 +198,10 @@ window.ULO = {
       when: "daily",
       scent: "unscented",
       category: "face",
-      collection: "paal",
+      collection: "neeratu",
       status: "available",
       price: null,                            // PLACEHOLDER
-      stock: "gram",
+      stock: "rose",
       art: "leaf",
       short: "Cherupayar podi, ground green gram, was the soap of the Kerala bathroom before soap. Podi keeps green gram at its heart, so it never leaves skin dry, with a little mild cleanser for a light lather. It stays dry until you wake it with water.",
       steps: [
@@ -224,7 +226,7 @@ window.ULO = {
       pack: "Jar",                            // PLACEHOLDER: size not given on the pamphlet
       scent: "jasmine",
       category: "hair",
-      collection: "paal",
+      collection: "neeratu",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "kokum",
@@ -253,7 +255,7 @@ window.ULO = {
       when: "weekly",
       scent: "jasmine",
       category: "body",
-      collection: "paal",
+      collection: "neeratu",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "rust",
@@ -286,7 +288,7 @@ window.ULO = {
       when: "after",
       scent: "vanilla",
       category: "body",
-      collection: "paal",
+      collection: "neeratu",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "butter",
@@ -314,7 +316,7 @@ window.ULO = {
       when: "after",
       scent: "cardamom",
       category: "body",
-      collection: "paal",
+      collection: "neeratu",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "pod",
@@ -394,7 +396,7 @@ window.ULO = {
       "That is why we chose the name Ulo, the Igbo word for home: at Ulo, beauty feels at home. These rituals involve self-massage and touch, so the beauty they make is not merely skin deep; a few unhurried minutes of them can calm you and lift your mood. That is why we say: at Ulo, come home to your body.",
       "ULO began at home, out of necessity. When Supriya's daughter was diagnosed with a deep vein thrombosis and was under treatment, the scrubs and soaps she had always used suddenly became harsh on her skin. So she went looking for what her grandmother had traditionally used: rice, coconut milk and a few plants from the backyard, mixed fresh. She worked out the recipes for herself, batch by batch, and the gentle mixes suited her skin through her recovery. Supriya watched, used them too, and decided the knowledge should not stay in one house.",
       "In Kerala self-care is part of the culture, and bathing was a ritual, not a rush: coconut milk pressed that morning, rice ground at home, and a grandmother who knew the order of things. This led to the beginning of ULO, a small company run from Vellayani, Thiruvananthapuram, by Supriya AR.",
-      "Our first collection is called Paal, from the Malayalam word for milk, because it is built around coconut milk, dried to a powder. Coconut milk is traditionally used in Kerala as a gentle cleanser, and it is moisturising and soothing on the skin. The collection has a body wash, a face wash powder, a shampoo butter, a weekly mask polish you mix with water, and two balms for after the bath, one for all year and one for when it turns cold.",
+      "Our first edition is Neeratu, the Kerala edition. Neeratu is the Malayalam word for the ritual bath, and the edition is built on what the Kerala bath was made from: coconut milk, hibiscus, red rice and green gram. Coconut milk is traditionally used in Kerala as a gentle cleanser, and it is moisturising and soothing on the skin. The edition has a body wash, a face wash powder, a shampoo butter, a weekly mask polish you mix with water, and two balms for after the bath, one for all year and one for when it turns cold.",
       "We are transparent about where we buy our ingredients and what goes into each product. Each product page shows its main ingredients, and the full ingredient list is printed on every pack.",
       "ULO is started by a family, and we want to build it with women. Our aim is to make the products in Kerala, in our own licensed unit, and to train women from low-income households to run it. We are at the beginning of that, and we will report what we actually do here, not what we hope to do."
     ],
