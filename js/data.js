@@ -47,6 +47,7 @@ window.ULO = {
     pod:      "#4f6843",
     sandal:   "#b58a5c",
     rose:     "#e6c3c1",              // Podi: light pink powder (green gram, hibiscus and rose petals)
+    shankhu:  "#5b3f8c",              // Poovu: the violet of the butterfly pea gel
     bark:     "#4a4433"
   },
 
@@ -82,6 +83,7 @@ window.ULO = {
     { id: "jasmine",   name: "Jasmine" },
     { id: "patchouli", name: "Patchouli" },
     { id: "cardamom",  name: "Cardamom" },
+    { id: "rose-geranium", name: "Rose geranium" },
     { id: "vanilla",   name: "Vanilla" },
     { id: "unscented", name: "Unscented" }
   ],
@@ -123,7 +125,7 @@ window.ULO = {
                credit: "Sanjay Acharya, CC BY-SA 4.0, via Wikimedia Commons",
                href: "https://commons.wikimedia.org/wiki/File:Green_Mung_Beans.jpg" } },
     { id: "jasmine", name: "Jasmine", local: "മുല്ല",
-      note: "Jasmine, mulla, was strung fresh into Kerala hair every morning. It is the scent of Mulla and Chamba, as an essential oil.",
+      note: "Jasmine, mulla, was strung fresh into Kerala hair every morning. It is the scent of Mulla, as an essential oil.",
       photo: { src: "images/jasmine.jpg", alt: "White jasmine flowers and buds on a green bush", w: 1200, h: 675,
                credit: "Mokkie, CC BY-SA 3.0, via Wikimedia Commons",
                href: "https://commons.wikimedia.org/wiki/File:Jasmine_(Jasminum_sambac).jpg" } },
@@ -144,7 +146,7 @@ window.ULO = {
       "For external use only.",
       "Patch-test on the inner arm 24 hours before first use.",
       "Stop if the skin becomes red, itchy or irritated.",
-      "Use within 8 weeks of the date on the pack (Podi keeps longer if dry).",
+      "Use within 8 weeks of the date on the pack (Poovu within 4 weeks).",
       "Store below 30 °C, out of direct sunlight.",
       "Keep out of reach of children."
     ]
@@ -164,7 +166,7 @@ window.ULO = {
       local: "ചെമ്പരത്തി",
       descriptor: "Hibiscus and coconut milk body wash",
       format: "Water-free paste. Rinse-off body wash.",
-      pack: "90 ml tube",
+      pack: "50 ml flip-top bottle",
       when: "daily",
       scent: "patchouli",
       category: "body",
@@ -183,9 +185,39 @@ window.ULO = {
       main: ["hibiscus", "coconut-milk"],
       cautions: [
         "Avoid the eyes; rinse with water if it gets in.",
-        "Close the cap and keep the tube out of the shower.",
+        "Keep water out of the bottle; close the cap after use.",
         "May tint pale towels.",
         "Contains coconut and patchouli essential oil."
+      ]
+    },
+    {
+      id: "enna",
+      name: "Enna",
+      local: "എണ്ണ",
+      descriptor: "Coconut cleansing oil",
+      format: "Cleansing oil that turns milky with water. Rinse-off, for the body.",
+      pack: "50 ml pump bottle",
+      when: "daily",
+      // scent: not set. The pack lists a fragrance (parfum) but not which one. PLACEHOLDER
+      category: "body",
+      collection: "neeratu",
+      status: "available",
+      price: null,                            // PLACEHOLDER
+      stock: "oil",
+      art: "drop",
+      short: "A Kerala bath began with oil. Enna is a coconut cleansing oil: massage it over the skin, add water and it turns milky, then rinses away clean.",
+      steps: [
+        { verb: "Pump",    text: "Into dry hands." },
+        { verb: "Massage", text: "Over dry or damp skin." },
+        { verb: "Add",     text: "A little water, until it turns milky." },
+        { verb: "Rinse",   text: "Rinse well." }
+      ],
+      main: [],
+      cautions: [
+        "Body only. Avoid the eyes; rinse with water if it gets in.",
+        "Makes the floor very slippery: rinse it.",
+        "Keep the bottle out of the shower.",
+        "Contains coconut-derived oil and fragrance."
       ]
     },
     {
@@ -194,7 +226,7 @@ window.ULO = {
       local: "പൊടി",
       descriptor: "Green gram face wash powder",
       format: "Dry powder, woken with water. Rinse-off wash for face and body.",
-      pack: "Jar",                            // PLACEHOLDER: size not given on the pamphlet
+      pack: "20 g, in a jar",
       when: "daily",
       scent: "unscented",
       category: "face",
@@ -218,12 +250,39 @@ window.ULO = {
       ]
     },
     {
+      id: "poovu",
+      name: "Poovu",
+      local: "പൂവ്",
+      descriptor: "Shankhupushpam gel serum",
+      format: "Violet leave-on gel serum, for the face. Kept in the fridge.",
+      pack: "25 g, in a jar",
+      when: "daily",
+      scent: "unscented",
+      category: "face",
+      collection: "neeratu",
+      status: "available",
+      price: null,                            // PLACEHOLDER
+      stock: "shankhu",
+      art: "flower",
+      short: "Shankhupushpam, the butterfly pea, climbs over Kerala fences with blue-violet flowers. Poovu is a light violet gel made with its flower. The colour is the flower's own, so it fades in light: the jar lives in its box, in the fridge.",
+      steps: [
+        { verb: "Take",   text: "A pea-sized amount." },
+        { verb: "Smooth", text: "Over a clean face, night or morning." }
+      ],
+      main: [],
+      cautions: [
+        "Keep in the fridge, in its box: the colour fades in light.",
+        "Avoid the eyes; rinse with water if it gets in.",
+        "Use within 4 weeks of the date on the pack."
+      ]
+    },
+    {
       id: "mulla",
       name: "Mulla",
       local: "മുല്ല",
       descriptor: "Conditioning shampoo butter",
       format: "Whipped, water-free shampoo butter. Rinse-off, for hair and scalp.",
-      pack: "Jar",                            // PLACEHOLDER: size not given on the pamphlet
+      pack: "30 g, in a jar",
       scent: "jasmine",
       category: "hair",
       collection: "neeratu",
@@ -249,11 +308,11 @@ window.ULO = {
       id: "chamba",
       name: "Chamba",
       local: "ചമ്പ",
-      descriptor: "Coconut milk, red rice and jasmine mask polish",
+      descriptor: "Coconut milk, red rice and rose geranium mask polish",
       format: "Dry powder, mixed with water before use. A rinse-off mask and body polish.",
-      pack: "100 g sifter, with a desiccant packet",
+      pack: "50 g sifter, with a desiccant packet",
       when: "weekly",
-      scent: "jasmine",
+      scent: "rose-geranium",
       category: "body",
       collection: "neeratu",
       status: "available",
@@ -269,13 +328,13 @@ window.ULO = {
         { verb: "Massage", text: "Massage for 1–2 minutes." },
         { verb: "Rinse",   text: "Rinse. Follow with Venna or Elam." }
       ],
-      main: ["chamba-rice", "coconut-milk", "jasmine"],
+      main: ["chamba-rice", "coconut-milk"],
       cautions: [
         "Not on broken, sunburnt, freshly shaved or waxed skin.",
         "Pour, do not puff; avoid breathing in the powder.",
         "Rinse the floor; it can be slippery.",
         "Keep the bottle dry.",
-        "Contains coconut and jasmine essential oil."
+        "Contains coconut and rose geranium essential oil."
       ]
     },
     {
@@ -284,7 +343,7 @@ window.ULO = {
       local: "വെണ്ണ",
       descriptor: "Kokum and coconut milk body balm",
       format: "Leave-on body balm, made without water. For all year.",
-      pack: "About 45 g, in a jar",
+      pack: "30 g, in a jar",
       when: "after",
       scent: "vanilla",
       category: "body",
@@ -312,7 +371,7 @@ window.ULO = {
       local: "ഏലം",
       descriptor: "Sal butter and cardamom winter balm",
       format: "Leave-on body balm, made without water. For colder weather.",
-      pack: "About 45 g, in a jar",
+      pack: "30 g, in a jar",
       when: "after",
       scent: "cardamom",
       category: "body",
@@ -399,11 +458,13 @@ window.ULO = {
       { title: "Why we started",
         text: ["ULO began out of necessity. After a serious illness, one of us could no longer use the skincare she had always relied on. She went back to how the bath was made at home in Kerala: fresh coconut milk, crushed hibiscus, rice, green gram, a spoon of oil. It suited her skin, and we wanted to keep that knowledge from dying out."] },
       { title: "What we make",
-        text: ["Six products, in our first edition, Neeratu (the Kerala edition):"],
+        text: ["Eight products, in our first edition, Neeratu (the Kerala edition):"],
         list: ["Chembarathi: hibiscus and coconut milk body wash",
+               "Enna: coconut cleansing oil",
                "Podi: green gram face wash powder",
+               "Poovu: shankhupushpam (butterfly pea) violet gel serum, for the face",
                "Mulla: conditioning shampoo butter",
-               "Chamba: red rice and coconut milk mask polish, once a week",
+               "Chamba: red rice, coconut milk and rose geranium mask polish, once a week",
                "Venna: kokum body balm, for all year",
                "Elam: sal butter and cardamom balm, for colder weather"] },
       { title: "How we make them",

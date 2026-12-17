@@ -212,15 +212,15 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   font: 200 clamp(92px, 29vw, 190px)/.95 var(--sans); letter-spacing: .2em; margin-right: -.2em;
   text-shadow: -1.5px -1.5px 0 var(--lo), 1.5px 1.5px 0 var(--hi);
 }
-.lockup__row { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 5vw, 34px); margin-top: 14px; }
+.lockup__row { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 5vw, 34px); margin-top: 8px; }
 .lockup__t { font: 500 12px/1 var(--sans); letter-spacing: .36em; margin-right: -.36em; text-transform: uppercase; width: 5.6em; }
 .lockup__row .lockup__t:first-child { text-align: right; margin-right: 0; }
 .lockup__row .lockup__t:last-child { text-align: left; }
-.lockup__t--below { margin-top: 8px; width: auto; }
+.lockup__t--above { margin-top: 14px; width: auto; }
 .lockup { --mh: clamp(58px, 16vw, 82px); }
 .lockup .mark { height: var(--mh); stroke-width: 1.5; }
 .lockup__row { align-items: flex-start; }
-.lockup__row .lockup__t { margin-top: calc(var(--mh) * .28 - .5em); }
+.lockup__row .lockup__t { margin-top: calc(var(--mh) * .72 - .5em); }
 .hero__h { font: 300 clamp(36px, 9.6vw, 64px)/1.04 var(--serif); letter-spacing: -.015em; max-width: 12em; }
 .hero__sub { margin-top: 18px; font-size: 19px; line-height: 1.5; max-width: 34em; }
 .hero__act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
@@ -483,10 +483,10 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .foot__in { display: grid; gap: 32px; }
 .foot .lockup { align-items: flex-start; }
 .foot .lockup__word { font-size: 72px; color: #2a261d; }
-.foot .lockup__row { gap: 14px; margin-top: 10px; }
+.foot .lockup__row { gap: 14px; margin-top: 6px; }
 .foot .lockup { --mh: 44px; }
 .foot .lockup__t { font-size: 10px; color: #3a3529; width: 5.2em; }
-.foot .lockup__t--below { align-self: center; margin-left: 0; }
+.foot .lockup__t--above { align-self: center; margin-left: 0; margin-top: 10px; }
 .foot .lockup { width: max-content; align-items: center; }
 .foot .e-mid { stroke: rgba(255, 255, 255, .1); }
 .foot__nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }

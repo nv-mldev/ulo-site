@@ -2,16 +2,16 @@
   ULO — the logo, in one place.
 
   The interim mark is redrawn here as type and inline SVG (thin wide capitals,
-  three concentric-ring circles in a triangle, one for each of BODY / SOUL / HOME (13 Dec 2026; was a vertical stack and SKIN). When the final
+  three concentric-ring circles in a triangle, pointing up, one for each of SOUL (top), BODY and HOME (13 Dec 2026; was a vertical stack and SKIN). When the final
   logo arrives, replace the three functions below and nothing else changes.
 */
 window.ULO_LOGO = (function () {
 
   /* Three circles of three concentric rings, in a triangle:
-     top left = Body, top right = Soul, bottom = Home. */
+     point up: top = Soul, bottom left = Body, bottom right = Home. */
   function mark(cls) {
     var rings = "";
-    [[16, 16], [47, 16], [31.5, 42.8]].forEach(function (c) {
+    [[31.5, 16], [16, 42.8], [47, 42.8]].forEach(function (c) {
       [15, 10, 5].forEach(function (r) {
         rings += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + r + '"/>';
       });
@@ -32,12 +32,12 @@ window.ULO_LOGO = (function () {
   function lockup(name, triad) {
     return '<div class="lockup" role="img" aria-label="' + name + '. ' + triad.join(", ") + '.">' +
              '<span class="lockup__word emboss">' + name + '</span>' +
+             '<span class="lockup__t lockup__t--above emboss">' + triad[1] + '</span>' +
              '<span class="lockup__row">' +
                '<span class="lockup__t emboss">' + triad[0] + '</span>' +
                mark() +
-               '<span class="lockup__t emboss">' + triad[1] + '</span>' +
+               '<span class="lockup__t emboss">' + triad[2] + '</span>' +
              '</span>' +
-             '<span class="lockup__t lockup__t--below emboss">' + triad[2] + '</span>' +
            '</div>';
   }
 
