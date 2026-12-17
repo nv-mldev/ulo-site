@@ -409,8 +409,8 @@ window.ULO = {
       name: "Cleanse",
       when: "Every day",
       perWeek: 7,
-      intro: "Let go. Chembarathi for the body, Podi for the face, Mulla for the hair.",
-      products: ["chembarathi", "podi", "mulla"],
+      intro: "Let go. Enna, then Chembarathi, for the body; Podi for the face; Mulla for the hair.",
+      products: ["enna", "chembarathi", "podi", "mulla"],
       then: "seal"
     },
     {
