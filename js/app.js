@@ -415,6 +415,178 @@
       '<p class="fine">' + cap(words(all.length)) + " products, in the order you use them. " + esc(B.priceNote) + "</p></div></section>";
   }
 
+  /* ======================= the order, as a map =========================
+     Home page. The rituals are stamped discs joined by arrows: daily rituals
+     on the main line, a weekly one on a branch between the first two.
+     Choosing a disc stamps its products in, one after another, in the
+     order they are used. Motion only runs on entering view or on a click,
+     and is off under prefers-reduced-motion (the end state is the base style). */
+
+  var flowSel = null;
+  var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function flowShape(seq) {
+    var weekly = function (r) { return r.perWeek && r.perWeek < 7; };
+    var mainLine = seq.filter(function (r) { return !weekly(r); }), branch = seq.filter(weekly);
+    return mainLine.length === 2 && branch.length === 1 ? { main: mainLine, branch: branch[0] } : { main: seq, branch: null };
+  }
+
+  /* Geometry in viewBox units: w = wide map (1000 across), t = tall map (360 across). */
+  function flowGeometry(shape) {
+    if (shape.branch) {
+      var a = shape.main[0], b = shape.main[1], p = shape.branch;
+      return {
+        W: [1000, 400], T: [360, 570],
+        nodes: [[a, 170, 130, 110, 85], [p, 500, 300, 250, 285], [b, 830, 130, 110, 485]],
+        paths: [
+          { to: b.id, w: "M262 130 L738 130", wh: [738, 130, 0], t: "M110 157 L110 413", th: [110, 413, 90],
+            label: "every day", lw: [500, 114, 0], lt: [92, 285, -90] },
+          { to: p.id, w: "M236 196 C290 290 340 300 408 300", wh: [408, 300, 0], t: "M165 105 C235 115 250 160 250 213", th: [250, 213, 90],
+            label: "once a week", lw: [300, 330, 0], lt: [305, 140, 0] },
+          { to: b.id, w: "M592 300 C660 300 710 290 764 196", wh: [764, 196, -60], t: "M250 357 C250 410 225 455 172 478", th: [172, 478, 156] }
+        ]
+      };
+    }
+    var n = shape.main.length, g = { W: [1000, 260], T: [360, 95 * 2 + (n - 1) * 230], nodes: [], paths: [] };
+    shape.main.forEach(function (r, i) {
+      var x = 1000 * (i + 0.5) / n, y = 95 + i * 230;
+      g.nodes.push([r, x, 130, 180, y]);
+      if (i) {
+        var px = 1000 * (i - 0.5) / n;
+        g.paths.push({ to: r.id, w: "M" + (px + 92) + " 130 L" + (x - 92) + " 130", wh: [x - 92, 130, 0],
+                       t: "M180 " + (y - 230 + 72) + " L180 " + (y - 72), th: [180, y - 72, 90] });
+      }
+    });
+    return g;
+  }
+
+  function flowSvg(g, wide) {
+    var V = wide ? g.W : g.T, k = wide ? "w" : "t";
+    return '<svg class="flow__svg flow__svg--' + k + '" viewBox="0 0 ' + V[0] + " " + V[1] + '" aria-hidden="true" focusable="false">' +
+      g.paths.map(function (p, i) {
+        var h = p[k + "h"], l = p["l" + k];
+        return '<g class="flow__arrow" data-to="' + p.to + '" style="--d:' + (i * 0.28) + 's">' +
+          '<path class="flow__line" pathLength="1" d="' + p[k] + '"/>' +
+          '<path class="flow__head" d="M-11,-6 L0,0 L-11,6" transform="translate(' + h[0] + " " + h[1] + ") rotate(" + h[2] + ')"/>' +
+          (p.label ? '<text class="flow__lbl" transform="translate(' + l[0] + " " + l[1] + ") rotate(" + l[2] + ')">' + esc(p.label) + "</text>" : "") +
+          "</g>";
+      }).join("") + "</svg>";
+  }
+
+  function flowMap(seq) {
+    var g = flowGeometry(flowShape(seq));
+    var nodes = g.nodes.map(function (nd) {
+      var r = nd[0], i = seq.indexOf(r), lead = isOne(r) ? pickOf(r) : ritualProducts(r)[0];
+      var pos = "--x:" + (nd[1] / g.W[0] * 100) + "%;--y:" + (nd[2] / g.W[1] * 100) + "%;--tx:" + (nd[3] / g.T[0] * 100) + "%;--ty:" + (nd[4] / g.T[1] * 100) + "%;";
+      return '<button type="button" class="flow__node stock" data-flow="' + r.id + '" aria-pressed="' + (r.id === flowSel) + '" aria-controls="flow-stage" style="' + rStock(r) + pos + "--n:" + i + '">' +
+        (lead ? '<span class="flow__bg" aria-hidden="true">' + seal(lead) + "</span>" : "") +
+        '<span class="flow__no" aria-hidden="true">' + (i + 1) + "</span>" +
+        '<span class="flow__nm">' + esc(r.name) + '</span><span class="flow__wh">' + esc(r.when || "") + "</span></button>";
+    }).join("");
+    return '<div class="flow__map" style="--wa:' + g.W[0] + "/" + g.W[1] + ";--ta:" + g.T[0] + "/" + g.T[1] + '">' +
+      flowSvg(g, true) + flowSvg(g, false) + nodes + "</div>";
+  }
+
+  function stepLine(s) {
+    if (!s) return "";
+    var t = s.text, v = s.verb;
+    var rest = t.toLowerCase().indexOf(v.toLowerCase()) === 0 ? t.slice(v.length) : " " + t.charAt(0).toLowerCase() + t.slice(1);
+    return '<p class="flow__step"><b>' + esc(v) + "</b>" + esc(rest) + "</p>";
+  }
+
+  function flowStage(r) {
+    var seq = sequence(), ps = ritualProducts(r), one = isOne(r), solo = ps.length === 1, n = seq.indexOf(r);
+    var items = ps.map(function (p, i) {
+      var href = "#/product/" + p.id;
+      return (one && i ? '<li class="flow__or" style="--i:' + i + '" aria-hidden="true"><span>or</span></li>' : "") +
+        '<li class="flow__item" style="' + pStock(p) + "--i:" + i + '">' +
+          '<a class="flow__disc stock" href="' + href + '" tabindex="-1" aria-hidden="true">' + seal(p) +
+            (one || solo ? "" : '<span class="flow__num">' + (i + 1) + "</span>") + "</a>" +
+          '<div class="flow__txt"><a class="flow__name" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "flow__local") +
+            '<p class="flow__desc">' + esc(p.descriptor) + "</p>" + stepLine((p.steps || [])[0]) +
+            (one || solo ? '<div class="flow__add">' + addBtn(p, { cls: "btn--sm" }) + "</div>" : "") + "</div>" +
+          (!one && i < ps.length - 1 ? '<span class="flow__link" aria-hidden="true"></span>' : "") +
+        "</li>";
+    }).join("");
+    return '<header class="flow__head"><p class="label">' + (n > -1 ? cap(words(n + 1)) + " · " : "") + esc(r.when || "") + "</p>" +
+        '<h3 class="flow__title">' + esc(r.name) + "</h3>" + (r.intro ? '<p class="flow__intro">' + esc(r.intro) + "</p>" : "") + "</header>" +
+      '<p class="label label--rule flow__count">' + (ps.length > 1 ? (one ? "Choose one of " + words(ps.length) : "You use all " + words(ps.length) + ", in this order") : "You do it with") + "</p>" +
+      '<ol class="flow__track' + (one ? " flow__track--one" : "") + '" style="--k:' + ps.length + '">' + items + "</ol>" +
+      '<div class="flow__act">' + (!one && ritualBuyable(r).length > 1 ? addRitualBtn(r, "btn--lg") : "") +
+        '<a class="more" href="#/ritual/' + r.id + '">Every step of ' + esc(r.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a></div>';
+  }
+
+  function flow(seq) {
+    if (!seq.length) return "";
+    if (!flowSel || !ritual(flowSel)) flowSel = seq[0].id;
+    return '<div class="flow">' + flowMap(seq) +
+      '<p class="flow__hint"><span aria-hidden="true">↑</span> Choose a ritual to see what goes in</p>' +
+      '<div class="flow__stage" id="flow-stage">' + flowStage(ritual(flowSel)) + "</div>" +
+      '<p class="sr" aria-live="polite" id="flow-say"></p></div>';
+  }
+
+  function flowPlay(el, lead) {
+    if (!el || REDUCE) return;
+    el.style.setProperty("--lead", (lead || 0) + "ms");
+    el.classList.remove("is-playing"); void el.offsetWidth; el.classList.add("is-playing");
+  }
+  function flowLight(root) {
+    root.querySelectorAll(".flow__arrow").forEach(function (a) { a.classList.toggle("is-lit", a.getAttribute("data-to") === flowSel); });
+  }
+  /* A dot runs along each arrow into the chosen ritual, then its products stamp in. */
+  function flowRun(root) {
+    var svg = Array.prototype.filter.call(root.querySelectorAll(".flow__svg"), function (s) { return s.getBoundingClientRect().width > 0; })[0];
+    if (!svg || REDUCE) return 0;
+    var ran = 0;
+    svg.querySelectorAll('.flow__arrow[data-to="' + flowSel + '"] .flow__line').forEach(function (line) {
+      var NS = "http://www.w3.org/2000/svg", dot = document.createElementNS(NS, "circle"), mv = document.createElementNS(NS, "animateMotion");
+      dot.setAttribute("r", svg.classList.contains("flow__svg--w") ? 7 : 6); dot.setAttribute("class", "flow__dot");
+      mv.setAttribute("dur", "0.5s"); mv.setAttribute("fill", "freeze"); mv.setAttribute("begin", "indefinite");
+      mv.setAttribute("path", line.getAttribute("d")); mv.setAttribute("calcMode", "spline");
+      mv.setAttribute("keyTimes", "0;1"); mv.setAttribute("keySplines", ".4 0 .2 1");
+      dot.appendChild(mv); svg.appendChild(dot); mv.beginElement(); ran = 1;
+      setTimeout(function () { dot.remove(); }, 900);
+    });
+    return ran ? 420 : 0;
+  }
+
+  var flowIo;
+  function watchFlow() {
+    var root = main.querySelector(".flow");
+    if (!root) return;
+    flowLight(root);
+    if (REDUCE || !("IntersectionObserver" in window)) { root.classList.add("is-in"); return; }
+    if (flowIo) flowIo.disconnect();
+    flowIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        root.classList.add("is-in");
+        flowPlay(root.querySelector(".flow__stage"), 900);
+        flowIo.disconnect();
+      });
+    }, { threshold: 0.25 });
+    flowIo.observe(root);
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-flow]");
+    if (!t) return;
+    var root = t.closest(".flow"), r = ritual(t.getAttribute("data-flow"));
+    if (!root || !r) return;
+    flowSel = r.id;
+    root.querySelectorAll("[data-flow]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
+    flowLight(root);
+    t.classList.remove("is-hit"); void t.offsetWidth; t.classList.add("is-hit");
+    var stage = root.querySelector(".flow__stage");
+    stage.innerHTML = flowStage(r);
+    paintButtons();
+    var said = root.querySelector("#flow-say");
+    if (said) said.textContent = r.name + ": " + listNames(ritualProducts(r), isOne(r) ? "or" : "and") + ".";
+    flowPlay(stage, flowRun(root));
+    /* On a phone the stage is below the map: bring it up so the stamping is seen. */
+    if (stage.getBoundingClientRect().top > window.innerHeight * 0.62) setTimeout(function () { scrollToId("flow-stage"); }, REDUCE ? 0 : 260);
+  });
+
   function safetyBlock() {
     if (!D.safety) return "";
     return '<aside class="safety" aria-labelledby="safety-h">' + LOGO.mark("mark--ink") + '<div><h3 class="label" id="safety-h">' + esc(D.safety.title) + "</h3><ul>" +
@@ -517,8 +689,7 @@
     html += '<section class="sec wrap" id="sequence" tabindex="-1">' +
       '<header class="sec__head"><p class="label">' + cap(words(seq.length)) + " ritual" + (seq.length === 1 ? "" : "s") + ", in order</p>" +
       '<h2 class="h-serif">' + esc(D.home.sequenceTitle) + '</h2><p class="lede">' + esc(D.home.sequenceIntro) + "</p></header>" +
-      '<div class="chapters" data-n="' + seq.length + '">' + seq.map(function (r, i) { return chapter(r, i, seq.length); }).join("") + "</div>" +
-      builder() + "</section>";
+      flow(seq) + builder() + "</section>";
 
     if (rhythm.length) {
       html += '<section class="sec wrap week"><header class="sec__head"><p class="label">One week</p><h2 class="h-serif">How often</h2></header>' +
@@ -869,6 +1040,7 @@
     });
     paintButtons();
     watchSteps();
+    watchFlow();
     var samePath = lastPath === r.path;
     if (!keepScroll && !samePath) {
       window.scrollTo(0, 0);
