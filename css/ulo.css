@@ -1268,7 +1268,9 @@ html.qv-open { overflow: hidden; }
 
 /* "Who's at home": pets on the story page */
 .home-pets { margin-top: 48px; }
-.pets { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 200px)); gap: 18px; }
+.pets { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .pets { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
 .pet { display: grid; gap: 4px; align-content: start; }
 .pet__img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); background: var(--ground-2); margin-bottom: 6px; display: block; }
 .pet__img--drawn { display: grid; place-items: center; padding: 14%; box-sizing: border-box; margin: 0 0 6px; }

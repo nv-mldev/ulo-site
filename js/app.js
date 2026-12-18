@@ -606,6 +606,16 @@
       '<path class="cat__l cat__whisk" pathLength="1" d="M40 96 L22 94 M40 99 L24 102 M78 96 L96 94 M78 99 L94 102"/>' +
       '<text class="cat__z" x="104" y="30">z</text><text class="cat__z cat__z2" x="118" y="18">z</text></svg>';
   }
+  /* A dog in the same single line, lying down, for the pets on the story page. */
+  function dogSvg() {
+    return '<svg class="cat__svg" viewBox="0 0 220 130" aria-hidden="true" focusable="false">' +
+      '<path class="cat__l" pathLength="1" d="M78 74 C104 62 160 62 182 80 C196 92 194 106 180 110 L78 110"/>' +
+      '<path class="cat__l cat__tail" pathLength="1" d="M186 88 C200 82 208 70 202 60"/>' +
+      '<path class="cat__l" pathLength="1" d="M34 82 C32 64 46 54 62 56 C78 58 88 72 84 88 C80 102 64 108 50 106 C40 104 35 94 34 82 Z"/>' +
+      '<path class="cat__l" pathLength="1" d="M46 60 C34 62 28 78 34 92 C42 88 46 76 50 64"/>' +
+      '<path class="cat__l cat__face" pathLength="1" d="M36 88 C26 90 20 96 24 101 C28 105 40 103 44 98 M22 96 l5 0 M56 80 q3 2 6 0"/>' +
+      '<path class="cat__l" pathLength="1" d="M70 110 L44 112 C38 112 38 118 44 118 L84 118"/></svg>';
+  }
   function mascot(key) {
     var M = B.mascot;
     if (!M || !M[key]) return "";
@@ -616,13 +626,13 @@
   function family(F) {
     if (!F || !(F.members || []).length) return "";
     return '<section class="tale__sec home-pets"><h2 class="tale__h">' + esc(F.title) + '</h2><div class="tale__body">' +
-      (F.intro ? "<p>" + esc(F.intro) + "</p>" : "") +
+      (F.intro ? "<p>" + esc(F.intro) + "</p>" : "") + "</div></section>" +
       '<ul class="pets" aria-label="' + esc(F.title) + '">' + F.members.map(function (m) {
         return '<li class="pet">' + (m.photo
             ? '<img class="pet__img" src="' + esc(m.photo.src) + '" alt="' + esc(m.photo.alt || m.name) + '" width="600" height="600" loading="lazy">'
-            : '<span class="pet__img pet__img--drawn cat" data-reveal>' + catSvg() + "</span>") +
+            : '<span class="pet__img pet__img--drawn cat" data-reveal>' + (m.kind === "dog" ? dogSvg() : catSvg()) + "</span>") +
           '<p class="mate__name">' + esc(m.name) + "</p>" + (m.note ? '<p class="mate__role">' + esc(m.note) + "</p>" : "") + "</li>";
-      }).join("") + "</ul></div></section>";
+      }).join("") + "</ul>";
   }
 
   /* Anything marked data-reveal gets .is-in once it is on screen. */

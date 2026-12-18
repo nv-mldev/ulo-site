@@ -522,14 +522,18 @@ window.ULO = {
       ]
     },
     /* "Who's at home": the pets, after the team. A member with no `photo`
-       shows the line drawing of a cat until a photo is added. To add one:
+       shows a line drawing (`kind`: "cat" or "dog") until a photo is added. To add one:
        put the picture in images/ (square, about 900 px) and set
        photo: { src: "images/<name>.jpg", alt: "..." }.  PROVISIONAL copy. */
     family: {
       title: "Who's at home",
       intro: "Ulo means home, and home is not only the three of us. These are the ones who share the house with the trials.",
       members: [
-        { name: "Maakri", note: "Supriya's cat", photo: null }
+        { name: "Maakri", kind: "cat", note: "Cat", photo: null },
+        { name: "Aakri",  kind: "cat", note: "Cat", photo: null },
+        { name: "Peekri", kind: "cat", note: "Cat", photo: null },
+        { name: "Butter", kind: "dog", note: "Apoorva's dog", photo: null },
+        { name: "Bubbly", kind: "dog", note: "Apoorva's dog", photo: null }
       ]
     },
     pull: "When we say ritual, we mean traditional plants and the knowledge of how to use them, brought into modern life.",
