@@ -24,12 +24,19 @@ window.ULO = {
     parent: "Radhu's",                        // parent company, shown in the footer
     parentNote: "Supriya is starting Radhu's to bring her mother's ideas to life.",  // PLACEHOLDER wording from the founders
     proprietor: "Supriya",
-    location: "Vellayani, Thiruvananthapuram, Kerala, India",
+    location: "Vellayani, Thiruvananthapuram, Keralam, India",
     email: "hello@ulobodycare.com",           // PLACEHOLDER: mailbox not confirmed
     whatsapp: "91XXXXXXXXXX",                 // PLACEHOLDER: business WhatsApp number
     copyrightYear: 2026,
     pricePlaceholder: "₹ —",                  // PLACEHOLDER: shown when a product has price: null
-    cartName: "Your bath"                     // what the cart is called everywhere
+    cartName: "Your bath",                    // what the cart is called everywhere
+    /* Maakri, Supriya's cat, drawn in one line where a page would be empty.
+       PROVISIONAL copy: change the words here; delete a line to hide her there. */
+    mascot: {
+      name: "Maakri",
+      emptyBath: "Maakri is keeping your bath warm until you choose something.",
+      missing: "Maakri seems to have sat on this page."
+    }
   },
 
   /* ------------------------------------------------------------------
@@ -57,16 +64,21 @@ window.ULO = {
      entry here when a new collection exists; the shop then groups and
      filters by collection without any design change.
   ------------------------------------------------------------------ */
+  /* Editions. The home page opens with the one marked current; add the next
+     edition as another entry here. moreEditions is the line shown under it. */
+  moreEditions: "More editions are on the way.",
   collections: [
     {
       id: "neeratu",
-      name: "Neeratu",
+      name: "Neeraattu",
       local: "നീരാട്ട്",
-      label: "The Kerala edition",            // shown in place of "Collection one"
+      label: "The Keralam Edition",           // shown in place of "Collection one"
+      edition: "Edition one",                 // shown above the name at the top of the home page
+      current: true,                          // the edition the home page opens with
       meaning: "the ritual bath",
-      origin: "Kerala, India",
-      showTitle: false,                       // false hides the big "The Kerala edition / NEERATU" title block; the note still shows
-      note: "Neeratu (Malayalam: നീരാട്ട്) means the ritual bath. This is our Kerala edition: the bath as it was made at home in Kerala, from the kitchen and the garden."
+      origin: "Keralam, India",
+      showTitle: false,                       // false hides the big "The Keralam Edition / NEERAATTU" title block; the note still shows
+      note: "Neeraattu (Malayalam: നീരാട്ട്) means the ritual bath. This is our Keralam Edition: the bath as it was made at home in Keralam, from the kitchen and the garden."
     }
   ],
 
@@ -104,32 +116,32 @@ window.ULO = {
      plain sentences (no claims); `photo` is { src, alt, w, h, credit, href }.
      Order here is the order on the home page and the Ingredients page.
   ------------------------------------------------------------------ */
-  ingredientsIntro: "A few things from a Kerala house and garden. These are the ingredients each product is built around.",  // PROVISIONAL copy
+  ingredientsIntro: "A few things from a Keralam house and garden. These are the ingredients each product is built around.",  // PROVISIONAL copy
   ingredients: [
     { id: "coconut-milk", name: "Coconut milk", local: "തേങ്ങാപ്പാൽ",
       note: "Our grandmothers scrubbed us clean with coconut milk. Ours is pressed from grated coconut and dried to a powder.",
       photo: { src: "images/coconut-milk.jpg", alt: "Hands breaking a coconut, milk pouring out", w: 1200, h: 800,
                credit: "Stock photograph by Roberto Muñoz, Pexels" } },
     { id: "hibiscus", name: "Hibiscus", local: "ചെമ്പരത്തി",
-      note: "Every Kerala house had a hibiscus hedge, and its leaves and flowers were crushed in water into thaali, a soft, slippery wash. We use the flower, dried and ground to a powder.",
+      note: "Every Keralam house had a hibiscus hedge, and its leaves and flowers were crushed in water into thaali, a soft, slippery wash. We use the flower, dried and ground to a powder.",
       photo: { src: "images/hibiscus.jpg", alt: "A red hibiscus flower among green leaves", w: 1200, h: 857,
                credit: "Krzysztof Ziarnek (Kenraiz), CC BY-SA 4.0, via Wikimedia Commons",
                href: "https://commons.wikimedia.org/wiki/File:Hibiscus_rosa-sinensis_kz01.jpg" } },
-    { id: "chamba-rice", name: "Chamba red rice",
-      note: "Kerala's red parboiled chamba rice, roasted and milled to flour and soft granules.",
+    { id: "chamba-rice", name: "Chamba red rice", local: "പാലക്കാടൻ മട്ട",   // Palakkadan Matta
+      note: "Keralam's red parboiled chamba rice, roasted and milled to flour and soft granules.",
       photo: { src: "images/chamba-rice.jpg", alt: "Red rice on a wooden spoon", w: 1200, h: 800,
                credit: "Stock photograph by Polina Tankilevitch, Pexels" } },
     { id: "green-gram", name: "Green gram", local: "ചെറുപയർ",
-      note: "Cherupayar podi, ground green gram, was the soap of the Kerala bathroom before soap.",
+      note: "Cherupayar podi, ground green gram, was the soap of the Keralam bathroom before soap.",
       photo: { src: "images/green-gram.jpg", alt: "A heap of whole green gram", w: 1200, h: 800,
                credit: "Sanjay Acharya, CC BY-SA 4.0, via Wikimedia Commons",
                href: "https://commons.wikimedia.org/wiki/File:Green_Mung_Beans.jpg" } },
     { id: "jasmine", name: "Jasmine", local: "മുല്ല",
-      note: "Jasmine, mulla, was strung fresh into Kerala hair every morning. It is the scent of Mulla, as an essential oil.",
+      note: "Jasmine, mulla, was strung fresh into Keralam hair every morning. It is the scent of Mulla, as an essential oil.",
       photo: { src: "images/jasmine.jpg", alt: "White jasmine flowers and buds on a green bush", w: 1200, h: 675,
                credit: "Mokkie, CC BY-SA 3.0, via Wikimedia Commons",
                href: "https://commons.wikimedia.org/wiki/File:Jasmine_(Jasminum_sambac).jpg" } },
-    { id: "kokum", name: "Kokum butter",
+    { id: "kokum", name: "Kokum butter", local: "പുനാർപുളി",   // Punaarpuli
       note: "The fat of a Western Ghats fruit tree, pressed from the seeds of the kokum fruit.",
       photo: { src: "images/kokum.jpg", alt: "Dark red kokum fruits, some cut open, on a steel plate", w: 1200, h: 1034,
                credit: "Kokum fruit. Phadke09, CC BY-SA 4.0, via Wikimedia Commons",
@@ -175,7 +187,7 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "hibiscus",
       art: "hibiscus",
-      short: "Every Kerala house had a hibiscus hedge, and its leaves and flowers were crushed in water into thaali, a soft, slippery wash. Chembarathi keeps that wash as a water-free paste with hibiscus flower and coconut milk, and a mild cleanser that lathers without stripping.",
+      short: "Every Keralam house had a hibiscus hedge, and its leaves and flowers were crushed in water into thaali, a soft, slippery wash. Chembarathi keeps that wash as a water-free paste with hibiscus flower and coconut milk, and a mild cleanser that lathers without stripping.",
       steps: [
         { verb: "Squeeze", text: "About a tablespoon into a dry palm." },
         { verb: "Lather",  text: "Add a little water and work up." },
@@ -205,7 +217,7 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "oil",
       art: "drop",
-      short: "A Kerala bath began with oil. Enna is a coconut cleansing oil: massage it over the skin, add water and it turns milky, then rinses away clean.",
+      short: "A Keralam bath began with oil. Enna is a coconut cleansing oil: massage it over the skin, add water and it turns milky, then rinses away clean.",
       steps: [
         { verb: "Pump",    text: "Into dry hands." },
         { verb: "Massage", text: "Over dry or damp skin." },
@@ -235,7 +247,7 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "rose",
       art: "leaf",
-      short: "Cherupayar podi, ground green gram, was the soap of the Kerala bathroom before soap. Podi keeps green gram at its heart, so it never leaves skin dry, with a little mild cleanser for a light lather. It stays dry until you wake it with water.",
+      short: "Cherupayar podi, ground green gram, was the soap of the Keralam bathroom before soap. Podi keeps green gram at its heart, so it never leaves skin dry, with a little mild cleanser for a light lather. It stays dry until you wake it with water.",
       steps: [
         { verb: "Wet",     text: "One level teaspoon in a wet palm, with a teaspoon of water or rose water." },
         { verb: "Lather",  text: "Work it into a lather." },
@@ -264,7 +276,7 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "shankhu",
       art: "flower",
-      short: "Shankhupushpam, the butterfly pea, climbs over Kerala fences with blue-violet flowers. Poovu is a light violet gel made with its flower. The colour is the flower's own, so it fades in light: the jar lives in its box, in the fridge.",
+      short: "Shankhupushpam, the butterfly pea, climbs over Keralam fences with blue-violet flowers. Poovu is a light violet gel made with its flower. The colour is the flower's own, so it fades in light: the jar lives in its box, in the fridge.",
       steps: [
         { verb: "Take",   text: "A pea-sized amount." },
         { verb: "Smooth", text: "Over a clean face, night or morning." }
@@ -290,7 +302,7 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "kokum",
       art: "flower",
-      short: "Jasmine, mulla, was strung fresh into Kerala hair every morning. Mulla is a whipped, water-free shampoo butter that washes and conditions in one: a mild cleanser softened with kokum butter and coconut milk. Hair comes out clean and conditioned, not squeaky.",
+      short: "Jasmine, mulla, was strung fresh into Keralam hair every morning. Mulla is a whipped, water-free shampoo butter that washes and conditions in one: a mild cleanser softened with kokum butter and coconut milk. Hair comes out clean and conditioned, not squeaky.",
       steps: [
         { verb: "Scoop", text: "An almond-sized scoop, with dry fingers." },
         { verb: "Rub",   text: "Rub it between wet palms." },
@@ -319,7 +331,7 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "rust",
       art: "grain",
-      short: "Our grandmothers' coconut-milk scrub. Kerala's red parboiled chamba rice is roasted and milled to flour and soft granules, and blended with coconut milk. With water it turns milky: a mask first, then a gentle polish.",
+      short: "Our grandmothers' coconut-milk scrub. Keralam's red parboiled chamba rice is roasted and milled to flour and soft granules, and blended with coconut milk. With water it turns milky: a mask first, then a gentle polish.",
       steps: [
         { verb: "Shake",   text: "Shake the closed container." },
         { verb: "Mix",     text: "Mix 3 level tablespoons with 7 teaspoons of water." },
@@ -430,7 +442,12 @@ window.ULO = {
       perWeek: 7,
       intro: "Build up. Venna all year, Elam when it turns cold.",
       products: ["venna", "elam"],
-      pick: "one"
+      pick: "one",
+      /* Shown on hover (or briefly after a tap) wherever the choice is made. No season or month is assumed: people buy from everywhere. */
+      chooseTips: {
+        venna: "For every day, all year.",
+        elam: "Richer and warmer, for when your weather turns cold."
+      }
     }
   ],
 
@@ -439,6 +456,18 @@ window.ULO = {
      through, and the order the cart is shown in.
   ------------------------------------------------------------------ */
   home: {
+    /* The first thing on the home page: who ULO is, in a few lines. Taken from
+       the pamphlet's "Why Ulo exists" (Ulo-Pamphlet-2pp.pdf). PROVISIONAL copy. */
+    philosophy: {
+      label: "Traditional bathing rituals from Indian homes, rediscovered",
+      title: "Our grandmothers scrubbed us clean with coconut milk.",
+      text: "ULO was born out of necessity. After a life-changing illness, one of us could no longer use the skincare she had always relied on. The search led home, to Keralam, where the bath was made from the kitchen and the garden, and it turned the bath from a chore into a ritual: a time to let go of what the day left on you, and to build yourself back up.",
+      principles: [
+        { title: "Not Ayurveda as a word", text: "How it was practised in ordinary households, by women who never called it anything." },
+        { title: "True to the ingredients", text: "Modern cosmetic science only where it helps: a mild cleanser, water-free formulas, a gentle preservative." },
+        { title: "Made by hand", text: "In small batches in Thiruvananthapuram." }
+      ]
+    },
     sub: "Things for the bath, each with the ritual that goes with it: what to use, how to use it, and in its right order. Choose a ritual and everything it needs comes with it.",   // PROVISIONAL
     sequenceTitle: "The order of things",
     sequenceIntro: "A bath has an order. Here it is, written down: cleanse, polish once a week, and seal.",
@@ -453,12 +482,12 @@ window.ULO = {
        { title, text: [paragraphs] } and may add `list: [lines]` or
        `track: true` (shows the launch-stage track). PROVISIONAL copy,
        taken mostly from the pamphlet (Ulo-Pamphlet-2pp.pdf). */
-    lede: "ULO makes bath products from the old household bathing traditions of Kerala. We are a small business started by three co-founders in Vellayani, Thiruvananthapuram, and we are not on sale yet.",
+    lede: "ULO makes bath products from the old household bathing traditions of Keralam. We are a small business started by three co-founders in Vellayani, Thiruvananthapuram, and we are not on sale yet.",
     sections: [
       { title: "Why we started",
-        text: ["ULO began out of necessity. After a serious illness, one of us could no longer use the skincare she had always relied on. She went back to how the bath was made at home in Kerala: fresh coconut milk, crushed hibiscus, rice, green gram, a spoon of oil. It suited her skin, and we wanted to keep that knowledge from dying out."] },
+        text: ["ULO began out of necessity. After a serious illness, one of us could no longer use the skincare she had always relied on. She went back to how the bath was made at home in Keralam: fresh coconut milk, crushed hibiscus, rice, green gram, a spoon of oil. It suited her skin, and we wanted to keep that knowledge from dying out."] },
       { title: "What we make",
-        text: ["Eight products, in our first edition, Neeratu (the Kerala edition):"],
+        text: ["Eight products, in our first edition, Neeraattu, the Keralam Edition:"],
         list: ["Chembarathi: hibiscus and coconut milk body wash",
                "Enna: coconut cleansing oil",
                "Podi: green gram face wash powder",
@@ -469,7 +498,7 @@ window.ULO = {
                "Elam: sal butter and cardamom balm, for colder weather"] },
       { title: "How we make them",
         text: ["We stay as close as we can to the original ingredients. Modern cosmetic science comes in only where it helps: a mild cleanser in place of harsh soap, water-free formulas that do not spoil, and a gentle preservative where one is needed.",
-               "We are not selling Ayurveda as a label. This is how the bath was done in ordinary Kerala homes, by women who never called it anything."] },
+               "We are not selling Ayurveda as a label. This is how the bath was done in ordinary Keralam homes, by women who never called it anything."] },
       { title: "Where we are now",
         text: ["We are trying the products at home with our first users and collecting their feedback. They have not been lab-tested yet, and nothing is for sale. We will sell only once the cosmetic manufacturing licence is issued and the products have passed safety and stability testing."],
         track: true },
@@ -477,19 +506,30 @@ window.ULO = {
         text: ["Each product page shows the main ingredients. The full ingredient list, including preservatives, is printed on the pack.",
                "Our products are cosmetics. They clean and condition skin and hair. They do not treat or cure anything."] },
       { title: "Who we are",
-        text: ["Supriya (founder and managing director) with co-founders Nithin and Apoorva. Ulo is the Igbo word for home. Our aim is to make the products in our own licensed unit in Kerala, run by women we train. We have not started that yet; we will say so here when we do."] }
+        text: ["Supriya (founder and managing director) with co-founders Nithin and Apoorva. Ulo is the Igbo word for home. Our aim is to make the products in our own licensed unit in Keralam, run by women we train. We have not started that yet; we will say so here when we do."] }
     ],
     /* The team, shown as a row of photos under "Who we are", in this order
        (Supriya in the middle). Only members with a `photo` are shown.
        All three photos in (Apoorva added 13 Dec 2026). */
     team: {
       members: [
-        { name: "Apoorva",    role: "Co-founder", areas: "Branding, design and packaging",
+        { name: "Apoorva",    role: "Co-founder", areas: "Brand & Design",
           photo: { src: "images/apoorva.jpg", alt: "Apoorva holding sunflowers" } },
-        { name: "Supriya", role: "Founder", areas: "Managing director",
+        { name: "Supriya", role: "Founder", areas: "Managing Director",
           photo: { src: "images/supriya.jpg", alt: "Supriya holding Maakri the cat" } },
-        { name: "Nithin",     role: "Co-founder", areas: "Manufacturing, technology, sales and marketing",
+        { name: "Nithin",     role: "Co-founder", areas: "Operations & Growth",
           photo: { src: "images/nithin.jpg", alt: "Nithin" } }
+      ]
+    },
+    /* "Who's at home": the pets, after the team. A member with no `photo`
+       shows the line drawing of a cat until a photo is added. To add one:
+       put the picture in images/ (square, about 900 px) and set
+       photo: { src: "images/<name>.jpg", alt: "..." }.  PROVISIONAL copy. */
+    family: {
+      title: "Who's at home",
+      intro: "Ulo means home, and home is not only the three of us. These are the ones who share the house with the trials.",
+      members: [
+        { name: "Maakri", note: "Supriya's cat", photo: null }
       ]
     },
     pull: "When we say ritual, we mean traditional plants and the knowledge of how to use them, brought into modern life.",

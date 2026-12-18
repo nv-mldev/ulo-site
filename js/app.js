@@ -395,10 +395,12 @@
   function pickSwitch(r, label) {
     var cur = pickOf(r);
     return '<div class="switch" role="group" aria-label="' + esc(label || "Choose one for " + r.name) + '">' + ritualBuyable(r).map(function (p) {
-      return '<button type="button" class="switch__b" data-pick="' + r.id + ":" + p.id + '" aria-pressed="' + (cur === p) + '" style="' + pStock(p) + '">' +
+      return '<button type="button" class="switch__b" data-pick="' + r.id + ":" + p.id + '" aria-pressed="' + (cur === p) + '"' + tipAttr(r, p) + ' style="' + pStock(p) + '">' +
         '<span class="dot stock" aria-hidden="true"></span>' + esc(p.name) + "</button>";
     }).join("") + "</div>";
   }
+  /* A short reason to pick this one over the other: a tip, not written on the page. */
+  function tipAttr(r, p) { var t = r.chooseTips && r.chooseTips[p.id]; return t ? ' data-tip="' + esc(t) + '"' : ""; }
 
   function builder() {
     var seq = sequence(), all = chosenForSequence();
@@ -422,7 +424,7 @@
      order they are used. Motion only runs on entering view or on a click,
      and is off under prefers-reduced-motion (the end state is the base style). */
 
-  var flowSel = null;
+  var flowSel = null, flowClicked = false;   /* flowClicked: someone has chosen a ritual themselves */
   var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function flowShape(seq) {
@@ -499,7 +501,7 @@
     var items = ps.map(function (p, i) {
       var href = "#/product/" + p.id;
       return (one && i ? '<li class="flow__or" style="--i:' + i + '" aria-hidden="true"><span>or</span></li>' : "") +
-        '<li class="flow__item" style="' + pStock(p) + "--i:" + i + '">' +
+        '<li class="flow__item"' + (one ? tipAttr(r, p) : "") + ' tabindex="-1" style="' + pStock(p) + "--i:" + i + '">' +
           '<a class="flow__disc stock" href="' + href + '" tabindex="-1" aria-hidden="true">' + seal(p) +
             (one || solo ? "" : '<span class="flow__num">' + (i + 1) + "</span>") + "</a>" +
           '<div class="flow__txt"><a class="flow__name" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "flow__local") +
@@ -555,7 +557,9 @@
     var root = main.querySelector(".flow");
     if (!root) return;
     flowLight(root);
-    if (REDUCE || !("IntersectionObserver" in window)) { root.classList.add("is-in"); return; }
+    if (restoring) root.classList.add("is-settled");
+    if (flowClicked) root.classList.add("is-used");
+    if (REDUCE || restoring || !("IntersectionObserver" in window)) { root.classList.add("is-in"); return; }
     if (flowIo) flowIo.disconnect();
     flowIo = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -574,6 +578,9 @@
     var root = t.closest(".flow"), r = ritual(t.getAttribute("data-flow"));
     if (!root || !r) return;
     flowSel = r.id;
+    root.classList.remove("is-settled");
+    flowClicked = true;
+    root.classList.add("is-used");   /* the "click me" ripple stops once someone has clicked */
     root.querySelectorAll("[data-flow]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
     flowLight(root);
     t.classList.remove("is-hit"); void t.offsetWidth; t.classList.add("is-hit");
@@ -586,6 +593,75 @@
     /* On a phone the stage is below the map: bring it up so the stamping is seen. */
     if (stage.getBoundingClientRect().top > window.innerHeight * 0.62) setTimeout(function () { scrollToId("flow-stage"); }, REDUCE ? 0 : 260);
   });
+
+  /* ============================ small delights ==========================
+     Maakri, drawn in one line, appears where a page would otherwise be empty.
+     The drawing draws itself once, on entering view. Words live in data.js. */
+  function catSvg() {
+    return '<svg class="cat__svg" viewBox="0 0 220 130" aria-hidden="true" focusable="false">' +
+      '<path class="cat__l" pathLength="1" d="M86 62 C112 44 172 46 186 80 C194 102 178 112 150 112 L86 110"/>' +
+      '<path class="cat__l cat__tail" pathLength="1" d="M186 96 C200 112 178 124 140 122 C110 120 92 118 80 110"/>' +
+      '<path class="cat__l cat__head" pathLength="1" d="M28 104 C18 96 20 74 36 66 L34 44 L52 58 C58 56 66 56 72 58 L88 46 L86 68 C96 78 94 98 82 106 C68 114 42 114 28 104 Z"/>' +
+      '<path class="cat__l cat__face" pathLength="1" d="M42 86 q5 4 10 0 M64 86 q5 4 10 0 M56 95 l2 2 l2 -2"/>' +
+      '<path class="cat__l cat__whisk" pathLength="1" d="M40 96 L22 94 M40 99 L24 102 M78 96 L96 94 M78 99 L94 102"/>' +
+      '<text class="cat__z" x="104" y="30">z</text><text class="cat__z cat__z2" x="118" y="18">z</text></svg>';
+  }
+  function mascot(key) {
+    var M = B.mascot;
+    if (!M || !M[key]) return "";
+    return '<figure class="cat" data-reveal>' + catSvg() + '<figcaption class="cat__say">' + esc(M[key]) + "</figcaption></figure>";
+  }
+
+  /* "Who's at home": the pets, as a row of square tiles. No photo yet: the cat drawing. */
+  function family(F) {
+    if (!F || !(F.members || []).length) return "";
+    return '<section class="tale__sec home-pets"><h2 class="tale__h">' + esc(F.title) + '</h2><div class="tale__body">' +
+      (F.intro ? "<p>" + esc(F.intro) + "</p>" : "") +
+      '<ul class="pets" aria-label="' + esc(F.title) + '">' + F.members.map(function (m) {
+        return '<li class="pet">' + (m.photo
+            ? '<img class="pet__img" src="' + esc(m.photo.src) + '" alt="' + esc(m.photo.alt || m.name) + '" width="600" height="600" loading="lazy">'
+            : '<span class="pet__img pet__img--drawn cat" data-reveal>' + catSvg() + "</span>") +
+          '<p class="mate__name">' + esc(m.name) + "</p>" + (m.note ? '<p class="mate__role">' + esc(m.note) + "</p>" : "") + "</li>";
+      }).join("") + "</ul></div></section>";
+  }
+
+  /* Anything marked data-reveal gets .is-in once it is on screen. */
+  var revealIo;
+  function watchReveal() {
+    var els = main.querySelectorAll("[data-reveal]");
+    if (REDUCE || restoring || !("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("is-in"); if (restoring) e.classList.add("is-settled"); }); return; }
+    if (revealIo) revealIo.disconnect();
+    revealIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); revealIo.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    els.forEach(function (e) { revealIo.observe(e); });
+  }
+
+  /* Blind emboss under a lamp: on a mouse, the seal's highlight and shadow
+     follow the pointer and the plate tilts a little. Touch screens skip it. */
+  var LAMP = ".card__plate, .pdp__plate, .flow__node";
+  if (!REDUCE && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var lampEl = null, lampFrame = 0, lampEvt = null;
+    var lampSet = function () {
+      lampFrame = 0;
+      if (!lampEl || !lampEvt) return;
+      var b = lampEl.getBoundingClientRect();
+      var x = Math.max(-1, Math.min(1, ((lampEvt.clientX - b.left) / b.width) * 2 - 1));
+      var y = Math.max(-1, Math.min(1, ((lampEvt.clientY - b.top) / b.height) * 2 - 1));
+      lampEl.style.setProperty("--lx", x.toFixed(3)); lampEl.style.setProperty("--ly", y.toFixed(3));
+      lampEl.style.setProperty("--mx", ((x + 1) * 50).toFixed(1) + "%"); lampEl.style.setProperty("--my", ((y + 1) * 50).toFixed(1) + "%");
+    };
+    document.addEventListener("pointermove", function (e) {
+      var el = e.target.closest && e.target.closest(LAMP);
+      if (el !== lampEl) {
+        if (lampEl) { lampEl.classList.remove("is-lamp"); ["--lx", "--ly"].forEach(function (k) { lampEl.style.setProperty(k, "0"); }); }
+        lampEl = el;
+        if (el) el.classList.add("is-lamp");
+      }
+      lampEvt = e;
+      if (el && !lampFrame) lampFrame = requestAnimationFrame(lampSet);
+    }, { passive: true });
+  }
 
   function safetyBlock() {
     if (!D.safety) return "";
@@ -619,18 +695,35 @@
     if (!ph) return '<span class="ingt__none ' + (cls || "") + '" aria-hidden="true">' + ring(null, "ring--empty") + "</span>";
     return '<img class="' + (cls || "") + '" src="' + esc(ph.src) + '" alt="' + esc(ph.alt || "") + '" width="' + ph.w + '" height="' + ph.h + '" loading="lazy" decoding="async">';
   }
+  /* "Goes into": an arrow dropping into a bowl. Stands in for the word "In". */
+  function intoIcon() {
+    return '<svg class="into" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M8.5 8.5 12 12l3.5-3.5"/><path d="M3.5 13.5h17a8.5 7 0 0 1-17 0Z"/></svg>';
+  }
   function usedIn(i, except) {
     var ps = productsWith(i).filter(function (p) { return p !== except; });
     if (!ps.length) return "";
-    return '<p class="ingt__in"><span class="label">' + (except ? "Also in" : "In") + "</span> " +
-      ps.map(function (p) { return '<a href="#/product/' + p.id + '">' + esc(p.name) + "</a>"; }).join('<span aria-hidden="true"> · </span>') + "</p>";
+    return '<div class="ingt__in"><span class="ingt__into">' + intoIcon() + '<span class="sr">' + (except ? "Also in" : "In") + "</span></span>" +
+      '<span class="uchips">' + ps.map(function (p, n) {
+        return '<a class="uchip" href="#/product/' + p.id + '" style="' + pStock(p) + "--i:" + n + '"><span class="uchip__s stock" aria-hidden="true">' + sealSmall() + "</span>" + esc(p.name) + "</a>";
+      }).join("") + "</span></div>";
+  }
+  /* Collapsed, a tile shows only a row of coloured dots (one per product), so
+     every tile is the same height. Hover, keyboard focus, or a tap on the photo
+     raises the list of products over the photo. */
+  function usedDots(i, except) {
+    var ps = productsWith(i).filter(function (p) { return p !== except; });
+    if (!ps.length) return "";
+    return '<p class="ingt__dots"><span class="sr">' + (except ? "Also in " : "In ") + esc(listNames(ps)) + ".</span>" +
+      '<span aria-hidden="true">' + intoIcon() + ps.map(function (p) { return '<i class="stock" style="' + pStock(p) + '"></i>'; }).join("") + "</span></p>";
   }
   function ingTile(i, opts) {
     opts = opts || {};
-    return '<li class="ingt"><a class="ingt__img" href="#/ingredients#ing-' + i.id + '" tabindex="-1" aria-hidden="true">' + ingPhoto(i) + "</a>" +
+    var over = opts.used ? usedIn(i, opts.except) : "";
+    return '<li class="ingt' + (over ? " ingt--used" : "") + '"><div class="ingt__media"><a class="ingt__img" href="#/ingredients#ing-' + i.id + '" tabindex="-1" aria-hidden="true">' + ingPhoto(i) + "</a>" +
+      over + "</div>" +
       '<h3 class="ingt__name"><a href="#/ingredients#ing-' + i.id + '">' + esc(i.name) + "</a>" + local(i.local) + "</h3>" +
       (opts.note && i.note ? '<p class="ingt__note">' + esc(i.note) + "</p>" : "") +
-      (opts.used ? usedIn(i, opts.except) : "") + "</li>";
+      (opts.used ? usedDots(i, opts.except) : "") + "</li>";
   }
   function ingStrip(list, opts) {
     return '<ul class="ings" data-n="' + list.length + '">' + list.map(function (i) { return ingTile(i, opts); }).join("") + "</ul>";
@@ -669,15 +762,36 @@
   views.home = function () {
     var seq = sequence();
     var coming = D.products.filter(function (p) { return !buyable(p); });
-    var rhythm = seq.filter(function (r) { return r.perWeek; });
 
+    /* The top of the home page: ULO and what it stands for, then the edition, then the details. */
+    var ed = (D.collections || []).filter(function (c) { return c.current; })[0] || (D.collections || [])[0];
+    var edCount = ed ? D.products.filter(function (p) { return p.collection === ed.id; }).length : 0;
+    var ph = D.home.philosophy;
     var html = '<section class="hero stock"><div class="wrap hero__in">' +
         LOGO.lockup(B.name, B.triad) +
-        '<div class="hero__txt"><p class="label hero__line">' + esc(B.line || "") + '</p><h1 class="hero__h">' + esc(B.tagline) + "</h1>" +
-        '<p class="hero__sub">' + esc(D.home.sub) + "</p>" +
+        '<div class="hero__txt">' + (ph
+          ? '<p class="label hero__line">' + esc(ph.label) + '</p><h1 class="hero__h hero__h--ph"><span class="sr">' + esc(B.name) + ". </span>" + esc(ph.title) + "</h1>" +
+            '<p class="hero__sub">' + esc(ph.text) + "</p>" +
+            '<a class="hero__story" href="#/story">' + (D.story.portrait ? '<img src="' + esc(D.story.portrait.src) + '" alt="" width="48" height="48" loading="lazy">' : "") +
+              '<span>Read our story <span aria-hidden="true">→</span></span></a>'
+          : '<p class="label hero__line">' + esc(B.line || "") + '</p><h1 class="hero__h">' + esc(B.tagline) + "</h1>" + '<p class="hero__sub">' + esc(D.home.sub) + "</p>") +
+        "</div></div>" +
+        (ph && ph.principles ? '<ul class="wrap ethos">' + ph.principles.map(function (x, i) {
+          return '<li style="--i:' + i + '"><p class="ethos__t">' + esc(x.title) + '</p><p class="ethos__x">' + esc(x.text) + "</p></li>"; }).join("") + "</ul>" : "") +
+      "</section>";
+
+    if (ed) {
+      html += '<section class="edition wrap" aria-labelledby="ed-h">' +
+        '<p class="label">' + esc(ed.edition || "") + (ed.label ? ' <span aria-hidden="true">·</span> ' + esc(ed.label) : "") + "</p>" +
+        '<h2 class="hero__ed" id="ed-h">' + esc(ed.name) + '<span class="sr"> edition</span></h2>' +
+        '<p class="hero__edsub">' + (ed.local ? '<span class="hero__local" lang="ml">' + esc(ed.local) + "</span>" : "") +
+          [ed.meaning ? "“" + esc(ed.meaning) + "”" : "", esc(ed.origin || ""), cap(words(edCount)) + " products"].filter(Boolean).join(' <span aria-hidden="true">·</span> ') + "</p>" +
+        '<p class="edition__note">' + esc(ed.note || "") + "</p>" +
         '<div class="hero__act"><button class="btn btn--lg" type="button" data-scroll="sequence">Start with the rituals</button>' +
-        '<a class="btn btn--ghost btn--lg" href="#/shop">Shop all ' + words(D.products.length) + "</a></div></div>" +
-      "</div></section>";
+        '<a class="btn btn--ghost btn--lg" href="#/shop">Shop all ' + words(edCount) + "</a></div>" +
+        (D.moreEditions ? '<p class="hero__more"><span class="hero__dots" aria-hidden="true"><i></i><i></i><i></i></span>' + esc(D.moreEditions) + "</p>" : "") +
+        "</section>";
+    }
 
     if ((D.ingredients || []).length) {
       html += '<section class="sec wrap" id="ingredients" aria-labelledby="ings-h"><header class="sec__head"><p class="label">' + cap(words(D.ingredients.length)) + " main ingredients</p>" +
@@ -691,62 +805,177 @@
       '<h2 class="h-serif">' + esc(D.home.sequenceTitle) + '</h2><p class="lede">' + esc(D.home.sequenceIntro) + "</p></header>" +
       flow(seq) + builder() + "</section>";
 
-    if (rhythm.length) {
-      html += '<section class="sec wrap week"><header class="sec__head"><p class="label">One week</p><h2 class="h-serif">How often</h2></header>' +
-        '<div class="week__rows">' + rhythm.map(function (r) {
-          var dots = "";
-          for (var d = 0; d < 7; d++) dots += '<span class="day' + (d < r.perWeek ? " on" : "") + '"></span>';
-          return '<a class="week__row" href="#/ritual/' + r.id + '" style="' + rStock(r) + '"><span class="week__name">' + esc(r.name) + "</span>" +
-            '<span class="week__days" role="img" aria-label="' + r.perWeek + ' of 7 days">' + dots + "</span>" +
-            '<span class="week__when">' + esc(r.when) + "</span></a>";
-        }).join("") + "</div></section>";
-    }
-
     if (coming.length) {
       html += '<section class="sec wrap"><header class="sec__head"><p class="label">Not yet for sale</p><h2 class="h-serif">Coming later</h2></header>' +
         '<div class="grid grid--small">' + coming.slice(0, 4).map(card).join("") + "</div></section>";
     }
 
-    if ((D.collections || []).length) html += '<section class="sec wrap">' + D.collections.map(collectionPanel).join("") + "</section>";
+    /* The current edition is already at the top; list only the others, once there are any. */
+    var otherEds = (D.collections || []).filter(function (c) { return c !== ed; });
+    if (otherEds.length) html += '<section class="sec wrap">' + otherEds.map(collectionPanel).join("") + "</section>";
     html += atlas("These are not products and cannot be ordered.");
-
-    html += '<section class="sec wrap teaser"><div class="teaser__img">' + figure(D.story.portrait) + "</div>" +
-      '<div class="teaser__txt"><p class="label">' + esc(D.story.teaserLabel || "") + '</p><h2 class="h-serif">' + esc(D.story.title) + "</h2>" +
-      '<p class="lede">' + esc(D.story.teaser) + '</p><a class="more" href="#/story">Read the story <span aria-hidden="true">→</span></a></div></section>';
 
     return { title: B.name + " — " + B.tagline, html: html + pilotStrip() };
   };
 
+  /* Touch: the first tap on an ingredient photo opens its product list; a tap elsewhere closes it. */
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var img = e.target.closest(".ingt--used .ingt__img"), open = document.querySelector(".ingt.is-open");
+    if (img && window.matchMedia("(hover: none)").matches) {
+      var tile = img.closest(".ingt");
+      if (!tile.classList.contains("is-open")) { e.preventDefault(); if (open) open.classList.remove("is-open"); tile.classList.add("is-open"); return; }
+    }
+    if (open && !e.target.closest(".ingt.is-open")) open.classList.remove("is-open");
+  }, true);
+
+  /* Touch screens have no hover: after a tap on a choice, its tip shows for a moment. */
+  document.addEventListener("pointerup", function (e) {
+    if (e.pointerType === "mouse") return;
+    var t = e.target.closest && e.target.closest("[data-tip]");
+    if (!t) return;
+    setTimeout(function () {
+      var el = document.querySelector('[data-tip="' + t.getAttribute("data-tip").replace(/"/g, '\\"') + '"]') || t;
+      document.querySelectorAll(".is-tip").forEach(function (x) { x.classList.remove("is-tip"); });
+      el.classList.add("is-tip");
+      setTimeout(function () { el.classList.remove("is-tip"); }, 2600);
+    }, 60);
+  });
+
+  /* Finder: choosing updates the shop in place (no new history entry). */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-find]");
+    if (!t) return;
+    var v = t.getAttribute("data-find"), sel = v === "clear" ? {} : finderSel(parse().q.f);
+    if (v !== "clear") { var k = v.split(":")[0], id = v.slice(k.length + 1); if (sel[k] === id) delete sel[k]; else sel[k] = id; }
+    var f = finderStr(sel);
+    history.replaceState(history.state, "", "#/shop" + (f ? "?f=" + f : ""));
+    render(true);
+    var again = main.querySelector('[data-find="' + v + '"]') || main.querySelector("#finder .chip");
+    if (again) again.focus({ preventScroll: true });
+    var fd = document.getElementById("finder");
+    if (fd && fd.getBoundingClientRect().top < 0) fd.scrollIntoView({ block: "start" });
+  });
+
+  /* ------------------------------ quick view ------------------------------
+     Any product link opens the product in a panel over the page, so a person
+     never leaves where they are. Close: the × button, a tap outside, Esc, or
+     the browser's Back. "Full details" goes to the product page. */
+  var qvEl = null, qvReturn = null;
+  function quickHtml(p) {
+    var rs = ritualsOf(p.id), mains = mainOf(p), meta = [whenName(p), scentName(p), p.pack].filter(Boolean);
+    return '<div class="qv__bg" data-qv-close></div>' +
+      '<section class="qv__sheet" style="' + pStock(p) + '" role="dialog" aria-modal="true" aria-labelledby="qv-h">' +
+        '<button type="button" class="qv__x" data-qv-close aria-label="Close"><span aria-hidden="true">×</span></button>' +
+        '<div class="qv__plate stock">' + seal(p) + local(p.local, "qv__local emboss") + "</div>" +
+        '<div class="qv__body">' +
+          '<h2 class="qv__name" id="qv-h">' + esc(p.name) + "</h2>" +
+          '<p class="qv__desc">' + esc(p.descriptor) + "</p>" +
+          (meta.length ? '<ul class="pills">' + meta.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+          '<p class="qv__short">' + esc(p.short || "") + "</p>" +
+          ((p.steps || []).length ? '<p class="label label--rule">How to use</p><ol class="qv__steps">' + p.steps.map(function (st, n) {
+            return "<li>" + ring(n + 1) + "<span><b>" + esc(st.verb) + "</b> " + esc(st.text) + "</span></li>"; }).join("") + "</ol>" : "") +
+          (mains.length ? '<p class="qv__made"><span class="label">Made around</span> ' + esc(listNames(mains)) + "</p>" : "") +
+          '<div class="qv__cta">' + (buyable(p) ? price(p) + addBtn(p, { cls: "btn--lg", long: true }) : '<span class="tag">Coming later</span>') + "</div>" +
+          '<p class="qv__more">' + rs.map(function (r) { return '<a class="more" href="#/ritual/' + r.id + '">Part of ' + esc(r.name) + ' <span aria-hidden="true">→</span></a>'; }).join("") +
+            '<a class="more" href="#/product/' + p.id + '">Full details <span aria-hidden="true">→</span></a></p>' +
+        "</div></section>";
+  }
+  function quickOpen(p, from) {
+    if (qvEl) quickClose(true);
+    qvReturn = from || document.activeElement;
+    qvEl = document.createElement("div");
+    qvEl.className = "qv";
+    qvEl.innerHTML = quickHtml(p);
+    document.body.appendChild(qvEl);
+    document.documentElement.classList.add("qv-open");
+    paintButtons();
+    history.pushState({ qv: p.id }, "", location.href);
+    requestAnimationFrame(function () { qvEl && qvEl.classList.add("is-open"); });
+    var x = qvEl.querySelector(".qv__x"); if (x) x.focus({ preventScroll: true });
+  }
+  /* silent: remove without touching history (used when history already moved). */
+  function quickClose(silent) {
+    if (!qvEl) return;
+    var el = qvEl; qvEl = null;
+    document.documentElement.classList.remove("qv-open");
+    el.classList.remove("is-open");
+    setTimeout(function () { el.remove(); }, REDUCE ? 0 : 260);
+    if (qvReturn && qvReturn.focus) qvReturn.focus({ preventScroll: true });
+    if (!silent && history.state && history.state.qv) history.back();
+  }
+  window.addEventListener("popstate", function () { if (qvEl && !(history.state && history.state.qv)) quickClose(true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && qvEl) quickClose(false); });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    if (e.target.closest("[data-qv-close]")) { e.preventDefault(); quickClose(false); return; }
+    var a = e.target.closest('a[href^="#/"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var href = a.getAttribute("href");
+    if (qvEl && qvEl.contains(a)) {
+      /* Leaving the panel for a page: replace the panel's history entry, so Back returns to the page underneath. */
+      e.preventDefault();
+      quickClose(true);
+      navByLink = true;
+      location.replace(href);
+      return;
+    }
+    var m = href.match(/^#\/product\/([^/?#]+)$/);
+    if (m && product(m[1]) && parse().name !== "product") {
+      e.preventDefault();
+      navByLink = false;
+      quickOpen(product(m[1]), a);
+    }
+  });
+
+  /* ------------------------------ the finder ----------------------------
+     The shop is filtered by what a person is looking for: the ritual (the
+     process), when it is used, the scent, and what it is for. One choice per
+     group; groups combine. Choosing replaces the address instead of adding to
+     history, so Back always leaves the shop and never steps through filters. */
+  var FINDER = [
+    { key: "r", label: "Ritual", list: function () { return D.rituals; }, has: function (p, id) { return (ritual(id).products || []).indexOf(p.id) > -1; } },
+    { key: "w", label: "When", list: function () { return D.whens; }, has: function (p, id) { return p.when === id; } },
+    { key: "s", label: "Scent", list: function () { return D.scents; }, has: function (p, id) { return p.scent === id; } },
+    { key: "c", label: "For", list: function () { return D.categories; }, has: function (p, id) { return p.category === id; } }
+  ];
+  function finderSel(f) {
+    var sel = {};
+    (f || "").split(",").forEach(function (kv) { var i = kv.indexOf(":"); if (i > 0) sel[kv.slice(0, i)] = kv.slice(i + 1); });
+    return sel;
+  }
+  function finderStr(sel) { return Object.keys(sel).filter(function (k) { return sel[k]; }).map(function (k) { return k + ":" + sel[k]; }).join(","); }
+  function finderMatch(p, sel) {
+    return FINDER.every(function (g) { return !sel[g.key] || g.has(p, sel[g.key]); }) &&
+      (!sel.k || p.collection === sel.k);
+  }
+
   views.shop = function (arg, q) {
-    var filt = q.f || "all";
-    function used(list, field) { return (list || []).filter(function (x) { return D.products.some(function (p) { return p[field] === x.id; }); }); }
-    var whens = used(D.whens, "when"), scents = used(D.scents, "scent"), cats = used(D.categories, "category"), colls = used(D.collections, "collection");
-    var anyComing = D.products.some(function (p) { return !buyable(p); });
-    function chip(id, label, n) {
-      return '<a class="chip" href="#/shop' + (id === "all" ? "" : "?f=" + encodeURIComponent(id)) + '"' + (filt === id ? ' aria-current="true"' : "") + ">" + esc(label) +
-        (n != null ? " <small>" + n + "</small>" : "") + "</a>";
-    }
-    function group(label, prefix, list) {
-      return list.length > 1 ? '<div class="chips__g"><span class="chips__l">' + label + "</span>" + list.map(function (x) { return chip(prefix + x.id, x.name); }).join("") + "</div>" : "";
-    }
-    var list = D.products.filter(function (p) {
-      if (filt === "coming") return !buyable(p);
-      if (filt.indexOf("w:") === 0) return p.when === filt.slice(2);
-      if (filt.indexOf("s:") === 0) return p.scent === filt.slice(2);
-      if (filt.indexOf("c:") === 0) return p.category === filt.slice(2);
-      if (filt.indexOf("k:") === 0) return p.collection === filt.slice(2);
-      return true;
-    }).sort(function (a, b) { return (buyable(b) ? 1 : 0) - (buyable(a) ? 1 : 0); });
+    var sel = finderSel(q.f), picked = Object.keys(sel).length;
+    var list = D.products.filter(function (p) { return finderMatch(p, sel); })
+      .sort(function (a, b) { return (buyable(b) ? 1 : 0) - (buyable(a) ? 1 : 0); });
+    var colls = (D.collections || []).filter(function (c) { return D.products.some(function (p) { return p.collection === c.id; }); });
+
+    var groups = FINDER.map(function (g) {
+      var opts = g.list().filter(function (x) { return D.products.some(function (p) { return g.has(p, x.id); }); });
+      if (opts.length < 2) return "";
+      return '<div class="find__g" role="group" aria-label="' + esc(g.label) + '"><span class="find__l">' + esc(g.label) + "</span>" +
+        '<div class="find__opts">' + opts.map(function (x) {
+          var on = sel[g.key] === x.id;
+          var n = D.products.filter(function (p) { return g.has(p, x.id); }).length;
+          return '<button type="button" class="chip" data-find="' + g.key + ":" + x.id + '" aria-pressed="' + on + '">' + esc(x.name) + " <small>" + n + "</small></button>";
+        }).join("") + "</div></div>";
+    }).join("");
 
     var html = '<section class="page-head wrap"><p class="label">Shop</p><h1 class="h-serif h-serif--xl">Everything we make</h1>' +
-      '<p class="lede">' + cap(words(D.products.length)) + " products for the bath, each with its ritual. " + esc(B.priceNote) + "</p></section>" +
-      (colls.length === 1 ? '<div class="wrap coll-wrap">' + collectionPanel(colls[0]) + "</div>" : "");
+      '<p class="lede">' + cap(words(D.products.length)) + " products for the bath. Choose what you are looking for, or tap any product to see it. " + esc(B.priceNote) + "</p></section>";
 
     html += '<section class="wrap" aria-labelledby="all-h"><h2 class="sr" id="all-h">Products</h2>' +
-      '<nav class="chips" aria-label="Filter products">' + '<div class="chips__g">' + chip("all", "All", D.products.length) + "</div>" +
-      group("Edition", "k:", colls) + group("When", "w:", whens) + group("Scent", "s:", scents) + group("For", "c:", cats) +
-      (anyComing ? '<div class="chips__g">' + chip("coming", "Coming later") + "</div>" : "") + "</nav>" +
-      '<div class="grid" id="grid">' + (list.length ? list.map(card).join("") : '<p class="empty">Nothing here yet.</p>') + "</div></section>";
+      '<div class="find" id="finder"><div class="find__groups">' + groups + "</div>" +
+      '<p class="find__sum" aria-live="polite"><span>' + (picked ? "Showing " + list.length + " of " + D.products.length : "Showing all " + D.products.length) + "</span>" +
+        (picked ? '<button type="button" class="find__clear" data-find="clear">Clear <span aria-hidden="true">×</span></button>' : "") + "</p></div>" +
+      '<div class="grid" id="grid">' + (list.length ? list.map(card).join("")
+        : '<div class="empty"><p class="lede">Nothing matches all of those.</p><button type="button" class="btn btn--ghost" data-find="clear">Clear the choices</button></div>') + "</div></section>";
 
     html += '<section class="wrap sets-wrap" aria-labelledby="sets-h"><h2 class="label" id="sets-h">Or shop by ritual</h2><div class="sets">' +
       D.rituals.map(function (r) {
@@ -769,7 +998,9 @@
     var mains = mainOf(p);
     var facts = [["What", p.format], ["Pack", p.pack], ["When", whenName(p)], ["Scent", scentName(p)], ["Edition", (collectionOf(p) || {}).name ? collectionOf(p).name + (collectionOf(p).origin ? ", " + collectionOf(p).origin : "") : ""]].filter(function (x) { return x[1]; });
 
-    var html = '<article class="pdp" style="' + pStock(p) + '">' +
+    var html = (buyable(p) ? '<div class="stickyadd stock" style="' + pStock(p) + '" aria-hidden="true"><span class="stickyadd__n">' + esc(p.name) +
+        "<small>" + esc(p.pack || "") + "</small></span>" + addBtn(p, { cls: "btn--sm" }).replace("<button ", '<button tabindex="-1" ') + "</div>" : "") +
+      '<article class="pdp" style="' + pStock(p) + '">' +
       '<section class="pdp__top"><div class="pdp__plate stock">' + seal(p) + local(p.local, "pdp__local emboss") + "</div>" +
       '<div class="pdp__buy"><p class="crumbs"><a href="#/shop">Shop</a>' + (collectionOf(p) ? ' <span aria-hidden="true">/</span> ' + esc(collectionLabel(collectionOf(p))) + ": " + esc(collectionOf(p).name) : "") + (cat ? ' <span aria-hidden="true">/</span> ' + esc(cat.name) : "") + "</p>" +
       '<h1 class="pdp__name">' + esc(p.name) + "</h1>" +
@@ -903,7 +1134,7 @@
     }).join("") + "</ol>";
 
     if (!lines.length) {
-      html += '<section class="wrap bath-empty"><p class="lede">It is empty. A bath is one thing for each ritual, in order.</p>' + builder() +
+      html += '<section class="wrap bath-empty">' + mascot("emptyBath") + '<p class="lede">It is empty. A bath is one thing for each ritual, in order.</p>' + builder() +
         '<p><a class="more" href="#/shop">Or see everything <span aria-hidden="true">→</span></a></p></section>';
       return { title: B.cartName, html: html };
     }
@@ -980,12 +1211,13 @@
           '<p class="mate__name">' + esc(m.name) + '</p><p class="mate__role">' + esc(m.role || "") + "</p>" +
           (m.areas ? '<p class="mate__areas">' + esc(m.areas) + "</p>" : "") + "</li>";
       }).join("") + "</ul>" : "") +
+      family(S.family) +
       '<p class="tale__contact">Questions? Write to <a href="mailto:' + esc(B.email) + '">' + esc(B.email) + "</a>.</p></article>";
     return { title: S.title, html: html };
   };
 
   views.missing = function () {
-    return { title: "Not found", html: '<section class="page-head wrap"><p class="label">Not found</p><h1 class="h-serif h-serif--xl">That page is not here.</h1><p><a class="more" href="#/shop">Go to the shop <span aria-hidden="true">→</span></a></p></section>' };
+    return { title: "Not found", html: '<section class="page-head wrap"><p class="label">Not found</p><h1 class="h-serif h-serif--xl">That page is not here.</h1>' + mascot("missing") + '<p><a class="more" href="#/shop">Go to the shop <span aria-hidden="true">→</span></a></p></section>' };
   };
 
   /* ============================== chrome =============================== */
@@ -1027,10 +1259,50 @@
     var parts = h.split("/").filter(Boolean);
     return { name: parts[0] || "home", arg: parts[1], q: q, path: parts.join("/"), anchor: anchor };
   }
+  /* ---------------------------- getting back ---------------------------
+     The site remembers where you came from. Following a link pushes the page
+     you were on (and how far down you were) onto a trail; the browser's Back,
+     or the "Back to ..." link at the top of every inner page, returns you to
+     the same place on that page. */
+  var trail = [], scrollMemo = {}, navByLink = false, lastName = null, restoring = false;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#/"]');
+    if (a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) navByLink = true;
+  }, true);
+  function placeName(path) {
+    var parts = (path || "").split("/"), name = parts[0] || "home", arg = parts[1];
+    if (name === "product") { var p = product(arg); return p ? p.name : "the product"; }
+    if (name === "ritual") { var r = ritual(arg); return r ? r.name : "the ritual"; }
+    return ({ home: "home", shop: "the shop", ingredients: "ingredients", rituals: "the rituals", story: "our story", bath: B.cartName.toLowerCase(), list: "the list", pilot: "the list" })[name] || "the last page";
+  }
+  function backBar(r) {
+    if (r.name === "home") return "";
+    var prev = trail[trail.length - 1];
+    var fallback = r.name === "product" ? ["#/shop", "the shop"] : r.name === "ritual" ? ["#/rituals", "the rituals"] : ["#/", "home"];
+    var label = prev ? placeName(prev.path) : fallback[1];
+    return '<nav class="backbar wrap" aria-label="Back">' + (prev
+      ? '<button type="button" class="backbar__b" data-back><span aria-hidden="true">←</span> Back to ' + esc(label) + "</button>"
+      : '<a class="backbar__b" href="' + fallback[0] + '"><span aria-hidden="true">←</span> ' + esc(cap(label)) + "</a>") + "</nav>";
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-back]")) { e.preventDefault(); history.back(); }
+  });
+
   function render(keepScroll) {
+    if (qvEl) quickClose(true);
     var r = parse();
+    var samePath = lastPath === r.path, restore = null;
+    if (!samePath && lastPath !== null) {
+      scrollMemo[lastPath] = window.scrollY;
+      var top = trail[trail.length - 1];
+      if (navByLink) { trail.push({ path: lastPath }); if (trail.length > 30) trail.shift(); }
+      else if (top && top.path === r.path) { trail.pop(); restore = scrollMemo[r.path]; }
+      else if (scrollMemo[r.path] != null) { restore = scrollMemo[r.path]; }
+    }
+    navByLink = false;
+    restoring = restore != null && !keepScroll;
     var view = (views[r.name] || views.missing)(r.arg, r.q);
-    main.innerHTML = view.html;
+    main.innerHTML = backBar(r) + view.html;
     main.className = "view view--" + (views[r.name] ? r.name : "missing");
     document.title = view.title.indexOf(B.name) === 0 ? view.title : view.title + " — " + B.name;
     document.querySelectorAll("[data-nav]").forEach(function (a) {
@@ -1041,14 +1313,41 @@
     paintButtons();
     watchSteps();
     watchFlow();
-    var samePath = lastPath === r.path;
+    watchReveal();
+    watchStickyAdd();
     if (!keepScroll && !samePath) {
-      window.scrollTo(0, 0);
+      if (restore != null) {
+        /* Going back: put the reader where they were, without the page-enter fade. */
+        window.scrollTo(0, restore);
+        requestAnimationFrame(function () { window.scrollTo(0, restore); });
+      } else {
+        window.scrollTo(0, 0);
+        main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
+      }
       if (lastPath !== null) main.focus({ preventScroll: true });
-      main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
     }
-    lastPath = r.path;
+    lastPath = r.path; lastName = r.name;
     if (r.anchor && document.getElementById(r.anchor)) setTimeout(function () { scrollToId(r.anchor); }, 30);
+  }
+
+  /* Phone product pages: once the main Add button scrolls away, a bar with the
+     same button stays at the bottom, above the tabs. */
+  var stickyIo;
+  function watchStickyAdd() {
+    /* The bar must live outside <main>: the page-enter animation gives <main> a
+       transform, which would pin a fixed bar to the page instead of the screen. */
+    document.querySelectorAll("body > .stickyadd").forEach(function (old) { old.remove(); });
+    var bar = main.querySelector(".stickyadd"), cta = main.querySelector(".pdp__cta");
+    if (bar) document.body.appendChild(bar);
+    if (stickyIo) stickyIo.disconnect();
+    if (!bar || !cta || !("IntersectionObserver" in window)) return;
+    stickyIo = new IntersectionObserver(function (es) {
+      var gone = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+      bar.classList.toggle("is-on", gone);
+      bar.setAttribute("aria-hidden", String(!gone));
+      bar.querySelectorAll("button").forEach(function (b) { b.tabIndex = gone ? 0 : -1; });
+    });
+    stickyIo.observe(cta);
   }
 
   /* Step rings press in as they are reached. Unpressed rings are still legible. */
