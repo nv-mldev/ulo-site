@@ -527,7 +527,7 @@ window.ULO = {
        photo: { src: "images/<name>.jpg", alt: "..." }.  PROVISIONAL copy. */
     family: {
       title: "Who's at home",
-      intro: "Ulo means home, and home is not only the three of us. These are the ones who share the house with the trials.",
+      intro: "Ulo means home, and our homes are not only the three of us. These are the ones who share them with the trials.",
       members: [
         { name: "Maakri", kind: "cat", note: "Cat", photo: null },
         { name: "Aakri",  kind: "cat", note: "Cat", photo: null },
