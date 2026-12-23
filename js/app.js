@@ -557,28 +557,49 @@
 
   function flowStage(r) {
     var seq = sequence(), ps = ritualProducts(r), one = isOne(r), solo = ps.length === 1, n = seq.indexOf(r);
-    /* A ritual that is one choice shows both, with "or". Otherwise each slot is
-       one column: the product chosen for it, with a switch when there is a choice. */
-    var cols = one ? ps.map(function (p) { return { p: p, sl: null }; })
-      : slotsOf(r).map(function (sl) { return { p: pickOfSlot(sl) || slotProducts(sl)[0], sl: sl }; }).filter(function (c) { return c.p; });
-    var items = cols.map(function (c, i) {
-      var p = c.p, href = "#/product/" + p.id, choice = c.sl && slotBuyable(c.sl).length > 1;
-      return (one && i ? '<li class="flow__or" style="--i:' + i + '" aria-hidden="true"><span>or</span></li>' : "") +
-        '<li class="flow__item"' + (one ? tipAttr(r, p) : "") + ' tabindex="-1" style="' + pStock(p) + "--i:" + i + '">' +
-          '<a class="flow__disc stock" href="' + href + '" tabindex="-1" aria-hidden="true">' + seal(p) +
-            (one || solo ? "" : '<span class="flow__num">' + (i + 1) + "</span>") + "</a>" +
-          '<div class="flow__txt"><a class="flow__name" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "flow__local") +
-            '<p class="flow__desc">' + esc(p.descriptor) + "</p>" + stepLine((p.steps || [])[0]) +
-            (choice ? '<div class="flow__pick">' + pickSwitch(c.sl, r) + "</div>" : "") +
-            (one || solo ? '<div class="flow__add">' + addBtn(p, { cls: "btn--sm" }) + "</div>" : "") + "</div>" +
-          (!one && i < cols.length - 1 ? '<span class="flow__link" aria-hidden="true"></span>' : "") +
-        "</li>";
-    }).join("");
+    function lane(p, num, idx, extra, withAdd, tag) {
+      tag = tag || "div";
+      var href = "#/product/" + p.id;
+      return "<" + tag + ' class="flow__item"' + (extra.tip ? tipAttr(r, p) : "") + ' tabindex="-1" style="' + pStock(p) + "--i:" + idx + '">' +
+        '<a class="flow__disc stock" href="' + href + '" tabindex="-1" aria-hidden="true">' + seal(p) +
+          (num ? '<span class="flow__num">' + num + "</span>" : "") + "</a>" +
+        '<div class="flow__txt"><a class="flow__name" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "flow__local") +
+          '<p class="flow__desc">' + esc(p.descriptor) + "</p>" + stepLine((p.steps || [])[0]) +
+          (withAdd ? '<div class="flow__add">' + addBtn(p, { cls: "btn--sm" }) + "</div>" : "") + "</div>" +
+        (extra.link || "") + "</" + tag + ">";
+    }
+    var items, lanes = !one && !solo;
+    if (!lanes) {
+      /* One choice ("Venna or Elam") or one product: side by side, with "or". */
+      items = ps.map(function (p, i) {
+        return (one && i ? '<li class="flow__or" style="--i:' + i + '" aria-hidden="true"><span>or</span></li>' : "") +
+          lane(p, null, i, { tip: one }, true, "li");
+      }).join("");
+    } else {
+      /* Steps in order, one column each. A choice is two parallel lanes in its
+         column ("Chembarathi" over "or" over "Enna"); arrows run along each lane. */
+      var cols = slotsOf(r).map(slotProducts).filter(function (c) { return c.length; }), k = 0;
+      items = cols.map(function (c, ci) {
+        var next = cols[ci + 1], alt = c.length > 1;
+        return '<li class="flow__col">' + c.map(function (p, li) {
+          var last = li === c.length - 1, link = "";
+          if (next) {
+            if (alt && !last) link = '<span class="flow__link flow__link--w" aria-hidden="true"></span>';
+            else if (alt && last && li > 0) link = '<span class="flow__link' + (next.length > 1 ? "" : " flow__link--t") + '" aria-hidden="true"></span>';
+            else link = '<span class="flow__link" aria-hidden="true"></span>';
+          }
+          return (li ? '<div class="flow__or" style="--i:' + k + '" aria-hidden="true"><span>or</span></div>' : "") +
+            lane(p, ci + 1, k++, { tip: alt, link: link }, true);
+        }).join("") + "</li>";
+      }).join("");
+    }
+    var label = one || solo ? withLabel(r) : cap(words(slotsOf(r).length)) + " steps, in this order" +
+      (slotsOf(r).some(function (sl) { return sl.length > 1; }) ? "; choose one where it says or" : "");
     return '<header class="flow__head"><p class="label">' + (n > -1 ? cap(words(n + 1)) + " · " : "") + esc(r.when || "") + "</p>" +
         '<h3 class="flow__title">' + esc(r.name) + "</h3>" + (r.intro ? '<p class="flow__intro">' + esc(r.intro) + "</p>" : "") + "</header>" +
-      '<p class="label label--rule flow__count">' + (one || solo ? esc(withLabel(r)) : cap(words(cols.length)) + " steps, in this order") + "</p>" +
-      '<ol class="flow__track' + (one ? " flow__track--one" : "") + '" style="--k:' + cols.length + '">' + items + "</ol>" +
-      '<div class="flow__act">' + (!one && chosen(r).length > 1 ? addRitualBtn(r, "btn--lg") : "") +
+      '<p class="label label--rule flow__count">' + esc(label) + "</p>" +
+      '<ol class="flow__track' + (one ? " flow__track--one" : "") + (lanes ? " flow__track--lanes" : "") + '" style="--k:' + ps.length + '">' + items + "</ol>" +
+      '<div class="flow__act">' + (lanes && !slotsOf(r).some(function (sl) { return slotBuyable(sl).length > 1; }) && chosen(r).length > 1 ? addRitualBtn(r, "btn--lg") : "") +
         '<a class="more" href="#/ritual/' + r.id + '">Every step of ' + esc(r.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a></div>';
   }
 

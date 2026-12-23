@@ -1286,10 +1286,18 @@ html.qv-open { overflow: hidden; }
 .rows__or span { justify-self: center; font: italic 400 15px/1 var(--serif); color: var(--ink-soft); }
 .rows__or + .row { border-top: 0; }
 .ctx__with { font-size: 16px; margin-top: 8px; }
-.flow__pick { margin-top: 10px; }
-.flow__pick .switch__b { min-height: 36px; font-size: 11px; }
+/* A ritual's steps as columns; a choice is two parallel lanes in one column. */
+.flow__track--lanes > li { list-style: none; }
+.flow__col { display: flex; flex-direction: column; gap: 14px; }
+.flow__col > .flow__or { margin: -4px 0; }
+.flow__col > .flow__item { align-content: start; }
+.flow__link--w { display: none; }
 @media (min-width: 760px) {
-  .flow__pick .switch { justify-content: center; }
+  .flow__track--lanes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: var(--gap); row-gap: 10px; }
+  .flow__track--lanes .flow__col { grid-row: span 3; display: grid; grid-template-rows: subgrid; gap: inherit; }
+  .flow__col > .flow__or { margin: 0; height: auto; justify-content: center; }
+  .flow__link--w { display: block; }
+  .flow__link--t { display: none; }
 }
 .build__slots { display: grid; gap: 8px; justify-items: start; }
 .build__adds { font-size: 15px; color: var(--ink-soft); }

@@ -166,11 +166,11 @@ window.ULO = {
       photo: { src: "images/coconut-oil.jpg", alt: "A glass jar of white, set coconut oil with a small wooden scoop", w: 1200, h: 800,
                credit: "Stock photograph by Greek Food Ta Mystika, CC0, via Wikimedia Commons",
                href: "https://commons.wikimedia.org/wiki/File:Coconut-oil-on-wooden-spoon.jpg" } },
-    { id: "robusta-coffee", name: "Robusta coffee", local: "കാപ്പി",
-      note: "Robusta is the coffee of the Wayanad hills. We use it dry and finely ground, never brewed.",
-      photo: { src: "images/robusta-coffee.jpg", alt: "A robusta coffee bush with clusters of green and red coffee cherries", w: 1200, h: 900,
-               credit: "Dinesh Valke, CC BY-SA 2.0, via Wikimedia Commons",
-               href: "https://commons.wikimedia.org/wiki/File:Coffea_canephora_Pierre_ex_A.Froehner_(49093833872).jpg" } },
+    { id: "arabica-coffee", name: "Arabica coffee", local: "കാപ്പി",
+      note: "Arabica grows in the shade on the hills of the Western Ghats. We use it dry and finely ground, never brewed.",
+      photo: { src: "images/arabica-coffee.jpg", alt: "A branch of an arabica coffee plant with ripe red coffee cherries", w: 1200, h: 797,
+               credit: "Alex Lomas, CC BY 2.0, via Wikimedia Commons",
+               href: "https://commons.wikimedia.org/wiki/File:Coffea_arabica_(3307537718).jpg" } },
     { id: "mango-butter", name: "Mango butter", local: "മാങ്ങയണ്ടി",   // maangayandi, the mango stone
       note: "Every Keralam yard has a mango tree. The butter is pressed from the kernel inside the mango stone, the maangayandi.",
       photo: { src: "images/mango-butter.jpg", alt: "A mango stone, its golden fibres dried, on a grey surface", w: 900, h: 1200,
@@ -479,14 +479,14 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "coffee",
       art: "seed",
-      short: "Kaappi is coffee, and in Keralam the Wayanad hills grow robusta in the shade of their trees. Our scrub is finely ground robusta and cocoa in kokum butter, with green gram and oat flour, so it polishes the skin and rinses away clean.",
+      short: "Kaappi is coffee, grown in the shade on the hills of the Western Ghats. Our scrub is finely ground arabica and cocoa in kokum butter, with green gram and oat flour, so it polishes the skin and rinses away clean.",
       steps: [
         { verb: "Scoop",   text: "A heaped tablespoon, with a dry spoon." },
         { verb: "Circle",  text: "Light circles over damp skin." },
         { verb: "Wait",    text: "Leave it a minute." },
         { verb: "Rinse",   text: "Rinse with lukewarm water. Two or three times a week, in place of Chamba that day." }
       ],
-      main: ["robusta-coffee", "kokum", "green-gram"],
+      main: ["arabica-coffee", "kokum", "green-gram"],
       cautions: [
         "Body only. Not on broken, freshly shaved or sunburnt skin.",
         "Makes the floor slippery: rinse it, and let the drain run.",
@@ -754,6 +754,6 @@ window.ULO = {
 
   legal: {
     disclaimer: "Disclaimer: Our products are cosmetics. They clean and condition skin and hair. They do not treat or cure any condition. Most contain coconut; each product's cautions say what it contains. Full ingredient lists, including preservatives, are printed on the pack.",
-    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch (Pexels), and Krzysztof Ziarnek, Sanjay Acharya, Phadke09, Debuapriyo, Dinesh Valke and Salil Kumar Mukherjee (Wikimedia Commons, CC BY-SA), and Greek Food Ta Mystika (Wikimedia Commons, CC0). Each is credited under its picture."
+    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch (Pexels), and Krzysztof Ziarnek, Sanjay Acharya, Phadke09, Debuapriyo and Salil Kumar Mukherjee (Wikimedia Commons, CC BY-SA), Alex Lomas (Wikimedia Commons, CC BY) and Greek Food Ta Mystika (Wikimedia Commons, CC0). Each is credited under its picture."
   }
 };
