@@ -1079,6 +1079,7 @@
         LOGO.lockup(B.name, B.triad) +
         '<div class="hero__txt">' + (ph
           ? '<p class="label hero__line">' + esc(ph.label) + '</p><h1 class="hero__h hero__h--ph"><span class="sr">' + esc(B.name) + ". </span>" + esc(ph.title) + "</h1>" +
+            (ph.lead ? '<p class="hero__lead">' + esc(ph.lead) + "</p>" : "") +
             '<p class="hero__sub">' + esc(ph.text) + "</p>" +
             '<a class="hero__story" href="#/story">' + (D.story.portrait ? '<img src="' + esc(D.story.portrait.src) + '" alt="" width="48" height="48" loading="lazy">' : "") +
               '<span>Read our story <span aria-hidden="true">→</span></span></a>'

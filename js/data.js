@@ -606,8 +606,9 @@ window.ULO = {
        the pamphlet's "Why Ulo exists" (Ulo-Pamphlet-2pp.pdf). PROVISIONAL copy. */
     philosophy: {
       label: "Traditional bathing rituals from Indian homes, rediscovered",
-      title: "Our grandmothers scrubbed us clean with coconut milk.",
-      text: "ULO was born out of necessity. After a life-changing illness, one of us could no longer use the skincare she had always relied on. The search led home, to Keralam, where the bath was made from the kitchen and the garden, and it turned the bath from a chore into a ritual: a time to let go of what the day left on you, and to build yourself back up.",
+      title: "Ulo means home.",
+      lead: "A bath that brings you back to your body, the way it was done at home in Keralam.",
+      text: "ULO was born out of necessity. After a life-changing illness, one of us could no longer use the skincare she had always relied on. The search led us home, to Keralam, where our grandmothers scrubbed us clean with coconut milk and the bath was made from the kitchen and the garden. It turned the bath from a chore into a ritual: a time to let go of what the day left on you, and to build yourself back up.",
       principles: [
         { title: "Not Ayurveda as a word", text: "How it was practised in ordinary households, by women who never called it anything." },
         { title: "True to the ingredients", text: "Modern cosmetic science only where it helps: a mild cleanser, water-free formulas, a gentle preservative." },
