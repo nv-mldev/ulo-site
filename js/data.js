@@ -82,14 +82,6 @@ window.ULO = {
       origin: "Keralam, India",
       showTitle: false,                       // false hides the big "The Keralam Edition / NEERAATTU" title block; the note still shows
       note: "Neeraattu (Malayalam: നീരാട്ട്) means the ritual bath. This is our Keralam Edition: the bath as it was made at home in Keralam, from the kitchen and the garden."
-    },
-    {
-      id: "range",
-      name: "Also from Ulo",
-      label: "The Ulo range",
-      origin: "Keralam, India",
-      showTitle: false,
-      note: "Three more from Ulo, outside the Keralam Edition: Poovu and Kunkumam for the face, and Kaappi, a coffee scrub for the body."
     }
   ],
 
@@ -301,7 +293,7 @@ window.ULO = {
       when: "daily",
       scent: "unscented",
       category: "face",
-      collection: "range",
+      collection: "neeratu",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "shankhu",
@@ -328,7 +320,7 @@ window.ULO = {
       when: "night",
       scent: "unscented",
       category: "face",
-      collection: "range",
+      collection: "neeratu",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "saffron",
@@ -474,7 +466,7 @@ window.ULO = {
       when: "weekly",
       scent: "coffee",
       category: "body",
-      collection: "range",
+      collection: "neeratu",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "coffee",
@@ -649,7 +641,7 @@ window.ULO = {
       { title: "Why we started",
         text: ["ULO began out of necessity. After a serious illness, one of us could no longer use the skincare she had always relied on. She went back to how the bath was made at home in Keralam: fresh coconut milk, crushed hibiscus, rice, green gram, a spoon of oil. It suited her skin, and we wanted to keep that knowledge from dying out."] },
       { title: "What we make",
-        text: ["Eleven products, head to toe. Eight are our first edition, Neeraattu, the Keralam Edition:"],
+        text: ["Eleven products, head to toe, all in our first edition, Neeraattu, the Keralam Edition:"],
         list: ["Mulla: conditioning shampoo butter",
                "Podi: green gram face wash powder",
                "Chembarathi: hibiscus and coconut milk body wash",
@@ -658,7 +650,9 @@ window.ULO = {
                "Venna: kokum body balm, for all year",
                "Elam: sal butter and cardamom balm, for colder weather",
                "Veru: mango butter foot balm, at night",
-               "And three more from Ulo: Poovu, a shankhupushpam (butterfly pea) gel for the face; Kunkumam, a saffron night balm for the face; and Kaappi, a coffee scrub for the body"] },
+               "Poovu: shankhupushpam (butterfly pea) gel for the face",
+               "Kunkumam: saffron night balm for the face",
+               "Kaappi: coffee and cocoa scrub for the body"] },
       { title: "How we make them",
         text: ["We stay as close as we can to the original ingredients. Modern cosmetic science comes in only where it helps: a mild cleanser in place of harsh soap, water-free formulas that do not spoil, and a gentle preservative where one is needed.",
                "We are not selling Ayurveda as a label. This is how the bath was done in ordinary Keralam homes, by women who never called it anything."] },
