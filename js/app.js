@@ -73,6 +73,16 @@
   }
   function befores(r) { return D.rituals.filter(function (x) { return x.then === r.id; }); }
   function sequence() { return (D.home.sequence || []).map(ritual).filter(Boolean); }
+  /* Line icons for the three promises under the hero: a Keralam house (as it
+     was done at home), a leaf with a drop (true to the ingredients), a hand. */
+  var ETHOS_ICON = (function () {
+    var o = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">';
+    return {
+      home: o + '<path d="M5 24 24 9l19 15"/><path d="M9 21.5 6 27M39 21.5l3 5.5"/><path d="M11 22v18h26V22"/><path d="M20 40V30a4 4 0 0 1 8 0v10"/><path d="M15 26.5h3M30 26.5h3"/></svg>',
+      leaf: o + '<path d="M10 38C10 20 22 9 40 8c0 18-11 30-30 30Z"/><path d="M10 38 31 17"/><path d="M19 29h7M23 25v-7"/><path d="M38 31c0 3-2 5-4 5s-4-2-4-5c0-2 4-7 4-7s4 5 4 7Z"/></svg>',
+      hand: o + '<path d="M16 26V11a2.5 2.5 0 0 1 5 0v12"/><path d="M21 22V8a2.5 2.5 0 0 1 5 0v14"/><path d="M26 22V10a2.5 2.5 0 0 1 5 0v14"/><path d="M31 24v-8a2.5 2.5 0 0 1 5 0v14c0 8-5 14-13 14h-1c-5 0-8-3-11-7l-5-8a2.6 2.6 0 0 1 4-3l5 5"/></svg>'
+    };
+  })();
   function words(n) { return ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] || String(n); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function listNames(ps, joiner) {
@@ -1080,13 +1090,14 @@
         '<div class="hero__txt">' + (ph
           ? '<p class="label hero__line">' + esc(ph.label) + '</p><h1 class="hero__h hero__h--ph"><span class="sr">' + esc(B.name) + ". </span>" + esc(ph.title) + "</h1>" +
             (ph.lead ? '<p class="hero__lead">' + esc(ph.lead) + "</p>" : "") +
-            '<p class="hero__sub">' + esc(ph.text) + "</p>" +
+            (ph.text ? '<p class="hero__sub">' + esc(ph.text) + "</p>" : "") +
             '<a class="hero__story" href="#/story">' + (D.story.portrait ? '<img src="' + esc(D.story.portrait.src) + '" alt="" width="48" height="48" loading="lazy">' : "") +
               '<span>Read our story <span aria-hidden="true">→</span></span></a>'
           : '<p class="label hero__line">' + esc(B.line || "") + '</p><h1 class="hero__h">' + esc(B.tagline) + "</h1>" + '<p class="hero__sub">' + esc(D.home.sub) + "</p>") +
         "</div></div>" +
         (ph && ph.principles ? '<ul class="wrap ethos">' + ph.principles.map(function (x, i) {
-          return '<li style="--i:' + i + '"><p class="ethos__t">' + esc(x.title) + '</p><p class="ethos__x">' + esc(x.text) + "</p></li>"; }).join("") + "</ul>" : "") +
+          return '<li style="--i:' + i + '">' + (ETHOS_ICON[x.icon] ? '<span class="ethos__i" aria-hidden="true">' + ETHOS_ICON[x.icon] + "</span>" : "") +
+            '<div><p class="ethos__t">' + esc(x.title) + '</p><p class="ethos__x">' + esc(x.text) + "</p></div></li>"; }).join("") + "</ul>" : "") +
       "</section>";
 
     if (ed) {
