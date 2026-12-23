@@ -26,7 +26,8 @@ window.ULO = {
     proprietor: "Supriya",
     location: "Vellayani, Thiruvananthapuram, Keralam, India",
     email: "hello@ulobodycare.com",           // PLACEHOLDER: mailbox not confirmed
-    whatsapp: "91XXXXXXXXXX",                 // PLACEHOLDER: business WhatsApp number
+    whatsapp: "91XXXXXXXXXX",                 // PLACEHOLDER: number for "Send it on WhatsApp" on the list page
+    guideWhatsapp: "917994116171",            // the Ulo guide (WhatsApp bot): +91 79941 16171, footer QR
     copyrightYear: 2026,
     pricePlaceholder: "₹ —",                  // PLACEHOLDER: shown when a product has price: null
     cartName: "Your bath",                    // what the cart is called everywhere

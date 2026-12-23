@@ -1238,6 +1238,16 @@
     four: '<svg viewBox="0 0 24 24"><path d="M12 21C6 17 4.5 12 6 6c4 0 7.5 1.5 9 5"/><path d="M12 21c0-5 2.5-9.5 7-12 .8 5.5-1.5 10.5-7 12z"/></svg>',
     three: '<svg viewBox="0 0 24 24"><path d="M3.5 11 12 3.5 20.5 11v9.5h-17z"/><circle cx="12" cy="14" r="2.6"/></svg>'
   };
+  /* The Ulo guide on WhatsApp: a QR to scan from a computer, a link to tap on a phone. */
+  function guideBlock() {
+    if (!B.guideWhatsapp) return "";
+    var href = "https://wa.me/" + B.guideWhatsapp + "?text=" + encodeURIComponent("Hi ULO");
+    var shown = "+" + B.guideWhatsapp.slice(0, 2) + " " + B.guideWhatsapp.slice(2, 7) + " " + B.guideWhatsapp.slice(7);
+    return '<div class="foot__wa"><a class="foot__qr" href="' + esc(href) + '" rel="noopener" aria-label="Chat with Ulo on WhatsApp">' +
+      '<img src="images/whatsapp-qr.svg" alt="" width="112" height="112"></a>' +
+      '<div><p class="foot__wa-h">Questions about a product?</p>' +
+      "<p>Scan to chat with the Ulo guide on WhatsApp, or tap " + '<a href="' + esc(href) + '" rel="noopener">' + esc(shown) + "</a>.</p></div></div>";
+  }
   function paintChrome() {
     stockVars(B.stock || "khaki").split(";").forEach(function (kv) {
       var a = kv.split(":");
@@ -1249,7 +1259,7 @@
     document.querySelectorAll("[data-cartname]").forEach(function (el) { el.textContent = B.cartName; });
     document.getElementById("foot").innerHTML =
       '<div class="wrap foot__in"><div class="foot__brand">' + LOGO.lockup(B.name, B.triad) + '<p class="foot__tag">' + esc(B.tagline) + "</p></div>" +
-      '<nav class="foot__nav" aria-label="Footer"><a href="#/shop">Shop</a><a href="#/ingredients">Ingredients</a><a href="#/rituals">Rituals</a><a href="#/story">Our story</a><a href="#/bath">' + esc(B.cartName) + '</a><a href="#/list">' + esc(L.cta) + "</a></nav>" + '' +
+      '<nav class="foot__nav" aria-label="Footer"><a href="#/shop">Shop</a><a href="#/ingredients">Ingredients</a><a href="#/rituals">Rituals</a><a href="#/story">Our story</a><a href="#/bath">' + esc(B.cartName) + '</a><a href="#/list">' + esc(L.cta) + "</a></nav>" + guideBlock() +
       '<div class="foot__legal">' + (B.parent ? "<p>" + esc(B.name) + " is a " + esc(B.parent) + " brand." + (B.parentNote ? " " + esc(B.parentNote) : "") + "</p>" : "") + "<p>" + esc(B.name) + "™ · Proprietor: " + esc(B.proprietor) + " · " + esc(B.location) + "</p>" +
       "<p>Write to " + esc(B.proprietor.split(" ")[0]) + ': <a href="mailto:' + esc(B.email) + '">' + esc(B.email) + "</a></p>" +
       "<p>" + esc(D.legal.disclaimer) + "</p><p>" + esc(D.legal.photos) + "</p>" +
