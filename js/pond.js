@@ -98,7 +98,7 @@
     function frame(now) {
       if (!running) return;
       if (!canvas.isConnected) { self.stop(); return; }     /* the page moved on */
-      if (now - last > 15) {
+      if (now - last > (opts.tick || 15)) {
         last = now;
         if (now > rainAt) { drop(0.08 + Math.random() * 0.84, 0.1 + Math.random() * 0.8, 2 + (Math.random() * 2 | 0), (70 + Math.random() * 120) * soft); rainAt = now + (opts.rain || 1400) * (0.5 + Math.random()); }
         step(); paint();
@@ -130,7 +130,7 @@
     document.querySelectorAll("canvas[data-ripple]:not([data-on])").forEach(function (c) {
       c.setAttribute("data-on", "");
       var kind = c.getAttribute("data-ripple");
-      var w = kind === "page" ? new Water(c, { scale: 6, rain: 2600, light: .5, max: 34, soft: .55, every: 90, damp: .978, everywhere: true })
+      var w = kind === "page" ? new Water(c, { scale: 6, rain: 2600, light: .5, max: 34, soft: .55, every: 90, damp: .968, tick: 42, everywhere: true })
         : new Water(c, { scale: 3, rain: 1100, light: .9, max: 80 });
       if (c.getAttribute("data-ripple") === "pond") pond = w;
     });
