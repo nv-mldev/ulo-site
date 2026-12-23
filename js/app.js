@@ -629,108 +629,24 @@
     '<path class="wave__b" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/><path class="wave__f" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/></svg>';
 
   function chooser(seq) {
-    /* The kulam: the rituals as the terraces of a Kerala bathing tank, drawn
-       in 3D. The top terrace is the face, the lowest stands in the water.
-       Drawn by drawKulams() once the page is in place (it needs the width). */
-    var order = (D.home.kadavu || []).map(ritual).filter(Boolean);
-    return '<div class="kulam" aria-hidden="true"></div>' +
-      '<p class="kulam__hint">' + esc(D.home.kadavuTop || "") + "</p>" +
-      /* the same five, as plain buttons, for anyone who would rather not tap the picture */
-      '<div class="kulam__list" role="group" aria-label="' + esc(D.home.chooserCaption || "Rituals") + '">' +
-      (order.length ? order : seq).map(function (r, n) {
-        return '<button type="button" class="kulam__b" data-rw="' + r.id + '" aria-haspopup="dialog"><b class="kulam__no" aria-hidden="true">' + (n + 1) + "</b><span>" + esc(r.name) + "</span><small>" + esc(r.when || "") + "</small></button>";
-      }).join("") + "</div>";
+    /* The kulam seen from the top of its steps: five laterite terraces as
+       nested squares, tilted a little away from you, the water in the middle.
+       Each terrace is a ritual; its name is on the near edge of its step. */
+    var order = (D.home.kadavu || []).map(ritual).filter(Boolean), steps = order.length ? order : seq, N = steps.length;
+    return '<div class="aer" style="--n:' + N + '"><div class="aer__tilt">' +
+      steps.map(function (r, k) {
+        var on = flowClicked && r.id === flowSel, ps = chosen(r);
+        return '<button type="button" class="aer__r' + (on ? " is-sel" : "") + '" style="--k:' + k + '" data-rw="' + r.id + '" aria-haspopup="dialog">' +
+          '<span class="aer__lbl"><b aria-hidden="true">' + (k + 1) + "</b><span>" + esc(r.name) + "</span><small>" + esc(r.when || "") + "</small>" +
+          '<span class="aer__drops" aria-hidden="true">' + ps.map(drop).join("") + "</span></span></button>";
+      }).join("") +
+      '<div class="aer__water" style="--k:' + N + '" aria-hidden="true"><canvas class="ripple" data-ripple="pond"></canvas>' +
+        '<i class="aer__lily" style="--x:22%;--y:30%;--s:1"></i><i class="aer__lily" style="--x:66%;--y:62%;--s:.8"></i></div>' +
+      "</div></div>" +
+      '<p class="kulam__hint">' + esc(D.home.kadavuTop || "") + "</p>";
   }
 
-  /* -------- the 3D kulam: geometry, projection, drawing -------- */
-  function kulamSvg(steps, W) {
-    var N = steps.length, phone = W < 640;
-    var S = phone ? 200 : 430, w = phone ? 12 : 40, h = phone ? 50 : 60;
-    var t = (phone ? 54 : 34) * Math.PI / 180, D = 2400, ct = Math.cos(t), st = Math.sin(t);
-    function P(x, y, z) {               /* x right, y away from you, z up */
-      var p = D / (D + y * ct - z * st);
-      return [x * p, -(y * st + z * ct) * p, p];
-    }
-    var a = [], z = [];
-    for (var k = 0; k <= N; k++) { a.push(S - k * w); z.push(-k * h); }
-    var zw = z[N] + h * 0.52;           /* the water stands halfway up the lowest wall */
-    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
-    function poly(pts, cls, extra) {
-      var d = pts.map(function (q) { var v = P(q[0], q[1], q[2]);
-        minX = Math.min(minX, v[0]); maxX = Math.max(maxX, v[0]); minY = Math.min(minY, v[1]); maxY = Math.max(maxY, v[1]);
-        return v[0].toFixed(1) + "," + v[1].toFixed(1); }).join(" ");
-      return '<polygon class="' + cls + '" points="' + d + '"' + (extra || "") + "/>";
-    }
-    function ring(a0, a1, zz, cls) {     /* the four trapezoids of a level ring, far, left, right, near */
-      return poly([[-a0, a0, zz], [a0, a0, zz], [a1, a1, zz], [-a1, a1, zz]], cls + " kl__far") +
-        poly([[-a0, -a0, zz], [-a0, a0, zz], [-a1, a1, zz], [-a1, -a1, zz]], cls + " kl__l") +
-        poly([[a0, -a0, zz], [a0, a0, zz], [a1, a1, zz], [a1, -a1, zz]], cls + " kl__r") +
-        poly([[-a0, -a0, zz], [a0, -a0, zz], [a1, -a1, zz], [-a1, -a1, zz]], cls + " kl__near");
-    }
-    function walls(aa, z0, z1) {         /* the walls you can see: far, left, right */
-      return poly([[-aa, aa, z0], [aa, aa, z0], [aa, aa, z1], [-aa, aa, z1]], "kl__wall kl__wf") +
-        poly([[-aa, -aa, z0], [-aa, aa, z0], [-aa, aa, z1], [-aa, -aa, z1]], "kl__wall kl__wl") +
-        poly([[aa, -aa, z0], [aa, aa, z0], [aa, aa, z1], [aa, -aa, z1]], "kl__wall kl__wr");
-    }
-    var out = ring(S + (phone ? 10 : 22), S, 0, "kl__cope");
-    /* the water, with rings on it and two lily pads */
-    var c = P(0, 0, zw), wa = a[N];
-    var water = poly([[-wa, -wa, zw], [wa, -wa, zw], [wa, wa, zw], [-wa, wa, zw]], "kl__water");
-    var rx = wa * 0.5 * c[2], ry = rx * st;
-    water += '<g class="kl__rings" aria-hidden="true">' + [0, 1, 2].map(function (n) {
-      return '<ellipse class="kl__rip" style="--n:' + n + '" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '"/>'; }).join("") + "</g>";
-    [[-0.45, -0.2, 1], [0.5, 0.35, 0.8]].forEach(function (L) {
-      var q = P(L[0] * wa, L[1] * wa, zw), r = wa * 0.17 * L[2] * q[2];
-      water += '<g class="kl__lily" aria-hidden="true"><ellipse cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" rx="' + r.toFixed(1) + '" ry="' + (r * st).toFixed(1) + '"/>' +
-        '<circle class="kl__flower" cx="' + (q[0] + r * 0.2).toFixed(1) + '" cy="' + (q[1] - r * st * 0.5).toFixed(1) + '" r="' + (r * 0.28).toFixed(1) + '"/></g>';
-    });
-    var groups = "";
-    for (k = N - 1; k >= 0; k--) {
-      var r = steps[k], on = flowClicked && r.id === flowSel, ps = chosen(r);
-      /* everything below the top terrace is seen through the kulam's opening */
-      var inside = walls(a[k + 1], z[k], z[k + 1]) + (k === N - 1 ? water : "") + (k ? ring(a[k], a[k + 1], z[k], "kl__tread") : "");
-      var g = '<g clip-path="url(#kl-open)">' + inside;
-      /* the words, carved on the far wall of this terrace */
-      var wet = k === N - 1, zt = wet ? z[k] - h * 0.3 : z[k] - h * 0.42;
-      var m = P(0, a[k + 1], zt), sc = m[2] * (phone ? 0.92 : 1.12);
-      var right = P(a[k + 1], a[k + 1], zt);
-      g += '<text class="kl__nm" x="' + m[0].toFixed(1) + '" y="' + m[1].toFixed(1) + '" font-size="' + (26 * sc).toFixed(1) + '">' + esc(r.name) +
-        (phone ? "" : '<tspan class="kl__for" font-size="' + (15 * sc).toFixed(1) + '" dx="' + (10 * sc).toFixed(1) + '">' + esc(r.when || "") + "</tspan>") + "</text>";
-      var dx = right[0] - (phone ? 26 : 26) * sc;
-      g += ps.slice().reverse().map(function (p, n) {
-        var x = dx - n * 15 * sc, y = m[1] - 12 * sc, f = sc * 0.72;
-        return '<path class="kl__drop" style="' + pStock(p) + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + f.toFixed(2) + ')" d="M10 1C10 1 2 11 2 16.6a8 8 0 0 0 16 0C18 11 10 1 10 1Z"/>';
-      }).join("") + "</g>" + (k ? "" : ring(a[0], a[1], z[0], "kl__tread"));
-      groups += '<g class="kl__step' + (on ? " is-sel" : "") + (wet ? " kl__step--wet" : "") + '" data-rw="' + r.id + '" style="--i:' + k + '" aria-label="' +
-        esc(r.name + ", " + (r.when || "") + ": " + listNames(ps) + ". Opens the ritual.") + '">' + g + "</g>";
-    }
-    var open = [[-a[1], -a[1]], [a[1], -a[1]], [a[1], a[1]], [-a[1], a[1]]].map(function (q) { var v = P(q[0], q[1], 0); return v[0].toFixed(1) + "," + v[1].toFixed(1); }).join(" ");
-    minY = Math.min(minY, P(0, S, 0)[1]); maxY = P(-S - 30, -S - 30, 0)[1];
-    var pad = 6, vw = maxX - minX + pad * 2, vh = maxY - minY + pad * 2;
-    return '<svg class="kl" viewBox="' + (minX - pad).toFixed(0) + " " + (minY - pad).toFixed(0) + " " + vw.toFixed(0) + " " + vh.toFixed(0) + '" role="presentation">' +
-      '<defs><clipPath id="kl-open"><polygon points="' + open + '"/></clipPath><pattern id="kl-pits" width="9" height="7" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" fill="rgba(0,0,0,.22)"/><circle cx="7" cy="5.5" r=".8" fill="rgba(0,0,0,.16)"/></pattern>' +
-      '<linearGradient id="kl-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7a66"/><stop offset="1" stop-color="#1f4639"/></linearGradient></defs>' +
-      out + groups + "</svg>";
-  }
-  function drawKulams() {
-    document.querySelectorAll(".kulam").forEach(function (el) {
-      var order = (D.home.kadavu || []).map(ritual).filter(Boolean);
-      var steps = order.length ? order : sequence();
-      var W = el.clientWidth || 360;
-      if (el._k3 === "on") return;                       /* the 3D kulam has taken over */
-      if (el._w !== W || !el.firstChild) { el._w = W; el.innerHTML = kulamSvg(steps, W); }
-      /* then the real 3D kulam, where the device can draw it */
-      if (window.kulam3d && !el._k3) window.kulam3d(el, { steps: steps.map(function (r) {
-        return { id: r.id, name: r.name, when: r.when, drops: chosen(r).map(function (p) { return (D.stocks && D.stocks[p.stock]) || p.stock || ""; }) };
-      }) });
-      if (!el._ro && window.ResizeObserver) { el._ro = new ResizeObserver(function () { if (el.clientWidth !== el._w) drawKulams(); }); el._ro.observe(el); }
-    });
-  }
-  /* Enter or Space on a terrace opens it, as a click does */
-  document.addEventListener("keydown", function (e) {
-    var g = e.target.closest && e.target.closest(".kl__step");
-    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
-  });
+
 
 
 
@@ -797,7 +713,7 @@
     var dlg = document.getElementById("ritual-win");
     if (!dlg || !r) return;
     flowSel = r.id; flowClicked = true;
-    document.querySelectorAll(".pick__c, .kstep, .kl__step, .kulam__b, .k3__lbl").forEach(function (c) {
+    document.querySelectorAll(".pick__c, .aer__r").forEach(function (c) {
       c.classList.toggle("is-sel", c.getAttribute("data-rw") === r.id);
       var dots = c.querySelector(".pick__dots"), rr = ritual(c.getAttribute("data-rw"));
       if (dots && rr) dots.innerHTML = chosen(rr).map(drop).join("");
@@ -1156,7 +1072,7 @@
     var ed = (D.collections || []).filter(function (c) { return c.current; })[0] || (D.collections || [])[0];
     var edCount = ed ? D.products.filter(function (p) { return p.collection === ed.id; }).length : 0;
     var ph = D.home.philosophy;
-    var html = '<section class="hero stock"><div class="wrap hero__in">' +
+    var html = '<section class="hero stock"><canvas class="ripple ripple--hero" data-ripple="hero" aria-hidden="true"></canvas><div class="wrap hero__in">' +
         LOGO.lockup(B.name, B.triad) +
         '<div class="hero__txt">' + (ph
           ? '<p class="label hero__line">' + esc(ph.label) + '</p><h1 class="hero__h hero__h--ph"><span class="sr">' + esc(B.name) + ". </span>" + esc(ph.title) + "</h1>" +
@@ -1182,12 +1098,7 @@
         "</section>";
     }
 
-    if ((D.ingredients || []).length) {
-      html += '<section class="sec wrap" id="ingredients" aria-labelledby="ings-h"><header class="sec__head"><p class="label">' + cap(words(D.ingredients.length)) + " main ingredients</p>" +
-        '<h2 class="h-serif" id="ings-h">What it is made from</h2><p class="lede">' + esc(D.ingredientsIntro || "") + "</p></header>" +
-        ingWall(D.ingredients) +
-        '<p class="ings__more"><a class="more" href="#/ingredients">About each ingredient <span aria-hidden="true">→</span></a></p></section>';
-    }
+    /* What it is made from now lives inside each ritual's window (rwMade). */
 
     html += '<section class="sec wrap" id="sequence" tabindex="-1">' +
       '<header class="sec__head"><p class="label">' + cap(words(seq.length)) + " ritual" + (seq.length === 1 ? "" : "s") + (seq.some(function (r) { return r.then; }) ? ", in order" : "") + "</p>" +
@@ -1720,7 +1631,6 @@
     watchSteps();
     watchFlow();
     watchReveal();
-    drawKulams();
     watchStickyAdd();
     if (!keepScroll && !samePath) {
       if (restore != null) {

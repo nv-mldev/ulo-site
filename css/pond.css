@@ -43,27 +43,7 @@
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V10Q225 20 210 12T180 12T150 12T120 12T90 12T60 12T30 12T0 12Z'/%3E%3C/svg%3E") bottom / 100% 26px no-repeat,
                 linear-gradient(#000, #000) top / 100% calc(100% - 25px) no-repeat;
 }
-/* light moving on the water (caustics), very slow */
-.hero::before {
-  content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none; opacity: .28; mix-blend-mode: soft-light;
-  background:
-    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .7), transparent 40%),
-    radial-gradient(ellipse at 75% 60%, rgba(255, 255, 255, .5), transparent 35%),
-    repeating-radial-gradient(ellipse at 50% 40%, transparent 0 38px, rgba(255, 255, 255, .25) 40px, transparent 44px);
-  animation: caustic 26s linear infinite;
-}
-@keyframes caustic { 50% { transform: translate(-40px, 20px) scale(1.06); } }
-/* rings spreading from where the emblem touches the water */
-.hero::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; top: 150px; width: 260px; height: 90px; margin-left: -130px;
-  border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .35);
-  animation: ring 7s ease-out infinite;
-}
-@keyframes ring { 0% { transform: scale(.2); opacity: 0; } 12% { opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
 .hero .lockup { -webkit-box-reflect: below 6px linear-gradient(transparent 55%, rgba(255, 255, 255, .22)); }
-@media (min-width: 760px) {
-  .hero::after { left: 25%; top: 48%; }
-}
 
 /* ------------------ laterite courses between sections ------------------ */
 .view--home .sec, .view--home .edition { position: relative; }
@@ -156,56 +136,9 @@
 .hero__dots i { border-radius: 50% 50% 50% 0 !important; transform: rotate(-45deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero::before, .hero::after, .wave__f, .rw__ord b, .rw.is-playing .rw__p::before, .rw.is-playing .rw__p::after, .rip { animation: none !important; }
-  .hero::after, .rw.is-playing .rw__p::before, .rw.is-playing .rw__p::after { display: none; }
+  .wave__f, .rw__ord b, .rw.is-playing .rw__p::before, .rw.is-playing .rw__p::after, .rip { animation: none !important; }
+  .rw.is-playing .rw__p::before, .rw.is-playing .rw__p::after { display: none; }
 }
-
-/* ===================== the kulam, in 3D: rituals as terraces =====================
-   Drawn by kulamSvg() in app.js. Laterite treads and walls step down on all
-   four sides to the water; each terrace is a ritual, its name on the far wall. */
-.kulam { margin-top: 18px; }
-.kl { display: block; width: 100%; height: auto; overflow: visible; }
-.kl polygon { stroke: rgba(60, 25, 12, .35); stroke-width: .6; stroke-linejoin: round; }
-.kl__cope { fill: #d8c7ab; }
-.kl__cope.kl__near { fill: #cdb999; }
-.kl__tread { fill: #c47c56; }
-.kl__tread.kl__far { fill: #c98563; }
-.kl__tread.kl__l { fill: #bb7350; }
-.kl__tread.kl__r { fill: #b36b48; }
-.kl__tread.kl__near { fill: #be7652; }
-.kl__wall { fill: #8f4529; }
-.kl__wf { fill: #9a4f31; }
-.kl__wl { fill: #a55838; }
-.kl__wr { fill: #7c3a22; }
-.kl__wall + .kl__wall, .kl__wf { }
-.kl__step polygon:not(.kl__water) { filter: none; transition: fill .2s, filter .2s; }
-.kl__step { cursor: pointer; outline: none; }
-.kl__step:hover polygon:not(.kl__water), .kl__step:focus-visible polygon:not(.kl__water) { filter: brightness(1.12) saturate(1.05); }
-.kl__step:focus-visible .kl__tread { stroke: var(--pond); stroke-width: 2.5; }
-.kl__step.is-sel .kl__tread { fill: #e3a487; }
-.kl__nm { fill: #fbf3e6; font-family: var(--serif); font-weight: 400; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: rgba(60, 20, 8, .35); stroke-width: 1.2; pointer-events: none; }
-.kl__for { font-style: italic; fill: #f1dccb; }
-.kl__drop { stroke: rgba(255, 255, 255, .6); stroke-width: .9; fill: var(--stock); pointer-events: none; }
-.kl__water { fill: url(#kl-water); fill-opacity: .9; stroke: rgba(255, 255, 255, .35); }
-.kl__rip { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: klRip 6s ease-out infinite; animation-delay: calc(var(--n) * 2s); }
-@keyframes klRip { 0% { transform: scale(.15); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
-.kl__lily ellipse { fill: #4f7b3a; stroke: #3b5f2b; stroke-width: .8; }
-.kl__flower { fill: var(--lily); stroke: #c98794; stroke-width: .6; }
-.kl__lily { animation: klFloat 9s ease-in-out infinite; }
-@keyframes klFloat { 50% { transform: translate(4px, 1.5px); } }
-/* the terraces settle in, top first, when the page opens */
-.kl__step { animation: klIn .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc((4 - var(--i)) * 0s + var(--i) * .12s); }
-@keyframes klIn { from { opacity: 0; transform: translateY(-10px); } }
-.kulam__hint { font: italic 400 16px/1.35 var(--serif); color: var(--ink-soft); text-align: center; margin-top: 6px; }
-@media (prefers-reduced-motion: reduce) {
-  .kl__rip, .kl__lily, .kl__step { animation: none !important; }
-}
-.kulam__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
-.kulam__b { display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--laterite); color: var(--laterite-d); background: rgba(255, 255, 255, .35); cursor: pointer; }
-.kulam__b span { font: 400 19px/1.1 var(--serif); }
-.kulam__b small { font-size: 13px; color: var(--ink-soft); }
-.kulam__b:hover, .kulam__b.is-sel { background: var(--laterite); color: #fbf3e6; }
-.kulam__b:hover small, .kulam__b.is-sel small { color: #f1dccb; }
 
 /* ============ "What it is made from": a laterite wall of lamp niches ============
    Ingredient bricks hold a round niche with the photo; plain bricks fill the
@@ -301,29 +234,68 @@
 .rw__made .lwall__panel { margin-top: 12px; }
 .rw__made .lp__nm { font-size: 26px; }
 
-/* ============ the kulam in 3D (kulam3d.js) ============ */
-.kulam--3d { margin-top: 10px; }
-.k3 { position: relative; user-select: none; -webkit-user-select: none; }
-.k3__c { display: block; touch-action: pan-y; cursor: grab; border-radius: 4px; }
-.k3__c:active { cursor: grabbing; }
-.k3__lbls { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.k3__lbl {
-  position: absolute; left: 0; top: 0; pointer-events: auto; display: inline-flex; align-items: center; gap: 0;
-  height: 34px; min-width: 34px; padding: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
-  border: 2px solid #fbf3e6; background: rgba(78, 32, 16, .88); color: #fbf3e6;
-  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, .45); transition: background .2s, padding .2s;
+
+/* ======================= living water (pond.js) ======================= */
+canvas.ripple { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.ripple--hero { z-index: 0; }
+.hero > .wrap, .hero > .ethos { position: relative; z-index: 1; }
+.hero { background-image: radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, .1), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(0, 0, 0, .2)); }
+
+/* ============== the kulam seen from the top of its steps ==============
+   Five laterite terraces as nested squares, tilted away from you; the
+   water in the middle ripples. Each terrace is a ritual, named on its near
+   edge. The mouse tilts it a few degrees (pond.js). */
+.aer { --rx: 0deg; --ry: 0deg; max-width: 600px; margin: 10px auto 0; perspective: 1800px; perspective-origin: 50% 0%; }
+.aer__tilt {
+  --w: 6.6cqw; position: relative; aspect-ratio: 1; container-type: inline-size;
+  transform: rotateX(calc(36deg + var(--rx))) rotateZ(var(--ry)); transform-origin: 50% 100%;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+  margin-top: -14%;                  /* the tilt leaves empty space above */
 }
-.k3__no { display: grid; place-items: center; width: 30px; font: 600 15px/1 var(--sans); }
-.k3__nm { max-width: 0; overflow: hidden; font: 400 17px/1 var(--serif); transition: max-width .3s, padding .3s; }
-.k3__lbl:hover .k3__nm, .k3__lbl.is-hot .k3__nm, .k3__lbl.is-sel .k3__nm { max-width: 10em; padding-right: 12px; }
-.k3__lbl:hover, .k3__lbl.is-hot { background: rgba(120, 52, 26, .95); z-index: 2; }
-.k3__lbl.is-sel { background: var(--pond); z-index: 1; }
-.k3__ctr { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; align-items: center; gap: 12px; pointer-events: none; }
-.k3__turn { pointer-events: auto; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .8); background: rgba(22, 51, 42, .72); color: #fff; font-size: 22px; cursor: pointer; }
-.k3__turn:hover { background: var(--pond); }
-.k3__tip { font: italic 400 14px/1.2 var(--serif); color: #fff; background: rgba(22, 51, 42, .55); padding: 6px 12px; border-radius: 999px; }
-@media (max-width: 639px) { .k3__tip { display: none; } .k3__lbl { height: 28px; min-width: 28px; border-width: 1.5px; } .k3__no { width: 25px; font-size: 13px; } }
-.kulam__b { grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; }
-.kulam__b .kulam__no { grid-row: span 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--laterite); color: #fbf3e6; font: 600 13px/1 var(--sans); }
-.kulam__b span, .kulam__b small { grid-column: 2; justify-self: start; }
-.kulam__b:hover .kulam__no, .kulam__b.is-sel .kulam__no { background: #fbf3e6; color: var(--laterite-d); }
+.aer__tilt::before {                  /* the stone edge round the top, and a soft shadow on the ground */
+  content: ""; position: absolute; inset: -2.4%; border-radius: 3px;
+  background: linear-gradient(135deg, #d8c6a5, #b59e78);
+  box-shadow: 0 40px 60px -30px rgba(30, 40, 30, .5), inset 0 0 0 1px rgba(0, 0, 0, .12);
+}
+.aer__r {
+  position: absolute; inset: calc(var(--k) * 6.6%); display: block; padding: 0; border: 0; cursor: pointer; border-radius: 2px;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(0, 0, 0, .24) 0 1.2px, transparent 1.7px) 0 0 / 11px 9px,
+    radial-gradient(circle at 70% 70%, rgba(0, 0, 0, .17) 0 1px, transparent 1.5px) 4px 3px / 15px 11px,
+    linear-gradient(90deg, rgba(235, 215, 190, .5) 0 2px, transparent 2px) 0 0 / 64px 100%,
+    linear-gradient(180deg, hsl(18 48% calc(46% - var(--k) * 3.5%)), hsl(16 52% calc(38% - var(--k) * 3.5%)));
+  /* the step above casts its shadow on this one; the near edge catches the light */
+  box-shadow: inset 0 calc(4px + var(--k) * 1.5px) 10px -4px rgba(20, 6, 2, .55), inset 0 -2px 0 rgba(255, 210, 170, .35);
+  transition: filter .2s;
+}
+.aer__r:hover, .aer__r:focus-visible { filter: brightness(1.14) saturate(1.05); }
+.aer__r:focus-visible { outline: 3px solid var(--lily); outline-offset: -3px; }
+.aer__r.is-sel { filter: brightness(1.2); }
+.aer__r.is-sel .aer__lbl { color: #fff; }
+.aer__r.is-sel .aer__lbl b { background: var(--lily); color: var(--laterite-d); }
+/* the name, on the near edge of the step: the band between this square and the next */
+.aer__lbl {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 6.6cqw; display: flex; align-items: center; justify-content: center; gap: .7em;
+  color: #fbf3e6; font-size: clamp(12px, 2.35cqw, 19px); white-space: nowrap; text-shadow: 0 1px 2px rgba(40, 12, 4, .6);
+}
+.aer__lbl b { display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: rgba(251, 243, 230, .92); color: var(--laterite-d); font: 600 .78em/1 var(--sans); text-shadow: none; }
+.aer__lbl span { font-family: var(--serif); font-size: 1.12em; }
+.aer__lbl small { font: italic 400 .8em/1 var(--serif); opacity: .9; }
+.aer__drops { display: inline-flex; gap: 3px; }
+.aer__drops .drop { width: .62em; height: .82em; }
+.aer__drops .drop path { stroke: rgba(255, 255, 255, .6); }
+.aer__water {
+  position: absolute; inset: calc(var(--k) * 6.6%); overflow: hidden; border-radius: 2px;
+  background: radial-gradient(ellipse at 40% 30%, #3f7d68, #1d4d3f 70%);
+  box-shadow: inset 0 14px 18px -8px rgba(5, 20, 15, .65);
+}
+.aer__lily { position: absolute; left: var(--x); top: var(--y); width: calc(18% * var(--s)); aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(from 20deg, transparent 0 22deg, #4f7d39 22deg); box-shadow: 0 2px 3px rgba(0, 0, 0, .3); animation: lilyDrift 14s ease-in-out infinite; }
+.aer__lily::after { content: ""; position: absolute; left: 30%; top: 26%; width: 30%; height: 30%; border-radius: 50%; background: radial-gradient(circle, #f6c8d1, #e08ca0); }
+@keyframes lilyDrift { 50% { transform: translate(6%, 4%) rotate(14deg); } }
+.kulam__hint { position: relative; font: italic 400 16px/1.35 var(--serif); color: var(--ink-soft); text-align: center; margin-top: 34px; }
+@media (max-width: 639px) {
+  .aer__lbl small, .aer__drops { display: none; }
+  .aer__tilt { transform: rotateX(30deg); margin-top: -10%; }
+}
+@media (prefers-reduced-motion: reduce) { .aer__lily { animation: none; } .aer__tilt { transition: none; } }
