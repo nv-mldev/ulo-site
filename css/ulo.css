@@ -1347,3 +1347,85 @@ html.qv-open { overflow: hidden; }
 .flow__all-s { font: italic 400 15px/1.2 var(--serif); letter-spacing: 0; text-transform: none; opacity: .85; }
 .flow--table .flow__desc, .flow--table .flow__step { font-size: 17px; }
 @media (max-width: 759px) { .flow__all { width: 100%; } }
+
+/* ============ The ritual window: opens from a ritual card ============
+   Products stamp in one by one; between them an arrow draws itself, with
+   what you do next written on it, and a small bead keeps travelling along. */
+html.rw-on { overflow: hidden; }
+.rw {
+  width: min(1180px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0;
+  border: 0; border-radius: calc(var(--radius) * 2); background: var(--ground); color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .35); overflow: auto; overscroll-behavior: contain;
+}
+.rw::backdrop { background: rgba(24, 18, 12, .58); backdrop-filter: blur(3px); }
+.rw[open] { animation: rwIn .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes rwIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.rw__in { position: relative; padding: 34px 40px 34px; }
+.rw__x {
+  position: absolute; top: 18px; right: 18px; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
+  border: 1.5px solid var(--ink); border-radius: 999px; background: var(--ground); color: var(--ink); cursor: pointer;
+  font: 500 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+}
+.rw__x span { font-size: 22px; line-height: 1; }
+.rw__x:hover { background: var(--ink); color: var(--ground); }
+.rw__head { text-align: center; padding: 0 120px; }
+.rw__title { font: 300 clamp(34px, 6vw, 52px)/1.05 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-top: 8px; }
+.rw__tl { display: block; font: 400 20px/1.3 var(--serif); letter-spacing: 0; text-transform: none; margin-top: 6px; }
+.rw__intro { font-size: 19px; line-height: 1.45; color: var(--ink-soft); margin: 12px auto 0; max-width: 36em; }
+
+.rw__chain { --d: 112px; list-style: none; display: flex; align-items: flex-start; margin: 34px 0 0; padding: 0; }
+.rw__p { flex: 0 0 190px; display: grid; justify-items: center; text-align: center; gap: 12px; }
+.rw__p .flow__disc { width: var(--d); }
+.rw__nm { font: 500 16px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: inherit; }
+.rw__nm:hover { text-decoration: underline; }
+.rw__local { display: block; font-size: 15px; margin-top: 4px; }
+.rw__desc { font-size: 17px; line-height: 1.35; color: var(--ink-soft); margin-top: 6px; }
+.rw__first { font-size: 16px; line-height: 1.35; margin-top: 8px; }
+.rw__first b, .rw__say b { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; margin-right: 3px; }
+.rw__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.rw__or {
+  min-height: 40px; padding: 0 14px; border: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 999px;
+  background: transparent; color: var(--ink-soft); cursor: pointer; font: italic 400 15px/1 var(--serif);
+}
+.rw__or span { font: 500 12px/1 var(--sans); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-left: 4px; }
+.rw__or:hover { border-style: solid; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+
+/* the arrow: words above, a line that draws itself, a head, a travelling bead */
+.rw__arrow { flex: 1 1 0; min-width: 120px; display: flex; flex-direction: column; padding: calc(var(--d) / 2 - 1px) 8px 0; }
+.rw__say { order: 2; display: block; text-align: center; font-size: 15.5px; line-height: 1.3; color: var(--ink); padding-top: 12px; }
+.rw__line { position: relative; display: block; height: 2px; background: var(--ink); transform-origin: left; }
+.rw__line::after { content: ""; position: absolute; right: 0; top: -5px; width: 10px; height: 10px; border: solid var(--ink); border-width: 2px 2px 0 0; transform: rotate(45deg); transform-origin: center; }
+.rw__line i { position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); opacity: 0; animation: rwBead 2.4s ease-in-out infinite; animation-delay: calc(1.4s + var(--i) * .9s); }
+@keyframes rwBead { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
+
+.rw__foot { display: grid; justify-items: center; gap: 14px; margin-top: 34px; padding-top: 26px; border-top: 1.5px solid var(--ink); }
+.rw__said { min-height: 1.4em; font-size: 17px; text-align: center; }
+.rw__said a { color: inherit; }
+
+/* the play: each product stamps, then its arrow draws, then the words come */
+.rw.is-playing .rw__p .flow__disc { animation: flowStamp .56s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.25s + var(--i) * .9s); }
+.rw.is-playing .rw__txt { animation: flowRise .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.45s + var(--i) * .9s); }
+.rw.is-playing .rw__line { animation: flowGrowX .5s cubic-bezier(.5, 0, .2, 1) both; animation-delay: calc(.7s + var(--i) * .9s); }
+.rw.is-playing .rw__say { animation: flowRise .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(1s + var(--i) * .9s); }
+.rw.is-playing .rw__foot { animation: flowRise .45s both; animation-delay: calc(.4s + var(--k, 1) * .9s); }
+@media (prefers-reduced-motion: reduce) { .rw__line i { display: none; } .rw[open] { animation: none; } }
+
+@media (max-width: 899px) {
+  /* Phones and small tablets: the window fills the screen and the chain runs down. */
+  .rw { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .rw__in { padding: 76px 20px 28px; }
+  .rw__x { top: 14px; right: 14px; }
+  .rw__head { padding: 0; text-align: left; }
+  .rw__intro { margin-left: 0; font-size: 18px; }
+  .rw__chain { --d: 76px; flex-direction: column; align-items: stretch; margin-top: 26px; }
+  .rw__p { flex: none; grid-template-columns: var(--d) 1fr; justify-items: start; text-align: left; gap: 16px; }
+  .rw__btns { justify-content: flex-start; }
+  .rw__arrow { min-width: 0; height: auto; flex-direction: row; display: grid; grid-template-columns: var(--d) 1fr; align-items: center; gap: 16px; padding: 6px 0; }
+  .rw__line { grid-column: 1; grid-row: 1; justify-self: center; width: 2px; height: 74px; transform-origin: top; }
+  .rw__line::after { right: -5px; top: auto; bottom: 0; transform: rotate(135deg); }
+  .rw__line i { left: -4px; top: 0; animation-name: rwBeadY; }
+  .rw__say { grid-column: 2; grid-row: 1; text-align: left; padding: 0; font-size: 16px; }
+  .rw.is-playing .rw__line { animation-name: flowGrowY; }
+  .rw__foot .flow__all { width: 100%; }
+}
+@keyframes rwBeadY { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { top: calc(100% - 12px); opacity: 0; } }

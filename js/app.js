@@ -621,8 +621,8 @@
     /* Five large cards, one tap each. A card shows the ritual's name, what it
        is for, and a dot of colour for each product in it (the current picks). */
     return '<div class="pick" role="group" aria-label="' + esc(D.home.chooserCaption || "Rituals") + '">' + seq.map(function (r) {
-      var on = r.id === flowSel, ps = chosen(r);
-      return '<button type="button" class="pick__c' + (on ? " is-sel" : "") + '" data-flow="' + r.id + '" data-col="' + r.id + '" aria-pressed="' + on + '" aria-controls="flow-stage">' +
+      var on = flowClicked && r.id === flowSel, ps = chosen(r);
+      return '<button type="button" class="pick__c' + (on ? " is-sel" : "") + '" data-rw="' + r.id + '" aria-haspopup="dialog">' +
         '<span class="pick__tick" aria-hidden="true"></span>' +
         '<span class="pick__nm">' + esc(r.name) + "</span>" +
         (r.local ? '<span class="pick__local" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") +
@@ -632,10 +632,100 @@
     }).join("") + "</div>";
   }
 
+  /* ============================ the ritual window ========================
+     A tap on a ritual card opens it in its own window. Its products stamp in
+     one by one, joined by arrows that draw themselves; on each arrow is what
+     you do next (the next product's first step). Every product can be added
+     from here, or the whole set with one button; where a step is a choice,
+     the other product is one tap away. */
+  function rwStep(p) {
+    var s = (p.steps || [])[0];
+    if (!s) return "";
+    var t = s.text, v = s.verb;
+    var rest = t.toLowerCase().indexOf(v.toLowerCase()) === 0 ? t.slice(v.length) : " " + t.charAt(0).toLowerCase() + t.slice(1);
+    return "<b>" + esc(v) + "</b>" + esc(rest);
+  }
+  function ritualWin(r) {
+    var sls = slotsOf(r).filter(function (sl) { return slotBuyable(sl).length; });
+    var ps = sls.map(pickOfSlot);
+    var chain = ps.map(function (p, i) {
+      var sl = sls[i], others = slotBuyable(sl).filter(function (q) { return q !== p; });
+      var href = "#/product/" + p.id;
+      var step = '<li class="rw__p" style="' + pStock(p) + "--i:" + i + '">' +
+        '<a class="flow__disc stock" href="' + href + '" tabindex="-1" aria-hidden="true">' + seal(p) + '<span class="flow__num">' + (i + 1) + "</span></a>" +
+        '<div class="rw__txt"><a class="rw__nm" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "rw__local") +
+          '<p class="rw__desc">' + esc(p.descriptor) + "</p>" +
+          (i === 0 ? '<p class="rw__first">' + rwStep(p) + "</p>" : "") +
+          '<div class="rw__btns">' + addBtn(p, { cls: "btn--sm" }) +
+          others.map(function (q) {
+            return '<button type="button" class="rw__or" data-rw-pick="' + slotKey(sl) + ":" + q.id + '">or <span>' + esc(q.name) + "</span></button>";
+          }).join("") + "</div></div></li>";
+      var next = ps[i + 1];
+      var arrow = next ? '<li class="rw__arrow" style="--i:' + i + '" aria-hidden="true"><span class="rw__say">' + rwStep(next) + "</span>" +
+        '<span class="rw__line"><i></i></span></li>' : "";
+      return step + arrow;
+    }).join("");
+    var spoken = ps.map(function (p, i) { return p.name + (ps[i + 1] ? ", then " : "") ; }).join("");
+    return '<div class="rw__in">' +
+      '<button type="button" class="rw__x" data-rw-close aria-label="Close">Close <span aria-hidden="true">×</span></button>' +
+      '<header class="rw__head"><p class="label">' + esc(r.when || "") + "</p>" +
+        '<h2 class="rw__title" id="rw-title">' + esc(r.name) + (r.local ? ' <span class="rw__tl" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") + "</h2>" +
+        (r.intro ? '<p class="rw__intro">' + esc(r.intro) + "</p>" : "") + "</header>" +
+      '<ol class="rw__chain" style="--k:' + ps.length + '" aria-label="' + esc(spoken) + '">' + chain + "</ol>" +
+      '<div class="rw__foot">' + (ps.length > 1 ? addSetBtn(r) : "") +
+        '<p class="rw__said" role="status" aria-live="polite"></p>' +
+        '<a class="more" href="#/ritual/' + r.id + '">Every step of ' + esc(r.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a></div></div>';
+  }
+  function rwOpen(r, play) {
+    var dlg = document.getElementById("ritual-win");
+    if (!dlg || !r) return;
+    flowSel = r.id; flowClicked = true;
+    document.querySelectorAll(".pick__c").forEach(function (c) {
+      c.classList.toggle("is-sel", c.getAttribute("data-rw") === r.id);
+      var dots = c.querySelector(".pick__dots"), rr = ritual(c.getAttribute("data-rw"));
+      if (dots && rr) dots.innerHTML = chosen(rr).map(function (q) { return '<i style="' + pStock(q) + '"></i>'; }).join("");
+    });
+    dlg.innerHTML = ritualWin(r);
+    dlg.classList.toggle("is-playing", !!play && !REDUCE);
+    paintButtons();
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); document.documentElement.classList.add("rw-on"); }
+    if (play) { dlg.scrollTop = 0; var x = dlg.querySelector(".rw__x"); if (x) x.focus({ preventScroll: true }); }
+  }
+  function rwClose() {
+    var dlg = document.getElementById("ritual-win");
+    if (dlg && dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+    document.documentElement.classList.remove("rw-on");
+  }
+  document.addEventListener("click", function (e) {
+    var o = e.target.closest("[data-rw]");
+    if (o) { rwOpen(ritual(o.getAttribute("data-rw")), true); return; }
+    var dlg = e.target.closest("#ritual-win");
+    if (!dlg) return;
+    if (e.target === dlg || e.target.closest("[data-rw-close]")) { rwClose(); return; }   /* tap outside the window, or Close */
+    var pk = e.target.closest("[data-rw-pick]");
+    if (pk) {
+      var pair = pk.getAttribute("data-rw-pick").split(":");
+      picks[pair[0]] = pair[1]; write(PICK_KEY, picks);
+      rwOpen(ritual(flowSel), false);
+      var said = dlg.querySelector(".rw__said"); if (said) said.textContent = product(pair[1]).name + " is in the set now.";
+      return;
+    }
+    var a = e.target.closest("[data-add],[data-add-ritual]");
+    if (a) {
+      var got = a.hasAttribute("data-add") ? [product(a.getAttribute("data-add"))] : chosen(ritual(a.getAttribute("data-add-ritual")));
+      var sd = dlg.querySelector(".rw__said");
+      if (sd) sd.innerHTML = "✓ " + esc(listNames(got)) + (got.length > 1 ? " are" : " is") + ' in your bath. <a href="#/bath">See your bath</a>';
+    }
+  });
+  document.addEventListener("close", function (e) { if (e.target.id === "ritual-win") document.documentElement.classList.remove("rw-on"); }, true);
+  window.addEventListener("hashchange", rwClose);
+
   function flow(seq) {
     if (!seq.length) return "";
     if (!flowSel || !ritual(flowSel)) flowSel = seq[0].id;
-    return '<div class="flow flow--table">' + (D.ritualRows ? chooser(seq) : flowMap(seq) +
+    if (D.ritualRows) return '<div class="flow flow--table">' + chooser(seq) +
+      '<dialog class="rw" id="ritual-win" aria-labelledby="rw-title"></dialog></div>';
+    return '<div class="flow">' + (flowMap(seq) +
       '<p class="flow__hint"><span aria-hidden="true">↑</span> Choose a ritual to see what goes in</p>') +
       '<div class="flow__stage" id="flow-stage">' + flowStage(ritual(flowSel)) + "</div>" +
       '<p class="sr" aria-live="polite" id="flow-say"></p></div>';
