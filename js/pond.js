@@ -78,7 +78,7 @@
       }
     }
     var soft = opts.soft || 1;
-    self.drop = function (x, y, big) { if (cols) { drop(x, y, big ? 4 : 2, (big ? 260 : 90) * soft); wake(); } };
+    self.drop = function (x, y, big, rad) { if (cols) { drop(x, y, rad || (big ? 4 : 2), (big ? 260 : 90) * soft); wake(); } };
     function step() {
       var damp = opts.damp || 0.986;
       for (var y = 1; y < rows - 1; y++) for (var x = 1, i = y * cols + 1; x < cols - 1; x++, i++) {
@@ -125,7 +125,17 @@
   }
 
   /* Start the water on any new canvas the page draws. */
-  var pond = null;
+  var pond = null, pageW = null;
+  /* Rings also open out from the ULO emblem in the hero, slowly, one at a
+     time, while it is on screen: the brand at the centre of the water. */
+  setInterval(function () {
+    var m = document.querySelector(".hero .lockup .mark") || document.querySelector(".hero .lockup");
+    if (!pageW || !m || !m.isConnected || document.hidden) return;
+    var r = m.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+    var x = (r.left + r.width / 2) / W, y = (r.top + r.height / 2) / H;
+    if (y < 0 || y > 1) return;
+    pageW.drop(x, y, true, 7);
+  }, 4200);
   function scan() {
     document.querySelectorAll("canvas[data-ripple]:not([data-on])").forEach(function (c) {
       c.setAttribute("data-on", "");
@@ -133,6 +143,7 @@
       var w = kind === "page" ? new Water(c, { scale: 6, rain: 3400, light: .6, max: 46, soft: 1.1, rad: 5, damp: .984, tick: 40, still: true })   /* the page's water: only its own slow drops, never the pointer */
         : new Water(c, { scale: 3, rain: 1100, light: .9, max: 80 });
       if (c.getAttribute("data-ripple") === "pond") pond = w;
+      if (kind === "page") pageW = w;
     });
   }
   scan();
