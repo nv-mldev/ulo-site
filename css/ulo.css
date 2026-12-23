@@ -1384,11 +1384,23 @@ html.rw-on { overflow: hidden; }
 .rw__first b, .rw__say b { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; margin-right: 3px; }
 .rw__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 .rw__or {
-  min-height: 40px; padding: 0 14px; border: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 999px;
-  background: transparent; color: var(--ink-soft); cursor: pointer; font: italic 400 15px/1 var(--serif);
+  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px;
+  border: 2px solid var(--stock); border-radius: 999px; background: color-mix(in srgb, var(--stock) 14%, var(--ground));
+  color: var(--ink); cursor: pointer;
+  animation: rwNudge 4.2s ease-in-out infinite; animation-delay: calc(2.2s + var(--i, 0) * .9s);
 }
-.rw__or span { font: 500 12px/1 var(--sans); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-left: 4px; }
-.rw__or:hover { border-style: solid; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.rw__orw { font: italic 400 16px/1 var(--serif); color: var(--ink-soft); display: inline-block; animation: rwSwing 4.2s ease-in-out infinite; animation-delay: inherit; }
+.rw__ord { position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--stock); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); animation: rwSpin 4.2s ease-in-out infinite; animation-delay: inherit; }
+.rw__ord .seal { position: absolute; inset: -6%; width: 112%; }
+.rw__or span { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.rw__or:hover, .rw__or:focus-visible { animation: none; background: var(--stock); color: var(--on); }
+.rw__or:hover .rw__orw, .rw__or:focus-visible .rw__orw { color: inherit; animation: none; }
+.rw__or:hover .rw__ord { animation: none; transform: rotate(-20deg) scale(1.1); transition: transform .2s; }
+/* every few seconds: a small nudge, the "or" swings, the stamp turns once */
+@keyframes rwNudge { 0%, 70%, 100% { transform: none; } 74% { transform: translateX(-3px) rotate(-2deg); } 78% { transform: translateX(3px) rotate(2deg); } 82% { transform: translateX(-2px); } 86% { transform: none; } }
+@keyframes rwSwing { 0%, 70%, 100% { transform: none; } 76% { transform: rotate(-18deg) scale(1.15); } 84% { transform: rotate(12deg) scale(1.1); } 90% { transform: none; } }
+@keyframes rwSpin { 0%, 68%, 100% { transform: none; } 88% { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rw__or, .rw__orw, .rw__ord { animation: none; } }
 
 /* the arrow: words above, a line that draws itself, a head, a travelling bead */
 .rw__arrow { flex: 1 1 0; min-width: 120px; display: flex; flex-direction: column; padding: calc(var(--d) / 2 - 1px) 8px 0; }

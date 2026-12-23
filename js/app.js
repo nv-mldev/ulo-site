@@ -658,7 +658,8 @@
           (i === 0 ? '<p class="rw__first">' + rwStep(p) + "</p>" : "") +
           '<div class="rw__btns">' + addBtn(p, { cls: "btn--sm" }) +
           others.map(function (q) {
-            return '<button type="button" class="rw__or" data-rw-pick="' + slotKey(sl) + ":" + q.id + '">or <span>' + esc(q.name) + "</span></button>";
+            return '<button type="button" class="rw__or" style="' + pStock(q) + '" data-rw-pick="' + slotKey(sl) + ":" + q.id + '" aria-label="Or ' + esc(q.name) + ': use it instead">' +
+              '<em class="rw__orw" aria-hidden="true">or</em><i class="rw__ord stock" aria-hidden="true">' + seal(q) + "</i><span>" + esc(q.name) + "</span></button>";
           }).join("") + "</div></div></li>";
       var next = ps[i + 1];
       var arrow = next ? '<li class="rw__arrow" style="--i:' + i + '" aria-hidden="true"><span class="rw__say">' + rwStep(next) + "</span>" +
