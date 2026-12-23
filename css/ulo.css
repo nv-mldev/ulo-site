@@ -1279,3 +1279,17 @@ html.qv-open { overflow: hidden; }
 .pet__img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); background: var(--ground-2); margin-bottom: 6px; display: block; }
 .pet__img--drawn { display: grid; place-items: center; padding: 14%; box-sizing: border-box; margin: 0 0 6px; }
 .pet__img--drawn .cat__svg { width: 100%; height: auto; }
+
+/* Rituals made of slots (23 Dec 2026): an "or" between the choices in a list,
+   the other slots in words on a product page, and a switch under a choice on the home page. */
+.rows__or { list-style: none; display: grid; grid-template-columns: 46px 1fr; gap: 12px; margin: -4px 0; position: relative; z-index: 1; }
+.rows__or span { justify-self: center; font: italic 400 15px/1 var(--serif); color: var(--ink-soft); }
+.rows__or + .row { border-top: 0; }
+.ctx__with { font-size: 16px; margin-top: 8px; }
+.flow__pick { margin-top: 10px; }
+.flow__pick .switch__b { min-height: 36px; font-size: 11px; }
+@media (min-width: 760px) {
+  .flow__pick .switch { justify-content: center; }
+}
+.build__slots { display: grid; gap: 8px; justify-items: start; }
+.build__adds { font-size: 15px; color: var(--ink-soft); }

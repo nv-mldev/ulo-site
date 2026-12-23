@@ -57,7 +57,8 @@ window.ULO = {
     rose:     "#e6c3c1",              // Podi: light pink powder (green gram, hibiscus and rose petals)
     shankhu:  "#5b3f8c",              // Poovu: the violet of the butterfly pea gel
     bark:     "#4a4433",
-    coffee:   "#4b2e22"               // Kaappi: roasted coffee and cocoa
+    coffee:   "#4b2e22",              // Kaappi: roasted coffee and cocoa
+    saffron:  "#9c4a1e"               // Kunkumam: saffron threads
   },
 
   /* ------------------------------------------------------------------
@@ -81,6 +82,14 @@ window.ULO = {
       origin: "Keralam, India",
       showTitle: false,                       // false hides the big "The Keralam Edition / NEERAATTU" title block; the note still shows
       note: "Neeraattu (Malayalam: നീരാട്ട്) means the ritual bath. This is our Keralam Edition: the bath as it was made at home in Keralam, from the kitchen and the garden."
+    },
+    {
+      id: "range",
+      name: "Also from Ulo",
+      label: "The Ulo range",
+      origin: "Keralam, India",
+      showTitle: false,
+      note: "Three more from Ulo, outside the Keralam Edition: Poovu and Kunkumam for the face, and Kaappi, a coffee scrub for the body."
     }
   ],
 
@@ -101,7 +110,7 @@ window.ULO = {
     { id: "rose-geranium", name: "Rose geranium" },
     { id: "vanilla",   name: "Vanilla" },
     { id: "coffee",    name: "Coffee" },
-    { id: "ramacham",  name: "Ramacham" },
+    { id: "ramacham",  name: "Ramacham and clove leaf" },
     { id: "unscented", name: "Unscented" }
   ],
 
@@ -179,7 +188,7 @@ window.ULO = {
       "For external use only.",
       "Patch-test on the inner arm 24 hours before first use.",
       "Stop if the skin becomes red, itchy or irritated.",
-      "Use within 8 weeks of the date on the pack (Poovu within 4 weeks).",
+      "Use within 8 weeks of the date on the pack (Poovu within 4 weeks; Kaappi and Kunkumam about 3 months).",
       "Store below 30 °C, out of direct sunlight.",
       "Keep out of reach of children."
     ]
@@ -199,7 +208,7 @@ window.ULO = {
       local: "ചെമ്പരത്തി",
       descriptor: "Hibiscus and coconut milk body wash",
       format: "Water-free paste. Rinse-off body wash.",
-      pack: "50 ml flip-top bottle",
+      pack: "150 g, in a wide-mouthed jar with a small spatula",
       when: "daily",
       scent: "patchouli",
       category: "body",
@@ -210,7 +219,7 @@ window.ULO = {
       art: "hibiscus",
       short: "Every Keralam house had a hibiscus hedge, and its leaves and flowers were crushed in water into thaali, a soft, slippery wash. Chembarathi keeps that wash as a water-free paste with hibiscus flower and coconut milk, and a mild cleanser that lathers without stripping.",
       steps: [
-        { verb: "Squeeze", text: "About a tablespoon into a dry palm." },
+        { verb: "Scoop",   text: "About a tablespoon into a dry palm, with the dry spatula." },
         { verb: "Lather",  text: "Add a little water and work up." },
         { verb: "Massage", text: "Massage over wet skin." },
         { verb: "Rinse",   text: "Rinse well." }
@@ -218,7 +227,7 @@ window.ULO = {
       main: ["hibiscus", "coconut-milk"],
       cautions: [
         "Avoid the eyes; rinse with water if it gets in.",
-        "Keep water out of the bottle; close the cap after use.",
+        "Keep water out of the jar; close the lid after use.",
         "May tint pale towels.",
         "Contains coconut and patchouli essential oil."
       ]
@@ -229,7 +238,7 @@ window.ULO = {
       local: "എണ്ണ",
       descriptor: "Coconut cleansing oil",
       format: "Cleansing oil that turns milky with water. Rinse-off, for the body.",
-      pack: "50 ml pump bottle",
+      pack: "100 ml, in a pump bottle",
       when: "daily",
       // scent: not set. The pack lists a fragrance (parfum) but not which one. PLACEHOLDER
       category: "body",
@@ -259,7 +268,7 @@ window.ULO = {
       local: "പൊടി",
       descriptor: "Green gram face wash powder",
       format: "Dry powder, woken with water. Rinse-off wash for face and body.",
-      pack: "20 g, in a jar",
+      pack: "50 g, in a jar with a desiccant packet",
       when: "daily",
       scent: "unscented",
       category: "face",
@@ -288,11 +297,11 @@ window.ULO = {
       local: "പൂവ്",
       descriptor: "Shankhupushpam gel serum",
       format: "Violet leave-on gel serum, for the face. Kept in the fridge.",
-      pack: "25 g, in a jar",
+      pack: "30 g, in a jar, kept in its box",
       when: "daily",
       scent: "unscented",
       category: "face",
-      collection: "neeratu",
+      collection: "range",
       status: "available",
       price: null,                            // PLACEHOLDER
       stock: "shankhu",
@@ -310,12 +319,41 @@ window.ULO = {
       ]
     },
     {
+      id: "kunkumam",
+      name: "Kunkumam",
+      local: "കുങ്കുമം",
+      descriptor: "Saffron, rosehip and licorice face balm",
+      format: "Leave-on face balm, made without water. The last step at night.",
+      pack: "20 g, in an amber jar",
+      when: "night",
+      scent: "unscented",
+      category: "face",
+      collection: "range",
+      status: "available",
+      price: null,                            // PLACEHOLDER
+      stock: "saffron",
+      art: "flower",
+      short: "Kunkumam is saffron. Our night balm for the face steeps saffron in argan and jojoba oil, with rosehip and licorice, in a soft base of jojoba, squalane and a little beeswax. It melts clear between the fingers.",
+      steps: [
+        { verb: "Warm",  text: "A pea-sized amount between dry fingertips." },
+        { verb: "Press", text: "Onto still-damp skin, as the last step at night. Thinly on the forehead, nose and chin." }
+      ],
+      main: [],
+      cautions: [
+        "Face only. Avoid the eyes.",
+        "Dry fingers only; keep water out of the jar.",
+        "May tint pale pillowcases.",
+        "Keep out of the sun.",
+        "Contains beeswax and lanolin (from wool)."
+      ]
+    },
+    {
       id: "mulla",
       name: "Mulla",
       local: "മുല്ല",
       descriptor: "Conditioning shampoo butter",
       format: "Whipped, water-free shampoo butter. Rinse-off, for hair and scalp.",
-      pack: "30 g, in a jar",
+      pack: "100 g, in a jar",
       scent: "jasmine",
       category: "hair",
       collection: "neeratu",
@@ -343,7 +381,7 @@ window.ULO = {
       local: "ചമ്പ",
       descriptor: "Coconut milk, red rice and rose geranium mask polish",
       format: "Dry powder, mixed with water before use. A rinse-off mask and body polish.",
-      pack: "50 g sifter, with a desiccant packet",
+      pack: "100 g sifter, with a desiccant packet",
       when: "weekly",
       scent: "rose-geranium",
       category: "body",
@@ -376,7 +414,7 @@ window.ULO = {
       local: "വെണ്ണ",
       descriptor: "Kokum and coconut milk body balm",
       format: "Leave-on body balm, made without water. For all year.",
-      pack: "30 g, in a jar",
+      pack: "50 g, in a jar",
       when: "after",
       scent: "vanilla",
       category: "body",
@@ -404,7 +442,7 @@ window.ULO = {
       local: "ഏലം",
       descriptor: "Sal butter and cardamom winter balm",
       format: "Leave-on body balm, made without water. For colder weather.",
-      pack: "30 g, in a jar",
+      pack: "50 g, in a jar",
       when: "after",
       scent: "cardamom",
       category: "body",
@@ -432,13 +470,12 @@ window.ULO = {
       local: "കാപ്പി",
       descriptor: "Coffee, cocoa and kokum body scrub",
       format: "Water-free scrub. Rinse-off, for the body.",
-      pack: "Wide-mouthed glass jar",          // PLACEHOLDER: size not set
+      pack: "200 g, in a wide-mouthed jar",
       when: "weekly",
       scent: "coffee",
       category: "body",
-      collection: "neeratu",
-      status: "coming",
-      statusNote: "Kaappi is still being made at the bench.",
+      collection: "range",
+      status: "available",
       price: null,                            // PLACEHOLDER
       stock: "coffee",
       art: "seed",
@@ -447,7 +484,7 @@ window.ULO = {
         { verb: "Scoop",   text: "A heaped tablespoon, with a dry spoon." },
         { verb: "Circle",  text: "Light circles over damp skin." },
         { verb: "Wait",    text: "Leave it a minute." },
-        { verb: "Rinse",   text: "Rinse with lukewarm water. Two or three times a week, not on a Chamba day." }
+        { verb: "Rinse",   text: "Rinse with lukewarm water. Two or three times a week, in place of Chamba that day." }
       ],
       main: ["robusta-coffee", "kokum", "green-gram"],
       cautions: [
@@ -455,38 +492,37 @@ window.ULO = {
         "Makes the floor slippery: rinse it, and let the drain run.",
         "Can mark light towels and grout.",
         "Keep water out of the jar.",
-        "Contains coconut, oat and soy."
+        "Contains coconut, soy, oat and green gram."
       ]
     },
     {
       id: "veru",
       name: "Veru",
       local: "വേര്",
-      descriptor: "Mango butter and ramacham heel balm",
+      descriptor: "Mango butter foot balm",
       format: "Rich leave-on balm, made without water. For the heels and feet, at night.",
-      pack: "In a jar",                       // PLACEHOLDER: size not set
+      pack: "50 g, in a jar",
       when: "night",
       scent: "ramacham",
       category: "feet",
       collection: "neeratu",
-      status: "coming",
-      statusNote: "Veru is still being made at the bench.",
+      status: "available",
       price: null,                            // PLACEHOLDER
       stock: "sandal",
       art: "bark",
-      short: "Veru means root. Ramacham, the root of vetiver, was woven into Keralam mats and fans for its cool, earthy scent. Veru is a thick night balm for dry, rough heels, made on mango butter and beeswax, with ramacham and a touch of clove.",
+      short: "Veru means root. Ramacham, the root of vetiver, was woven into Keralam mats and fans for its cool, earthy scent. Veru is a thick night balm that softens dry, rough heels, made on mango butter and beeswax, with ramacham and a touch of clove leaf.",
       steps: [
-        { verb: "Wash",   text: "Wash and dry the feet at night." },
-        { verb: "Warm",   text: "A small scoop, warmed between dry fingers." },
-        { verb: "Rub",    text: "Rub it into the heels and the dry parts of the feet." },
-        { verb: "Cover",  text: "Put on cotton socks and leave it overnight." }
+        { verb: "Take",  text: "A small scoop, with dry fingers." },
+        { verb: "Rub",   text: "Into damp heels and the dry parts of the feet, at night." },
+        { verb: "Cover", text: "Put on cotton socks and leave it overnight." }
       ],
       main: ["mango-butter"],
       cautions: [
-        "Feet only. Not on broken or bleeding skin.",
-        "Floors become slippery: wear socks after putting it on.",
+        "Slippery on bare tiles: put the socks on straight away.",
+        "Not on open cracks or broken skin, not between the toes, not for children.",
+        "If you have diabetes or poor feeling in your feet, show any cracks to a doctor.",
         "Keep water out of the jar.",
-        "Contains beeswax, lanolin (from wool) and clove leaf oil. Not vegan."
+        "Contains lanolin (from wool), beeswax, mango, a coconut-derived ester, and vetiver and clove leaf essential oils."
       ]
     }
   ],
@@ -499,41 +535,51 @@ window.ULO = {
      `then` names the ritual that follows. A product may sit in any
      number of rituals. Steps come from the products themselves.
   ------------------------------------------------------------------ */
+  /* RITUALS, as in the recipe handbook of 23 Dec 2026 (section D). Each is a
+     list of slots in the order they are used; a slot with two products is a
+     choice ("Chembarathi or Enna"). The site remembers a choice across rituals. */
   rituals: [
     {
-      id: "cleanse",
-      name: "Cleanse",
+      id: "daily",
+      name: "Daily",
       when: "Every day",
-      perWeek: 7,
-      intro: "Let go. Enna, then Chembarathi, for the body; Podi for the face; Mulla for the hair.",
-      products: ["enna", "chembarathi", "podi", "mulla"],
-      then: "seal"
+      intro: "Wash, then seal. Chembarathi or Enna in the bath, Venna or Elam after it.",
+      slots: [["chembarathi", "enna"], ["venna", "elam"]]
     },
     {
-      id: "polish",
-      name: "Polish",
-      when: "Once a week",
-      perWeek: 1,
-      intro: "Renew. Chamba, once a week: mask and polish in one.",
-      need: "A dry bowl, a spoon and water.",
-      products: ["chamba"],
-      then: "seal"
+      id: "face",
+      name: "Face",
+      when: "Morning and night",
+      intro: "Podi to wash, Poovu as the gel, and Kunkumam as the last thing at night.",
+      slots: [["podi"], ["poovu"], ["kunkumam"]]
     },
     {
-      id: "seal",
-      name: "Seal",
-      when: "After the bath",
-      perWeek: 7,
-      intro: "Build up. Venna all year, Elam when it turns cold.",
-      products: ["venna", "elam"],
-      pick: "one",
-      /* Shown on hover (or briefly after a tap) wherever the choice is made. No season or month is assumed: people buy from everywhere. */
-      chooseTips: {
-        venna: "For every day, all year.",
-        elam: "Richer and warmer, for when your weather turns cold."
-      }
+      id: "full-bath",
+      name: "Full bath",
+      when: "On a hair-wash day",
+      intro: "Hair, wash, polish and seal: Mulla, then Chembarathi or Enna, then Chamba or Kaappi, then Venna or Elam.",
+      need: "For Chamba: a dry bowl, a spoon and water.",
+      slots: [["mulla"], ["chembarathi", "enna"], ["chamba", "kaappi"], ["venna", "elam"]]
+    },
+    {
+      id: "head-to-toe",
+      name: "Head to toe",
+      when: "Hair-wash day, and that night",
+      intro: "The full bath, and Veru on the heels at night, under cotton socks.",
+      need: "For Chamba: a dry bowl, a spoon and water. For Veru: cotton socks.",
+      slots: [["mulla"], ["chembarathi", "enna"], ["chamba", "kaappi"], ["venna", "elam"], ["veru"]]
     }
   ],
+
+  /* Shown on hover (or briefly after a tap) wherever a choice is made. No season or month is assumed: people buy from everywhere. */
+  chooseTips: {
+    chembarathi: "A paste that lathers, for every day.",
+    enna: "An oil that turns milky with water.",
+    chamba: "A mask polish, once or twice a week.",
+    kaappi: "A coffee scrub, two or three times a week.",
+    venna: "For every day, all year.",
+    elam: "Richer and warmer, for when your weather turns cold."
+  },
 
   /* ------------------------------------------------------------------
      HOME PAGE. `sequence` is the run of rituals the home page walks
@@ -553,11 +599,11 @@ window.ULO = {
       ]
     },
     sub: "Things for the bath, each with the ritual that goes with it: what to use, how to use it, and in its right order. Choose a ritual and everything it needs comes with it.",   // PROVISIONAL
-    sequenceTitle: "The order of things",
-    sequenceIntro: "A bath has an order. Here it is, written down: cleanse, polish once a week, and seal.",
+    sequenceTitle: "Choose your ritual",
+    sequenceIntro: "Four ways to put the range together, from the daily wash to the whole bath, head to toe. Choose one, and everything it needs comes with it.",
     builderTitle: "Build your bath",
-    builderIntro: "One choice for each ritual. Change any of them, then add the lot.",
-    sequence: ["cleanse", "polish", "seal"]
+    builderIntro: "One product for each step. Change any of the choices, then add the lot.",
+    sequence: ["daily", "face", "full-bath", "head-to-toe"]
   },
 
   story: {
@@ -571,15 +617,16 @@ window.ULO = {
       { title: "Why we started",
         text: ["ULO began out of necessity. After a serious illness, one of us could no longer use the skincare she had always relied on. She went back to how the bath was made at home in Keralam: fresh coconut milk, crushed hibiscus, rice, green gram, a spoon of oil. It suited her skin, and we wanted to keep that knowledge from dying out."] },
       { title: "What we make",
-        text: ["Eight products, in our first edition, Neeraattu, the Keralam Edition:"],
-        list: ["Chembarathi: hibiscus and coconut milk body wash",
-               "Enna: coconut cleansing oil",
+        text: ["Eleven products, head to toe. Eight are our first edition, Neeraattu, the Keralam Edition:"],
+        list: ["Mulla: conditioning shampoo butter",
                "Podi: green gram face wash powder",
-               "Poovu: shankhupushpam (butterfly pea) violet gel serum, for the face",
-               "Mulla: conditioning shampoo butter",
-               "Chamba: red rice, coconut milk and rose geranium mask polish, once a week",
+               "Chembarathi: hibiscus and coconut milk body wash",
+               "Enna: coconut cleansing oil",
+               "Chamba: red rice, coconut milk and rose geranium mask polish, once or twice a week",
                "Venna: kokum body balm, for all year",
-               "Elam: sal butter and cardamom balm, for colder weather"] },
+               "Elam: sal butter and cardamom balm, for colder weather",
+               "Veru: mango butter foot balm, at night",
+               "And three more from Ulo: Poovu, a shankhupushpam (butterfly pea) gel for the face; Kunkumam, a saffron night balm for the face; and Kaappi, a coffee scrub for the body"] },
       { title: "How we make them",
         text: ["We stay as close as we can to the original ingredients. Modern cosmetic science comes in only where it helps: a mild cleanser in place of harsh soap, water-free formulas that do not spoil, and a gentle preservative where one is needed.",
                "We are not selling Ayurveda as a label. This is how the bath was done in ordinary Keralam homes, by women who never called it anything."] },

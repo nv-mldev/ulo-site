@@ -44,10 +44,33 @@
       '<p class="coll__note">' + esc(c.note || "") + "</p></section>";
   }
   function buyable(p) { return p && p.status !== "coming"; }
-  function isOne(r) { return r.pick === "one"; }
-  function ritualProducts(r) { return (r.products || []).map(product).filter(Boolean); }
+  /* A ritual is a list of slots, in the order they are used. A slot is one
+     product, or a choice between products ("Chembarathi or Enna"). data.js
+     gives `slots`; an older ritual with `products` is one slot per product,
+     or a single choice slot when `pick` is "one". */
+  function slotsOf(r) {
+    if (r.slots) return r.slots;
+    return r.pick === "one" ? [r.products || []] : (r.products || []).map(function (id) { return [id]; });
+  }
+  function slotProducts(sl) { return sl.map(product).filter(Boolean); }
+  function slotBuyable(sl) { return slotProducts(sl).filter(buyable); }
+  /* The whole ritual is one choice (e.g. "Venna or Elam"). */
+  function isOne(r) { var sl = slotsOf(r); return sl.length === 1 && sl[0].length > 1; }
+  function ritualProducts(r) {
+    var out = [];
+    slotsOf(r).forEach(function (sl) { slotProducts(sl).forEach(function (p) { if (out.indexOf(p) < 0) out.push(p); }); });
+    return out;
+  }
   function ritualBuyable(r) { return ritualProducts(r).filter(buyable); }
-  function ritualsOf(pid) { return D.rituals.filter(function (r) { return (r.products || []).indexOf(pid) > -1; }); }
+  function ritualsOf(pid) { return D.rituals.filter(function (r) { return ritualProducts(r).some(function (p) { return p.id === pid; }); }); }
+  /* "Mulla, Chembarathi or Enna, and Venna or Elam": a ritual's slots in words. */
+  function slotWords(r, skip) {
+    var parts = slotsOf(r).map(function (sl) { return slotProducts(sl).filter(function (p) { return p !== skip; }); })
+      .filter(function (ps) { return ps.length; })
+      .map(function (ps) { return ps.map(function (p) { return p.name; }).join(" or "); });
+    if (parts.length < 2) return parts.join("");
+    return parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
+  }
   function befores(r) { return D.rituals.filter(function (x) { return x.then === r.id; }); }
   function sequence() { return (D.home.sequence || []).map(ritual).filter(Boolean); }
   function words(n) { return ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] || String(n); }
@@ -245,15 +268,42 @@
   function cleanCart() { Object.keys(cart).forEach(function (id) { if (!buyable(product(id)) || !(cart[id] > 0)) delete cart[id]; }); }
   cleanCart();
 
-  /* For a choose-one ritual: something already in the cart, else the saved pick, else the first. */
-  function pickOf(r) {
-    var ps = ritualBuyable(r);
-    var saved = ps.filter(function (p) { return p.id === picks[r.id]; })[0];
+  /* A choice is remembered by the products in it, so choosing Enna over
+     Chembarathi in one ritual holds in every ritual with the same choice. */
+  function slotKey(sl) { return sl.slice().sort().join("|"); }
+  /* For a choice: the saved pick, else something already in the cart, else the first. */
+  function pickOfSlot(sl) {
+    var ps = slotBuyable(sl);
+    var saved = ps.filter(function (p) { return p.id === picks[slotKey(sl)]; })[0];
     var inCart = ps.filter(function (p) { return cart[p.id]; })[0];
     return saved || inCart || ps[0];
   }
-  /* What "add this ritual" means: the pick for choose-one, everything otherwise. */
-  function chosen(r) { return isOne(r) ? [pickOf(r)].filter(Boolean) : ritualBuyable(r); }
+  /* The ritual's lead product: the pick in its first slot. */
+  function pickOf(r) { var sl = slotsOf(r); return sl.length ? pickOfSlot(sl[0]) : null; }
+  /* What "add this ritual" means: one product for each slot. */
+  function chosen(r) {
+    var out = [];
+    slotsOf(r).forEach(function (sl) { var p = pickOfSlot(sl); if (p && out.indexOf(p) < 0) out.push(p); });
+    return out;
+  }
+  /* "You use all three", "Choose one of two", or, for a ritual with choices inside it, its steps. */
+  function withLabel(r) {
+    var n = ritualProducts(r).length, sl = slotsOf(r);
+    if (n < 2) return "You do it with";
+    if (isOne(r)) return "Choose one of " + words(n);
+    if (sl.every(function (x) { return x.length === 1; })) return "You use all " + words(n);
+    return cap(words(sl.length)) + " steps; choose one where it says or";
+  }
+  /* The products of a ritual as rows, an "or" between the choices of a slot. */
+  function slotRows(r, opts) {
+    opts = opts || {};
+    return '<ul class="rows' + (opts.cls ? " " + opts.cls : "") + '">' + slotsOf(r).map(function (sl) {
+      return slotProducts(sl).map(function (p, i) {
+        return (i ? '<li class="rows__or" aria-hidden="true"><span>or</span></li>' : "") +
+          row(p, { verbs: opts.verbs, current: !!opts.current && opts.current.indexOf(p) > -1 });
+      }).join("");
+    }).join("") + "</ul>";
+  }
   function chosenForSequence() {
     var all = [];
     sequence().forEach(function (r) { chosen(r).forEach(function (p) { if (all.indexOf(p) < 0) all.push(p); }); });
@@ -277,7 +327,7 @@
   function cartLines() {
     var order = [];
     sequence().concat(D.rituals).forEach(function (r) {
-      (r.products || []).forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });
+      ritualProducts(r).forEach(function (p) { if (order.indexOf(p.id) < 0) order.push(p.id); });
     });
     D.products.forEach(function (p) { if (order.indexOf(p.id) < 0) order.push(p.id); });
     return order.filter(function (id) { return cart[id]; }).map(product);
@@ -324,7 +374,7 @@
   function addRitualBtn(r, cls) {
     var ps = chosen(r);
     if (!ps.length) return "";
-    var label = ps.length === 1 ? "Add " + esc(ps[0].name) : "Add all " + words(ps.length);
+    var label = ps.length === 1 ? "Add " + esc(ps[0].name) : ps.length === 2 ? "Add both" : "Add all " + words(ps.length);
     return '<button class="btn ' + (cls || "") + '" type="button" data-add-ritual="' + r.id + '" aria-label="Add ' + esc(listNames(ps)) +
            " to " + esc(CART) + '">' + label + "</button>";
   }
@@ -377,9 +427,9 @@
       '<p class="label">' + label + "</p>" +
       "<" + h + ' class="chapter__name"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a></" + h + ">" +
       (r.intro ? '<p class="chapter__intro">' + esc(r.intro) + "</p>" : "") +
-      '<p class="label label--rule">' + (ps.length > 1 ? (isOne(r) ? "Choose one of " + words(ps.length) : "You use all " + words(ps.length)) : "You do it with") + "</p>" +
-      '<ul class="rows">' + ps.map(function (p) { return row(p, { verbs: true }); }).join("") + "</ul>" +
-      '<div class="chapter__act">' + (!isOne(r) && ritualBuyable(r).length > 1 ? addRitualBtn(r) : "") +
+      '<p class="label label--rule">' + esc(withLabel(r)) + "</p>" +
+      slotRows(r, { verbs: true }) +
+      '<div class="chapter__act">' + (!isOne(r) && chosen(r).length > 1 ? addRitualBtn(r) : "") +
         '<a class="more" href="#/ritual/' + r.id + '">Every step <span aria-hidden="true">→</span></a></div>' +
       "</section>";
   }
@@ -391,28 +441,37 @@
     }).join("") + "</ol>";
   }
 
-  /* Choose-one switch for a ritual. Used on the ritual page and in the builder. */
-  function pickSwitch(r, label) {
-    var cur = pickOf(r);
-    return '<div class="switch" role="group" aria-label="' + esc(label || "Choose one for " + r.name) + '">' + ritualBuyable(r).map(function (p) {
-      return '<button type="button" class="switch__b" data-pick="' + r.id + ":" + p.id + '" aria-pressed="' + (cur === p) + '"' + tipAttr(r, p) + ' style="' + pStock(p) + '">' +
+  /* Choose-one switch for one choice in a ritual. Used on the ritual page, the home page and in the builder. */
+  function pickSwitch(sl, r, label) {
+    var cur = pickOfSlot(sl), ps = slotBuyable(sl);
+    return '<div class="switch" role="group" aria-label="' + esc(label || "Choose " + listNames(ps, "or") + (r ? " for " + r.name : "")) + '">' + ps.map(function (p) {
+      return '<button type="button" class="switch__b" data-pick="' + slotKey(sl) + ":" + p.id + '" aria-pressed="' + (cur === p) + '"' + tipAttr(r, p) + ' style="' + pStock(p) + '">' +
         '<span class="dot stock" aria-hidden="true"></span>' + esc(p.name) + "</button>";
     }).join("") + "</div>";
   }
   /* A short reason to pick this one over the other: a tip, not written on the page. */
-  function tipAttr(r, p) { var t = r.chooseTips && r.chooseTips[p.id]; return t ? ' data-tip="' + esc(t) + '"' : ""; }
+  function tipAttr(r, p) { var t = (r && r.chooseTips && r.chooseTips[p.id]) || (D.chooseTips || {})[p.id]; return t ? ' data-tip="' + esc(t) + '"' : ""; }
 
   function builder() {
     var seq = sequence(), all = chosenForSequence();
     if (all.length < 2) return "";
     return '<section class="whole" id="builder" tabindex="-1" aria-labelledby="builder-h"><header class="whole__head"><p class="label">' + cap(words(seq.length)) + ' rituals, one basket</p>' +
       '<h3 class="h-serif" id="builder-h">' + esc(D.home.builderTitle) + '</h3><p class="lede">' + esc(D.home.builderIntro) + "</p></header>" +
-      '<ol class="build">' + seq.map(function (r, i) {
-        return "<li>" + ring(i + 1) + '<div class="build__txt"><p class="build__r"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a> <span>" + esc(r.when || "") + "</span></p>" +
-          (isOne(r) && ritualBuyable(r).length > 1 ? pickSwitch(r)
-            : '<p class="build__fixed">' + ritualBuyable(r).map(function (p) { return '<span style="' + pStock(p) + '"><span class="dot stock" aria-hidden="true"></span>' + esc(p.name) + "</span>"; }).join("") + "</p>") +
-          "</div></li>";
-      }).join("") + "</ol>" +
+      '<ol class="build">' + (function () {
+        /* Rituals share steps (Head to toe is the full bath and Veru): each shows only what it adds. */
+        var seen = {};
+        return seq.map(function (r, i) {
+          var fresh = slotsOf(r).filter(function (sl) { var k = slotKey(sl); if (seen[k]) return false; seen[k] = 1; return slotBuyable(sl).length; });
+          var later = fresh.length < slotsOf(r).length;
+          return "<li>" + ring(i + 1) + '<div class="build__txt"><p class="build__r"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a> <span>" + esc(r.when || "") + "</span></p>" +
+            '<div class="build__slots">' + (later ? '<p class="build__adds">' + (fresh.length ? "Everything above, and" : "Everything above") + "</p>" : "") +
+            fresh.map(function (sl) {
+              var ps = slotBuyable(sl);
+              if (ps.length > 1) return pickSwitch(sl, r);
+              return '<p class="build__fixed"><span style="' + pStock(ps[0]) + '"><span class="dot stock" aria-hidden="true"></span>' + esc(ps[0].name) + "</span></p>";
+            }).join("") + "</div></div></li>";
+        }).join("");
+      })() + "</ol>" +
       '<div class="whole__act"><button class="btn btn--lg" type="button" data-add-seq>Add ' + esc(listNames(all)) + "</button>" +
       '<p class="fine">' + cap(words(all.length)) + " products, in the order you use them. " + esc(B.priceNote) + "</p></div></section>";
   }
@@ -453,7 +512,7 @@
     shape.main.forEach(function (r, i) {
       var x = 1000 * (i + 0.5) / n, y = 95 + i * 230;
       g.nodes.push([r, x, 130, 180, y]);
-      if (i) {
+      if (i && shape.main[i - 1].then === r.id) {
         var px = 1000 * (i - 0.5) / n;
         g.paths.push({ to: r.id, w: "M" + (px + 92) + " 130 L" + (x - 92) + " 130", wh: [x - 92, 130, 0],
                        t: "M180 " + (y - 230 + 72) + " L180 " + (y - 72), th: [180, y - 72, 90] });
@@ -498,23 +557,28 @@
 
   function flowStage(r) {
     var seq = sequence(), ps = ritualProducts(r), one = isOne(r), solo = ps.length === 1, n = seq.indexOf(r);
-    var items = ps.map(function (p, i) {
-      var href = "#/product/" + p.id;
+    /* A ritual that is one choice shows both, with "or". Otherwise each slot is
+       one column: the product chosen for it, with a switch when there is a choice. */
+    var cols = one ? ps.map(function (p) { return { p: p, sl: null }; })
+      : slotsOf(r).map(function (sl) { return { p: pickOfSlot(sl) || slotProducts(sl)[0], sl: sl }; }).filter(function (c) { return c.p; });
+    var items = cols.map(function (c, i) {
+      var p = c.p, href = "#/product/" + p.id, choice = c.sl && slotBuyable(c.sl).length > 1;
       return (one && i ? '<li class="flow__or" style="--i:' + i + '" aria-hidden="true"><span>or</span></li>' : "") +
         '<li class="flow__item"' + (one ? tipAttr(r, p) : "") + ' tabindex="-1" style="' + pStock(p) + "--i:" + i + '">' +
           '<a class="flow__disc stock" href="' + href + '" tabindex="-1" aria-hidden="true">' + seal(p) +
             (one || solo ? "" : '<span class="flow__num">' + (i + 1) + "</span>") + "</a>" +
           '<div class="flow__txt"><a class="flow__name" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "flow__local") +
             '<p class="flow__desc">' + esc(p.descriptor) + "</p>" + stepLine((p.steps || [])[0]) +
+            (choice ? '<div class="flow__pick">' + pickSwitch(c.sl, r) + "</div>" : "") +
             (one || solo ? '<div class="flow__add">' + addBtn(p, { cls: "btn--sm" }) + "</div>" : "") + "</div>" +
-          (!one && i < ps.length - 1 ? '<span class="flow__link" aria-hidden="true"></span>' : "") +
+          (!one && i < cols.length - 1 ? '<span class="flow__link" aria-hidden="true"></span>' : "") +
         "</li>";
     }).join("");
     return '<header class="flow__head"><p class="label">' + (n > -1 ? cap(words(n + 1)) + " · " : "") + esc(r.when || "") + "</p>" +
         '<h3 class="flow__title">' + esc(r.name) + "</h3>" + (r.intro ? '<p class="flow__intro">' + esc(r.intro) + "</p>" : "") + "</header>" +
-      '<p class="label label--rule flow__count">' + (ps.length > 1 ? (one ? "Choose one of " + words(ps.length) : "You use all " + words(ps.length) + ", in this order") : "You do it with") + "</p>" +
-      '<ol class="flow__track' + (one ? " flow__track--one" : "") + '" style="--k:' + ps.length + '">' + items + "</ol>" +
-      '<div class="flow__act">' + (!one && ritualBuyable(r).length > 1 ? addRitualBtn(r, "btn--lg") : "") +
+      '<p class="label label--rule flow__count">' + (one || solo ? esc(withLabel(r)) : cap(words(cols.length)) + " steps, in this order") + "</p>" +
+      '<ol class="flow__track' + (one ? " flow__track--one" : "") + '" style="--k:' + cols.length + '">' + items + "</ol>" +
+      '<div class="flow__act">' + (!one && chosen(r).length > 1 ? addRitualBtn(r, "btn--lg") : "") +
         '<a class="more" href="#/ritual/' + r.id + '">Every step of ' + esc(r.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a></div>';
   }
 
@@ -588,7 +652,7 @@
     stage.innerHTML = flowStage(r);
     paintButtons();
     var said = root.querySelector("#flow-say");
-    if (said) said.textContent = r.name + ": " + listNames(ritualProducts(r), isOne(r) ? "or" : "and") + ".";
+    if (said) said.textContent = r.name + ": " + slotWords(r) + ".";
     flowPlay(stage, flowRun(root));
     /* On a phone the stage is below the map: bring it up so the stamping is seen. */
     if (stage.getBoundingClientRect().top > window.innerHeight * 0.62) setTimeout(function () { scrollToId("flow-stage"); }, REDUCE ? 0 : 260);
@@ -683,9 +747,8 @@
   }
 
   function thenLink(next, big) {
-    var ps = ritualBuyable(next);
     return '<a class="then' + (big ? " then--big stock" : "") + '" href="#/ritual/' + next.id + '" style="' + rStock(next) + '"><span class="label">Then</span><span class="then__name">' + esc(next.name) +
-      '</span><span class="then__with">' + esc(listNames(ps, isOne(next) ? "or" : "and")) + '</span><span aria-hidden="true" class="then__arrow">→</span></a>';
+      '</span><span class="then__with">' + esc(slotWords(next)) + '</span><span aria-hidden="true" class="then__arrow">→</span></a>';
   }
 
   function figure(ph, cls) {
@@ -811,7 +874,7 @@
     }
 
     html += '<section class="sec wrap" id="sequence" tabindex="-1">' +
-      '<header class="sec__head"><p class="label">' + cap(words(seq.length)) + " ritual" + (seq.length === 1 ? "" : "s") + ", in order</p>" +
+      '<header class="sec__head"><p class="label">' + cap(words(seq.length)) + " ritual" + (seq.length === 1 ? "" : "s") + (seq.some(function (r) { return r.then; }) ? ", in order" : "") + "</p>" +
       '<h2 class="h-serif">' + esc(D.home.sequenceTitle) + '</h2><p class="lede">' + esc(D.home.sequenceIntro) + "</p></header>" +
       flow(seq) + builder() + "</section>";
 
@@ -944,7 +1007,7 @@
      group; groups combine. Choosing replaces the address instead of adding to
      history, so Back always leaves the shop and never steps through filters. */
   var FINDER = [
-    { key: "r", label: "Ritual", list: function () { return D.rituals; }, has: function (p, id) { return (ritual(id).products || []).indexOf(p.id) > -1; } },
+    { key: "r", label: "Ritual", list: function () { return D.rituals; }, has: function (p, id) { return ritualProducts(ritual(id)).indexOf(p) > -1; } },
     { key: "w", label: "When", list: function () { return D.whens; }, has: function (p, id) { return p.when === id; } },
     { key: "s", label: "Scent", list: function () { return D.scents; }, has: function (p, id) { return p.scent === id; } },
     { key: "c", label: "For", list: function () { return D.categories; }, has: function (p, id) { return p.category === id; } }
@@ -992,7 +1055,7 @@
         var ps = ritualBuyable(r);
         return '<article class="set stock" style="' + rStock(r) + '"><p class="label">' + esc(r.when || "") + "</p>" +
           '<h3 class="set__name"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a></h3>" +
-          '<p class="set__with">' + (ps.length ? esc(listNames(ps, isOne(r) ? "or" : "and")) : "Nothing for sale yet") + "</p>" +
+          '<p class="set__with">' + (ps.length ? esc(slotWords(r)) : "Nothing for sale yet") + "</p>" +
           '<div class="set__act">' + (isOne(r) && ps.length > 1 ? '<a class="btn btn--sm" href="#/ritual/' + r.id + '">Choose one</a>' : addRitualBtn(r, "btn--sm")) +
           '<a class="more" href="#/ritual/' + r.id + '">The steps <span aria-hidden="true">→</span></a></div></article>';
       }).join("") + "</div></section>";
@@ -1033,12 +1096,15 @@
         '<h2 class="h-serif">How to use ' + esc(p.name) + "</h2></header>" +
         '<div class="use">' + stepsList(p, "steps--big") +
         '<div class="ctxs">' + rs.map(function (r) {
-          var others = ritualBuyable(r).filter(function (o) { return o.id !== p.id; });
+          var mine = slotsOf(r).filter(function (sl) { return sl.indexOf(p.id) > -1; })[0] || [];
+          var alts = slotBuyable(mine).filter(function (o) { return o !== p; });
+          var withs = slotsOf(r).filter(function (sl) { return sl !== mine; });
           var before = befores(r), next = r.then && ritual(r.then);
           return '<section class="ctx"><p class="label">Part of</p>' +
             '<h3 class="ctx__name"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a></h3>" +
             '<p class="ctx__when">' + esc(r.when || "") + (before.length ? ". Follows " + before.map(function (b) { return '<a href="#/ritual/' + b.id + '">' + esc(b.name.toLowerCase()) + "</a>"; }).join(" or ") : "") + ".</p>" +
-            (others.length ? '<p class="label label--rule">' + (isOne(r) ? "Or, instead of " + esc(p.name) : "Used with") + '</p><ul class="rows">' + others.map(function (o) { return row(o); }).join("") + "</ul>" : "") +
+            (withs.length ? '<p class="ctx__with">With ' + esc(slotWords({ slots: withs })) + ".</p>" : "") +
+            (alts.length ? '<p class="label label--rule">Or, instead of ' + esc(p.name) + '</p><ul class="rows">' + alts.map(function (o) { return row(o); }).join("") + "</ul>" : "") +
             (next ? thenLink(next) : "") + "</section>";
         }).join("") + "</div></div></section>";
     }
@@ -1089,12 +1155,14 @@
   views.ritual = function (id) {
     var r = ritual(id);
     if (!r) return views.missing();
-    var ps = ritualProducts(r), buy = ritualBuyable(r);
-    var one = isOne(r) && buy.length > 1;
-    var cur = isOne(r) ? pickOf(r) : null;
+    var ps = ritualProducts(r), buy = ritualBuyable(r), picked = chosen(r);
     var next = r.then && ritual(r.then), before = befores(r);
-    var lead = cur || ps[0];
-    var shown = one ? [cur] : ps;
+    var lead = pickOf(r) || ps[0];
+    /* Each slot shows its steps; a choice shows its switch, then the chosen product's steps. */
+    var shownSlots = slotsOf(r).map(function (sl) {
+      var b = slotBuyable(sl);
+      return { sl: sl, choice: b.length > 1, p: pickOfSlot(sl) || slotProducts(sl)[0] };
+    }).filter(function (x) { return x.p; });
 
     var html = '<article class="rit" style="' + rStock(r) + '">' +
       '<section class="rit__top stock">' + (lead ? '<div class="chapter__bg">' + seal(lead) + "</div>" : "") +
@@ -1103,23 +1171,24 @@
       '<p class="rit__intro">' + esc(r.intro || "") + "</p>" +
       '<dl class="rit__meta">' +
         (r.when ? "<div><dt>When</dt><dd>" + esc(r.when) + "</dd></div>" : "") +
-        "<div><dt>With</dt><dd>" + esc(listNames(ps, isOne(r) ? "or" : "and")) + "</dd></div>" +
+        "<div><dt>With</dt><dd>" + esc(slotWords(r)) + "</dd></div>" +
         (before.length ? "<div><dt>Follows</dt><dd>" + before.map(function (b) { return '<a href="#/ritual/' + b.id + '">' + esc(b.name) + "</a>"; }).join(" or ") + "</dd></div>" : "") +
         (r.need ? "<div><dt>From your house</dt><dd>" + esc(r.need) + "</dd></div>" : "") + "</dl></div></section>" +
 
       '<div class="wrap rit__body"><section class="rit__steps" aria-labelledby="steps-h"><h2 class="label" id="steps-h">The steps</h2>' +
-      (one ? '<p class="rit__choose">Choose one. The steps change with it.</p>' + pickSwitch(r) : "") +
-      shown.map(function (p) {
-        return '<div class="rit__with"><h3 class="rit__with-h"><span class="dot stock" style="' + pStock(p) + '" aria-hidden="true"></span>With ' + esc(p.name) + local(p.local) + "</h3>" +
+      shownSlots.map(function (x) {
+        var p = x.p;
+        return (x.choice ? '<p class="rit__choose">Choose one. The steps change with it.</p>' + pickSwitch(x.sl, r) : "") +
+          '<div class="rit__with"><h3 class="rit__with-h"><span class="dot stock" style="' + pStock(p) + '" aria-hidden="true"></span>With ' + esc(p.name) + local(p.local) + "</h3>" +
           '<p class="rit__with-d">' + esc(p.descriptor) + (p.pack ? ". " + esc(p.pack) : "") + ".</p>" +
           stepsList(p, "steps--big") +
           '<div class="rit__with-act">' + addBtn(p, { cls: "btn--lg", long: true }) + '<a class="more" href="#/product/' + p.id + '">Main ingredients and details <span aria-hidden="true">→</span></a></div>' +
           ((p.cautions || []).length ? '<details class="fold"><summary>Good to know about ' + esc(p.name) + "</summary>" + cautionList(p) + "</details>" : "") + "</div>";
       }).join("") + "</section>" +
 
-      '<aside class="rit__kit" aria-labelledby="kit-h"><div class="kit"><h2 class="label" id="kit-h">' + (ps.length > 1 ? (isOne(r) ? "Choose one of " + words(ps.length) : "You use all " + words(ps.length)) : "You do it with") + "</h2>" +
-      (ps.length ? '<ul class="rows rows--kit">' + ps.map(function (p) { return row(p, { current: p === cur }); }).join("") + "</ul>" : '<p class="fine">Nothing for sale yet.</p>') +
-      (!isOne(r) && buy.length > 1 ? '<div class="kit__act">' + addRitualBtn(r, "btn--lg btn--block") + '<p class="fine">Adds ' + esc(listNames(buy)) + " in one go.</p></div>" : "") +
+      '<aside class="rit__kit" aria-labelledby="kit-h"><div class="kit"><h2 class="label" id="kit-h">' + esc(withLabel(r)) + "</h2>" +
+      (ps.length ? slotRows(r, { cls: "rows--kit", current: ps.length > 1 && picked.length < ps.length ? picked : null }) : '<p class="fine">Nothing for sale yet.</p>') +
+      (!isOne(r) && picked.length > 1 ? '<div class="kit__act">' + addRitualBtn(r, "btn--lg btn--block") + '<p class="fine">Adds ' + esc(listNames(picked)) + " in one go.</p></div>" : "") +
       '<p class="fine kit__note">' + esc(B.priceNote) + "</p></div>" + safetyBlock() + "</aside></div>";
 
     if (next) html += '<div class="wrap">' + thenLink(next, true) + "</div>";
@@ -1134,8 +1203,9 @@
     /* The cart knows the rituals: it shows each one and what it still needs. */
     var needs = '<ol class="needs">' + seq.map(function (r, i) {
       var buy = ritualBuyable(r), have = buy.filter(function (p) { return cart[p.id]; });
-      var ok = isOne(r) ? have.length > 0 : have.length === buy.length && buy.length > 0;
-      var missing = isOne(r) ? chosen(r) : buy.filter(function (p) { return !cart[p.id]; });
+      var open = slotsOf(r).filter(function (sl) { var b = slotBuyable(sl); return b.length && !b.some(function (p) { return cart[p.id]; }); });
+      var ok = buy.length > 0 && !open.length;
+      var missing = open.map(pickOfSlot).filter(Boolean);
       return '<li class="need' + (ok ? " need--ok" : "") + '">' + ring(i + 1, ok ? "ring--full" : "ring--empty") +
         '<div class="need__txt"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a>" +
         "<span>" + (ok ? esc(listNames(have)) : (have.length ? "Still needs " + esc(listNames(missing)) + "." : "Nothing yet." + (isOne(r) && buy.length > 1 ? " " + esc(listNames(buy, "or")) + "." : ""))) + "</span></div>" +
@@ -1144,7 +1214,7 @@
     }).join("") + "</ol>";
 
     if (!lines.length) {
-      html += '<section class="wrap bath-empty">' + mascot("emptyBath") + '<p class="lede">It is empty. A bath is one thing for each ritual, in order.</p>' + builder() +
+      html += '<section class="wrap bath-empty">' + mascot("emptyBath") + '<p class="lede">It is empty. Choose a ritual, and everything it needs comes with it.</p>' + builder() +
         '<p><a class="more" href="#/shop">Or see everything <span aria-hidden="true">→</span></a></p></section>';
       return { title: B.cartName, html: html };
     }
