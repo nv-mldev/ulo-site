@@ -1302,58 +1302,48 @@ html.qv-open { overflow: hidden; }
 .build__slots { display: grid; gap: 8px; justify-items: start; }
 .build__adds { font-size: 15px; color: var(--ink-soft); }
 
-/* Ritual chooser (23 Dec 2026): the rituals sheet as a table. Tap a ritual's
-   name, or any tick in its column, to choose it; the column is highlighted. */
-.cho__wrap { overflow-x: auto; margin-top: 8px; -webkit-overflow-scrolling: touch; }
-.cho { width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
-.cho th, .cho td { padding: 10px 8px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); vertical-align: middle; }
-.cho thead th, .cho thead td { border-bottom: 1.5px solid var(--ink); }
-.cho tfoot th, .cho tfoot td { border-bottom: 0; border-top: 1.5px solid var(--ink); font: 500 13px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
-.cho__corner { width: 28%; }
-.cho__h { padding: 0 4px 8px; text-align: center; vertical-align: bottom; }
-.cho__b {
-  display: grid; justify-items: center; gap: 3px; width: 100%; min-height: 86px; padding: 10px 6px 12px; cursor: pointer;
-  border: 1.5px solid var(--ink); border-radius: var(--radius); background: transparent; color: var(--ink);
-  transition: background .2s, color .2s, transform .15s;
+/* Ritual chooser: five large cards, one tap each (made for every age:
+   big type, big targets, a clear "this one" state). */
+.pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 18px; }
+.pick__c {
+  position: relative; display: grid; justify-items: start; align-content: start; gap: 4px; text-align: left; cursor: pointer;
+  padding: 18px 18px 16px; min-height: 150px; border: 1.5px solid var(--ink); border-radius: var(--radius);
+  background: transparent; color: var(--ink); font: inherit;
+  transition: background .2s, color .2s, transform .15s, box-shadow .2s;
 }
-.cho__b:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.cho__b:active { transform: scale(.97); }
-.cho__b[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
-.cho__nm { font: 500 13px/1.15 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
-.cho__local { font-size: 13px; line-height: 1.2; }
-.cho__sub { font: italic 400 13.5px/1.2 var(--serif); opacity: .8; }
-.cho__row { text-align: left; font-weight: 400; }
-.cho__p { display: block; font: 500 13px/1.25 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
-.cho__p i { font: italic 400 15px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink-soft); margin: 0 2px; }
-.cho__d { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
-.cho__c { text-align: center; transition: background .2s; }
-.cho__c[data-flow] { cursor: pointer; }
-.cho__c.is-sel { background: color-mix(in srgb, var(--ink) 9%, transparent); }
-.cho__tick { display: inline-grid; place-items: center; }
-.cho__tick svg { width: 26px; height: 26px; }
-.cho__tick circle { fill: var(--ink-soft); transition: fill .2s; }
-.cho__tick path { fill: none; stroke: var(--ground); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.cho__c.is-sel .cho__tick circle { fill: var(--ink); }
-.cho__c.is-sel .cho__tick svg { transform: scale(1.12); }
-.flow--table .flow__stage { margin-top: 30px; }
-@media (min-width: 760px) {
-  .cho { font-size: 16px; }
-  .cho__nm { font-size: 14px; }
-  .cho__b { min-height: 96px; }
-}
+.pick__c:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.pick__c:active { transform: scale(.98); }
+.pick__c:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pick__c.is-sel { background: var(--ink); color: var(--ground); box-shadow: 0 10px 24px rgba(0, 0, 0, .18); }
+.pick__nm { font: 400 26px/1.05 var(--serif); }
+.pick__local { font-size: 15px; opacity: .85; }
+.pick__for { font-size: 17px; line-height: 1.3; margin-top: 4px; }
+.pick__dots { display: flex; gap: 6px; margin-top: auto; padding-top: 12px; }
+.pick__dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--stock); box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 35%, transparent); }
+.pick__n { font: 500 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-top: 6px; }
+.pick__tick { position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .35; }
+.pick__c.is-sel .pick__tick { opacity: 1; background: var(--ground); border-color: var(--ground); }
+.pick__c.is-sel .pick__tick::after { content: ""; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 @media (max-width: 759px) {
-  /* Phones: all five columns fit without scrolling; names stand upright. */
-  .cho { min-width: 0; font-size: 13px; }
-  .cho__corner { width: 36%; }
-  .cho th, .cho td { padding: 8px 2px; }
-  .cho__row { padding-right: 6px; }
-  .cho__h { padding: 0 2px 6px; }
-  .cho__b { min-height: 112px; padding: 10px 0; gap: 0; align-content: center; }
-  .cho__nm { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11.5px; letter-spacing: .1em; }
-  .cho__local, .cho__sub { display: none; }
-  .cho__p { font-size: 11px; letter-spacing: .08em; }
-  .cho__p i { font-size: 13px; }
-  .cho__d { font-size: 12.5px; }
-  .cho__tick svg { width: 22px; height: 22px; }
-  .cho tfoot th { font-size: 10.5px; letter-spacing: .08em; }
+  /* Phones: one card per row, name on the left, dots on the right. */
+  .pick { grid-template-columns: 1fr; gap: 10px; }
+  .pick__c { min-height: 0; grid-template-columns: 1fr auto; column-gap: 12px; padding: 16px 56px 16px 18px; }
+  .pick__nm, .pick__local, .pick__for { grid-column: 1; }
+  .pick__nm { font-size: 24px; }
+  .pick__dots { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; padding: 0; }
+  .pick__n { display: none; }
+  .pick__tick { top: 50%; margin-top: -13px; }
 }
+
+/* The steps below: the chosen product of each "or" is marked, the other one
+   can be swapped in with one tap, and one button adds the whole set. */
+.flow--table .flow__stage { margin-top: 30px; }
+.flow__item.is-off { opacity: .55; transition: opacity .2s; }
+.flow__item.is-off:hover, .flow__item.is-off:focus-within { opacity: 1; }
+.flow__chosen { display: inline-block; font: 500 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 9px 12px; border-radius: 999px; background: var(--ink); color: var(--ground); }
+.flow__swap { font: 500 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 9px 12px; min-height: 40px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.flow__swap:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.flow__all { display: inline-grid; justify-items: center; gap: 6px; min-height: 64px; padding: 14px 30px; font-size: 14px; }
+.flow__all-s { font: italic 400 15px/1.2 var(--serif); letter-spacing: 0; text-transform: none; opacity: .85; }
+.flow--table .flow__desc, .flow--table .flow__step { font-size: 17px; }
+@media (max-width: 759px) { .flow__all { width: 100%; } }

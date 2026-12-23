@@ -371,6 +371,12 @@
     return '<button class="btn ' + (opts.cls || "") + '" type="button" data-add="' + p.id + '"' + (opts.long ? " data-long" : "") +
            ' aria-label="Add ' + esc(p.name) + " to " + esc(CART) + '">Add</button>';
   }
+  /* The ritual's one big button: everything in its set, as chosen, in one tap. */
+  function addSetBtn(r) {
+    var ps = chosen(r);
+    return '<button class="btn btn--lg flow__all" type="button" data-add-ritual="' + r.id + '" aria-label="Add ' + esc(listNames(ps)) + " to " + esc(CART) + '">' +
+      "Add " + esc(r.name) + " to " + esc(CART.toLowerCase()) + '<span class="flow__all-s">' + esc(listNames(ps)) + "</span></button>";
+  }
   function addRitualBtn(r, cls) {
     var ps = chosen(r);
     if (!ps.length) return "";
@@ -560,12 +566,16 @@
     function lane(p, num, idx, extra, withAdd, tag) {
       tag = tag || "div";
       var href = "#/product/" + p.id;
-      return "<" + tag + ' class="flow__item"' + (extra.tip ? tipAttr(r, p) : "") + ' tabindex="-1" style="' + pStock(p) + "--i:" + idx + '">' +
+      var off = extra.sl && pickOfSlot(extra.sl) !== p;
+      return "<" + tag + ' class="flow__item' + (off ? " is-off" : "") + '"' + (extra.tip ? tipAttr(r, p) : "") + ' tabindex="-1" style="' + pStock(p) + "--i:" + idx + '">' +
         '<a class="flow__disc stock" href="' + href + '" tabindex="-1" aria-hidden="true">' + seal(p) +
           (num ? '<span class="flow__num">' + num + "</span>" : "") + "</a>" +
         '<div class="flow__txt"><a class="flow__name" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "flow__local") +
           '<p class="flow__desc">' + esc(p.descriptor) + "</p>" + stepLine((p.steps || [])[0]) +
-          (withAdd ? '<div class="flow__add">' + addBtn(p, { cls: "btn--sm" }) + "</div>" : "") + "</div>" +
+          (withAdd ? '<div class="flow__add">' + addBtn(p, { cls: "btn--sm" }) + "</div>" : "") +
+          (extra.sl ? '<div class="flow__add">' + (pickOfSlot(extra.sl) === p
+            ? '<span class="flow__chosen">✓ In your set</span>'
+            : '<button type="button" class="flow__swap" data-pick="' + slotKey(extra.sl) + ":" + p.id + '">Choose ' + esc(p.name) + " instead</button>") + "</div>" : "") + "</div>" +
         (extra.link || "") + "</" + tag + ">";
     }
     var items, lanes = !one && !solo;
@@ -589,17 +599,16 @@
             else link = '<span class="flow__link" aria-hidden="true"></span>';
           }
           return (li ? '<div class="flow__or" style="--i:' + k + '" aria-hidden="true"><span>or</span></div>' : "") +
-            lane(p, ci + 1, k++, { tip: alt, link: link }, true);
+            lane(p, ci + 1, k++, { tip: alt, link: link, sl: alt ? c.map(function (q) { return q.id; }) : null }, false);
         }).join("") + "</li>";
       }).join("");
     }
-    var label = one || solo ? withLabel(r) : cap(words(slotsOf(r).length)) + " steps, in this order" +
-      (slotsOf(r).some(function (sl) { return sl.length > 1; }) ? "; choose one where it says or" : "");
+    var label = one || solo ? withLabel(r) : cap(words(slotsOf(r).length)) + " steps, in this order";
     return '<header class="flow__head"><p class="label">' + (n > -1 ? cap(words(n + 1)) + " · " : "") + esc(r.when || "") + "</p>" +
         '<h3 class="flow__title">' + esc(r.name) + "</h3>" + (r.intro ? '<p class="flow__intro">' + esc(r.intro) + "</p>" : "") + "</header>" +
       '<p class="label label--rule flow__count">' + esc(label) + "</p>" +
       '<ol class="flow__track' + (one ? " flow__track--one" : "") + (lanes ? " flow__track--lanes" : "") + '" style="--k:' + ps.length + '">' + items + "</ol>" +
-      '<div class="flow__act">' + (lanes && !slotsOf(r).some(function (sl) { return slotBuyable(sl).length > 1; }) && chosen(r).length > 1 ? addRitualBtn(r, "btn--lg") : "") +
+      '<div class="flow__act">' + (lanes && chosen(r).length > 1 ? addSetBtn(r) : "") +
         '<a class="more" href="#/ritual/' + r.id + '">Every step of ' + esc(r.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a></div>';
   }
 
@@ -609,32 +618,18 @@
      it chooses that ritual; its steps are shown below as the flow. Rows and
      their labels are `ritualRows` in data.js. */
   function chooser(seq) {
-    var rows = (D.ritualRows || []).filter(function (row) {
-      return seq.some(function (r) { return slotsOf(r).some(function (sl) { return slotKey(sl) === slotKey(row.slot); }); });
-    });
-    var sel = function (r) { return r.id === flowSel ? " is-sel" : ""; };
-    var tick = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>';
-    return '<div class="cho__wrap"><table class="cho">' +
-      '<caption class="sr">' + esc(D.home.chooserCaption || "Rituals and the products in each") + "</caption>" +
-      '<thead><tr><td class="cho__corner"></td>' + seq.map(function (r) {
-        return '<th scope="col" class="cho__h' + sel(r) + '" data-col="' + r.id + '" style="' + rStock(r) + '">' +
-          '<button type="button" class="cho__b" data-flow="' + r.id + '" aria-pressed="' + (r.id === flowSel) + '" aria-controls="flow-stage">' +
-          '<span class="cho__nm">' + esc(r.name) + "</span>" + (r.local ? '<span class="cho__local" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") +
-          '<span class="cho__sub">' + esc(r.when || "") + "</span></button></th>";
-      }).join("") + "</tr></thead><tbody>" +
-      rows.map(function (row) {
-        var key = slotKey(row.slot), ps = slotProducts(row.slot);
-        return '<tr><th scope="row" class="cho__row"><span class="cho__p">' + ps.map(function (p) { return esc(p.name); }).join(" <i>or</i> ") + "</span>" +
-          '<span class="cho__d">' + esc(row.label || "") + "</span></th>" +
-          seq.map(function (r) {
-            var has = slotsOf(r).some(function (sl) { return slotKey(sl) === key; });
-            return '<td class="cho__c' + sel(r) + '" data-col="' + r.id + '"' + (has ? ' data-flow="' + r.id + '"' : "") + ">" +
-              (has ? '<span class="cho__tick">' + tick + '</span><span class="sr">In ' + esc(r.name) + "</span>" : "") + "</td>";
-          }).join("") + "</tr>";
-      }).join("") + "</tbody>" +
-      '<tfoot><tr><th scope="row" class="cho__row">Products in the set</th>' + seq.map(function (r) {
-        return '<td class="cho__c' + sel(r) + '" data-col="' + r.id + '" data-flow="' + r.id + '">' + slotsOf(r).length + "</td>";
-      }).join("") + "</tr></tfoot></table></div>";
+    /* Five large cards, one tap each. A card shows the ritual's name, what it
+       is for, and a dot of colour for each product in it (the current picks). */
+    return '<div class="pick" role="group" aria-label="' + esc(D.home.chooserCaption || "Rituals") + '">' + seq.map(function (r) {
+      var on = r.id === flowSel, ps = chosen(r);
+      return '<button type="button" class="pick__c' + (on ? " is-sel" : "") + '" data-flow="' + r.id + '" data-col="' + r.id + '" aria-pressed="' + on + '" aria-controls="flow-stage">' +
+        '<span class="pick__tick" aria-hidden="true"></span>' +
+        '<span class="pick__nm">' + esc(r.name) + "</span>" +
+        (r.local ? '<span class="pick__local" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") +
+        '<span class="pick__for">' + esc(r.when || "") + "</span>" +
+        '<span class="pick__dots" aria-hidden="true">' + ps.map(function (p) { return '<i style="' + pStock(p) + '"></i>'; }).join("") + "</span>" +
+        '<span class="pick__n">' + cap(words(slotsOf(r).length)) + " product" + (slotsOf(r).length > 1 ? "s" : "") + "</span></button>";
+    }).join("") + "</div>";
   }
 
   function flow(seq) {
@@ -1549,7 +1544,19 @@
     } else if (t.hasAttribute("data-pick")) {
       var pair = t.getAttribute("data-pick").split(":");
       picks[pair[0]] = pair[1]; write(PICK_KEY, picks);
-      render(true); refocus('[data-pick="' + pair.join(":") + '"]');
+      var fl = t.closest(".flow");
+      if (fl && t.classList.contains("flow__swap")) {
+        var st = fl.querySelector(".flow__stage"), y = window.scrollY;
+        st.innerHTML = flowStage(ritual(flowSel));
+        fl.querySelectorAll(".pick__c").forEach(function (c) {
+          var dots = c.querySelector(".pick__dots"), rr = ritual(c.getAttribute("data-flow"));
+          if (dots && rr) dots.innerHTML = chosen(rr).map(function (q) { return '<i style="' + pStock(q) + '"></i>'; }).join("");
+        });
+        paintButtons(); window.scrollTo(0, y);
+        var nb = st.querySelector(".flow__chosen"); if (nb) nb.closest(".flow__item").focus({ preventScroll: true });
+      } else {
+        render(true); refocus('[data-pick="' + pair.join(":") + '"]');
+      }
     } else if (t.hasAttribute("data-qty")) {
       var id = t.getAttribute("data-id"), d = +t.getAttribute("data-qty");
       setQty(id, (cart[id] || 0) + d);

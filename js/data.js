@@ -627,7 +627,7 @@ window.ULO = {
     },
     sub: "Things for the bath, each with the ritual that goes with it: what to use, how to use it, and in its right order. Choose a ritual and everything it needs comes with it.",   // PROVISIONAL
     sequenceTitle: "Choose your ritual",
-    sequenceIntro: "Choose a ritual and read down its column. Each tick is one product, in the order you use it. Where it says or, pick one.",
+    sequenceIntro: "Tap a ritual to see its steps. One button adds the whole set to your bath.",
     chooserCaption: "Ulo rituals: the products in each, in the order you use them",
     builderTitle: "Build your bath",
     builderIntro: "One product for each step. Change any of the choices, then add the lot.",
