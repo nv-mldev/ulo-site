@@ -77,7 +77,8 @@
         a[py * cols + px] -= s * (Math.cos(d / r * Math.PI) + 1) / 2;
       }
     }
-    self.drop = function (x, y, big) { if (cols) { drop(x, y, big ? 4 : 2, big ? 260 : 90); wake(); } };
+    var soft = opts.soft || 1;
+    self.drop = function (x, y, big) { if (cols) { drop(x, y, big ? 4 : 2, (big ? 260 : 90) * soft); wake(); } };
     function step() {
       var damp = opts.damp || 0.986;
       for (var y = 1; y < rows - 1; y++) for (var x = 1, i = y * cols + 1; x < cols - 1; x++, i++) {
@@ -99,7 +100,7 @@
       if (!canvas.isConnected) { self.stop(); return; }     /* the page moved on */
       if (now - last > 15) {
         last = now;
-        if (now > rainAt) { drop(0.08 + Math.random() * 0.84, 0.1 + Math.random() * 0.8, 2 + (Math.random() * 2 | 0), 70 + Math.random() * 120); rainAt = now + (opts.rain || 1400) * (0.5 + Math.random()); }
+        if (now > rainAt) { drop(0.08 + Math.random() * 0.84, 0.1 + Math.random() * 0.8, 2 + (Math.random() * 2 | 0), (70 + Math.random() * 120) * soft); rainAt = now + (opts.rain || 1400) * (0.5 + Math.random()); }
         step(); paint();
       }
       requestAnimationFrame(frame);
@@ -112,7 +113,7 @@
     var ear = opts.everywhere ? document : host, lastMove = 0;
     function onMove(e) {
       if (!canvas.isConnected) return;
-      var now = performance.now(); if (now - lastMove < 40) return; lastMove = now;
+      var now = performance.now(); if (now - lastMove < (opts.every || 40)) return; lastMove = now;
       var r = host.getBoundingClientRect(); self.drop((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, false);
     }
     function onDown(e) {
@@ -129,7 +130,7 @@
     document.querySelectorAll("canvas[data-ripple]:not([data-on])").forEach(function (c) {
       c.setAttribute("data-on", "");
       var kind = c.getAttribute("data-ripple");
-      var w = kind === "page" ? new Water(c, { scale: 6, rain: 900, light: .7, max: 52, everywhere: true })
+      var w = kind === "page" ? new Water(c, { scale: 6, rain: 2600, light: .5, max: 34, soft: .55, every: 90, damp: .978, everywhere: true })
         : new Water(c, { scale: 3, rain: 1100, light: .9, max: 80 });
       if (c.getAttribute("data-ripple") === "pond") pond = w;
     });
