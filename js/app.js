@@ -1103,7 +1103,7 @@
     html += '<section class="sec wrap" id="sequence" tabindex="-1">' +
       '<header class="sec__head"><p class="label">' + cap(words(seq.length)) + " ritual" + (seq.length === 1 ? "" : "s") + (seq.some(function (r) { return r.then; }) ? ", in order" : "") + "</p>" +
       '<h2 class="h-serif">' + esc(D.home.sequenceTitle) + '</h2><p class="lede">' + esc(D.home.sequenceIntro) + "</p></header>" +
-      flow(seq) + builder() + "</section>";
+      flow(seq) + "</section>";
 
     if (coming.length) {
       html += '<section class="sec wrap"><header class="sec__head"><p class="label">Not yet for sale</p><h2 class="h-serif">Coming later</h2></header>' +
@@ -1441,8 +1441,8 @@
     }).join("") + "</ol>";
 
     if (!lines.length) {
-      html += '<section class="wrap bath-empty">' + mascot("emptyBath") + '<p class="lede">It is empty. Choose a ritual, and everything it needs comes with it.</p>' + builder() +
-        '<p><a class="more" href="#/shop">Or see everything <span aria-hidden="true">→</span></a></p></section>';
+      html += '<section class="wrap bath-empty">' + mascot("emptyBath") + '<p class="lede">It is empty. Choose a ritual, and everything it needs comes with it.</p>' +
+        '<p><a class="btn" href="#/">Choose a ritual</a></p><p><a class="more" href="#/shop">Or see everything <span aria-hidden="true">→</span></a></p></section>';
       return { title: B.cartName, html: html };
     }
 
