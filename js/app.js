@@ -292,7 +292,7 @@
     if (n < 2) return "You do it with";
     if (isOne(r)) return "Choose one of " + words(n);
     if (sl.every(function (x) { return x.length === 1; })) return "You use all " + words(n);
-    return cap(words(sl.length)) + " steps; choose one where it says or";
+    return cap(words(sl.length)) + " steps; where a step shows two, pick one";
   }
   /* The products of a ritual as rows, an "or" between the choices of a slot. */
   function slotRows(r, opts) {
@@ -629,10 +629,10 @@
     '<path class="wave__b" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/><path class="wave__f" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/></svg>';
 
   function chooser(seq) {
-    /* The rituals as five stones on the pond, from the face (1) to head to
+    /* The rituals as lotus leaves on the pond, from the face (1) to head to
        toe (5): the further along, the deeper the bath. One tap opens one. */
     var order = (D.home.kadavu || []).map(ritual).filter(Boolean), steps = order.length ? order : seq;
-    return '<div class="stones" role="group" aria-label="' + esc(D.home.chooserCaption || "Rituals") + '">' +
+    return '<div class="stones" style="--n:' + steps.length + '" role="group" aria-label="' + esc(D.home.chooserCaption || "Rituals") + '">' +
       steps.map(function (r, k) {
         var on = flowClicked && r.id === flowSel, ps = chosen(r);
         return '<button type="button" class="stone' + (on ? " is-sel" : "") + '" style="--k:' + k + '" data-rw="' + r.id + '" aria-haspopup="dialog">' +
@@ -640,6 +640,7 @@
           '<span class="stone__nm">' + esc(r.name) + "</span>" +
           (r.local ? '<span class="stone__local" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") +
           '<span class="stone__for">' + esc(r.when || "") + "</span>" +
+          (r.often ? '<span class="stone__often">' + esc(r.often) + "</span>" : "") +
           '<span class="stone__drops" aria-hidden="true">' + ps.map(drop).join("") + "</span></button>";
       }).join("") + "</div>";
   }
@@ -670,7 +671,8 @@
       var href = "#/product/" + p.id;
       var kstep = '<li class="rw__p" style="' + pStock(p) + "--i:" + i + '">' +
         '<a class="flow__disc stock" href="' + href + '" tabindex="-1" aria-hidden="true">' + seal(p) + '<span class="flow__num">' + (i + 1) + "</span></a>" +
-        '<div class="rw__txt"><a class="rw__nm" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "rw__local") +
+        '<div class="rw__txt">' + (others.length ? '<p class="rw__pick">Step ' + (i + 1) + " · Pick one: " + esc(slotBuyable(sl).map(function (q) { return q.name; }).join(" or ")) + "</p>" : "") +
+          '<a class="rw__nm" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "rw__local") +
           '<p class="rw__desc">' + esc(p.descriptor) + "</p>" +
           (i === 0 ? '<p class="rw__first">' + rwStep(p) + "</p>" : "") +
           '<div class="rw__btns">' + addBtn(p, { cls: "btn--sm" }) +
@@ -686,9 +688,10 @@
     var spoken = ps.map(function (p, i) { return p.name + (ps[i + 1] ? ", then " : "") ; }).join("");
     return '<div class="rw__in">' +
       '<button type="button" class="rw__x" data-rw-close aria-label="Close">Close <span aria-hidden="true">×</span></button>' +
-      '<header class="rw__head"><p class="label">' + esc(r.when || "") + "</p>" +
+      '<header class="rw__head"><p class="label">' + esc([r.when, r.often].filter(Boolean).join(" · ")) + "</p>" +
         '<h2 class="rw__title" id="rw-title">' + esc(r.name) + (r.local ? ' <span class="rw__tl" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") + "</h2>" +
-        (r.intro ? '<p class="rw__intro">' + esc(r.intro) + "</p>" : "") + "</header>" +
+        (r.intro ? '<p class="rw__intro">' + esc(r.intro) + "</p>" : "") +
+        (r.tip ? '<p class="rw__tip">' + esc(r.tip) + "</p>" : "") + "</header>" +
       '<ol class="rw__chain" style="--k:' + ps.length + '" aria-label="' + esc(spoken) + '">' + chain + "</ol>" +
       rwMade(ps) +
       '<div class="rw__foot">' + (ps.length > 1 ? addSetBtn(r) : "") +
@@ -1360,7 +1363,7 @@
         var ps = productsWith(i);
         return '<section class="feat' + (n % 2 ? " feat--flip" : "") + '" id="ing-' + i.id + '" tabindex="-1" aria-labelledby="ing-' + i.id + '-h">' +
           '<figure class="feat__fig">' + ingPhoto(i) + (i.photo && i.photo.credit ? "<figcaption>" + credit(i.photo) + "</figcaption>" : "") + "</figure>" +
-          '<div class="feat__txt"><p class="label">' + cap(words(n + 1)) + "</p>" +
+          '<div class="feat__txt">' +
           '<h2 class="feat__name" id="ing-' + i.id + '-h">' + esc(i.name) + "</h2>" + local(i.local, "feat__local") +
           (i.note ? '<p class="feat__note">' + esc(i.note) + "</p>" : "") +
           (ps.length ? '<p class="label label--rule">Used in</p><ul class="rows">' + ps.map(function (p) { return row(p); }).join("") + "</ul>" : "") +
@@ -1398,6 +1401,7 @@
       '<p class="rit__intro">' + esc(r.intro || "") + "</p>" +
       '<dl class="rit__meta">' +
         (r.when ? "<div><dt>Ritual</dt><dd>" + esc(r.when) + "</dd></div>" : "") +
+        (r.often ? "<div><dt>How often</dt><dd>" + esc(r.often) + (r.tip ? " " + esc(r.tip) : "") + "</dd></div>" : "") +
         "<div><dt>With</dt><dd>" + esc(slotWords(r)) + "</dd></div>" +
         (before.length ? "<div><dt>Follows</dt><dd>" + before.map(function (b) { return '<a href="#/ritual/' + b.id + '">' + esc(b.name) + "</a>"; }).join(" or ") + "</dd></div>" : "") +
         (r.need ? "<div><dt>From your house</dt><dd>" + esc(r.need) + "</dd></div>" : "") + "</dl></div></section>" +

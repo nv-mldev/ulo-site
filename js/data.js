@@ -163,7 +163,7 @@ window.ULO = {
       photo: { src: "images/arabica-coffee.jpg", alt: "A branch of an arabica coffee plant with ripe red coffee cherries", w: 1200, h: 797,
                credit: "Alex Lomas, CC BY 2.0, via Wikimedia Commons",
                href: "https://commons.wikimedia.org/wiki/File:Coffea_arabica_(3307537718).jpg" } },
-    { id: "mango-butter", name: "Mango butter", local: "മാങ്ങയണ്ടി",   // maangayandi, the mango stone
+    { id: "mango-butter", name: "Mango butter", local: "മാങ്ങാണ്ടി വെണ്ണ",   // maangaandi venna: butter from the mango stone
       note: "Every Keralam yard has a mango tree. The butter is pressed from the kernel inside the mango stone, the maangayandi.",
       photo: { src: "images/mango-butter.jpg", alt: "A mango stone, its golden fibres dried, on a grey surface", w: 900, h: 1200,
                credit: "Mango stone. Salil Kumar Mukherjee, CC BY-SA 4.0, via Wikimedia Commons",
@@ -530,13 +530,15 @@ window.ULO = {
   /* RITUALS, as in Ulo-Rituals.pdf (23 Dec 2026). Each is a list of slots
      in the order they are used; a slot with two products is a choice
      ("Chembarathi or Enna"). The site remembers a choice across rituals.
-     `when` is the line under the name (from the sheet). */
+     `when` is the line under the name (from the sheet), `often` how often
+     it is done, `tip` an optional extra shown with it. */
   rituals: [
     {
       id: "ennum",
       name: "Ennum",
       local: "എന്നും",
-      when: "Every day",
+      when: "Wash and balm",
+      often: "Every day",
       intro: "Wash, then seal. Chembarathi or Enna in the bath, Venna or Elam after it.",
       slots: [["chembarathi", "enna"], ["venna", "elam"]]
     },
@@ -545,24 +547,18 @@ window.ULO = {
       name: "Thechukuli",
       local: "തേച്ചുകുളി",
       when: "Body polish",
+      often: "Once or twice a week",
+      tip: "Add Mulla on hair-wash days.",
       intro: "The bath with a polish: wash with Chembarathi or Enna, polish with Chamba or Kaappi, then seal with Venna or Elam.",
       need: "For Chamba: a dry bowl, a spoon and water.",
       slots: [["chembarathi", "enna"], ["chamba", "kaappi"], ["venna", "elam"]]
     },
     {
-      id: "kuli",
-      name: "Kuli",
-      local: "കുളി",
-      when: "Body polish with hair wash",
-      intro: "The whole bath: Mulla for the hair, then wash, polish and seal.",
-      need: "For Chamba: a dry bowl, a spoon and water.",
-      slots: [["mulla"], ["chembarathi", "enna"], ["chamba", "kaappi"], ["venna", "elam"]]
-    },
-    {
       id: "adimudi",
       name: "Adimudi",
       local: "അടിമുടി",
-      when: "Head to toe",
+      when: "Hair, body and heels, no scrub",
+      often: "On hair-wash days",
       intro: "From the hair to the heels: Mulla, then wash and seal, and Veru on the heels at night, under cotton socks.",
       need: "For Veru: cotton socks.",
       slots: [["mulla"], ["chembarathi", "enna"], ["venna", "elam"], ["veru"]]
@@ -571,7 +567,8 @@ window.ULO = {
       id: "mukham",
       name: "Mukham",
       local: "മുഖം",
-      when: "Face",
+      when: "Face only",
+      often: "Every day",
       intro: "Podi to wash, Poovu as the gel, and Kunkumam as the last thing at night.",
       slots: [["podi"], ["poovu"], ["kunkumam"]]
     }
@@ -619,9 +616,9 @@ window.ULO = {
     },
     sub: "Things for the bath, each with the ritual that goes with it: what to use, how to use it, and in its right order. Choose a ritual and everything it needs comes with it.",   // PROVISIONAL
     sequenceTitle: "Choose your ritual",
-    sequenceIntro: "Five rituals, from washing the face to the whole bath, head to toe. Tap one to see its steps; one button adds the whole set to your bath.",
+    sequenceIntro: "Four rituals, from the face to the whole bath, head to toe. Tap a leaf to see its steps; one button adds the whole set to your bath.",
     /* The rituals as steps down into the kulam: the face at the top, head to toe in the water. */
-    kadavu: ["mukham", "ennum", "thechukuli", "kuli", "adimudi"],
+    kadavu: ["mukham", "ennum", "thechukuli", "adimudi"],
     kadavuTop: "Tap a step. The face is at the top; head to toe is down in the water.",
     kadavuWater: "The kulam",
     chooserCaption: "Ulo rituals: the products in each, in the order you use them",

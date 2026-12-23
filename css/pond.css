@@ -246,7 +246,7 @@ canvas.ripple { position: absolute; inset: 0; width: 100%; height: 100%; display
 .view--home .whole .lede { color: var(--ink-soft); }
 
 /* the rituals: five stones on the water */
-.stones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.stones { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
 .stone {
   position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; cursor: pointer;
   padding: 22px 12px 20px; min-height: 190px; border: 0; font: inherit; color: #1b2a23;
@@ -267,7 +267,7 @@ canvas.ripple { position: absolute; inset: 0; width: 100%; height: 100%; display
 .stone__for { font: italic 400 15.5px/1.25 var(--serif); color: #3b4a42; margin-top: 2px; }
 .stone__drops { display: flex; gap: 4px; margin-top: 8px; }
 .stone__drops .drop { width: 13px; height: 17px; }
-@media (max-width: 899px) { .stones { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stone:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); } .stone { transform: none; } }
+@media (max-width: 899px) { .stones { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stone:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); } .stone { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .stone, .pondbg::after { animation: none; } }
 /* narrow phones: the edition name on one line */
 @media (max-width: 479px) { .hero__ed { font-size: 12.5vw; letter-spacing: .1em; margin-right: -.1em; overflow-wrap: normal; } }
@@ -327,7 +327,7 @@ canvas.ripple { position: absolute; inset: 0; width: 100%; height: 100%; display
   .stone, .stone:nth-child(even) { padding: 13% 9% 8%; transform: none; }
   .stone:nth-child(odd) { margin-top: 0; }
   .stone:nth-child(even) { margin-top: 22px; }
-  .stone:last-child { width: calc(50% - 7px); }
+  .stone:last-child:nth-child(odd) { width: calc(50% - 7px); }
   .stone__nm { font-size: 19px; }
   .stone__for { font-size: 13px; }
 }
@@ -356,7 +356,7 @@ canvas.ripple { position: absolute; inset: 0; width: 100%; height: 100%; display
 .stone:nth-child(1) { margin-top: 20px;  width: 94%; }
 .stone:nth-child(2) { margin-top: 96px;  width: 100%; }
 .stone:nth-child(3) { margin-top: 0;     width: 96%; justify-self: center; }
-.stone:nth-child(4) { margin-top: 118px; width: 92%; justify-self: end; }
+.stone:nth-child(4) { margin-top: 84px;  width: 94%; justify-self: end; }
 .stone:nth-child(5) { margin-top: 36px;  width: 100%; }
 @keyframes leaf {
   0%, 100% { translate: 0 0; rotate: -2.5deg; }
@@ -376,6 +376,13 @@ canvas.ripple { position: absolute; inset: 0; width: 100%; height: 100%; display
   .stones { gap: 20px 8%; padding: 6px 2% 24px; }
   .stone:nth-child(n) { width: 100%; margin-top: 0; justify-self: stretch; }
   .stone:nth-child(even) { margin-top: 56px; }
-  .stone:last-child { width: 50%; justify-self: center; margin-top: -10px; }
+  .stone:last-child:nth-child(odd) { width: 50%; justify-self: center; margin-top: -10px; }
 }
 @media (prefers-reduced-motion: reduce) { .stone::after { animation: none; opacity: .5; } }
+
+/* how often, on the leaf; the "pick one" line and the tip in the ritual window */
+.stone__often { font: 600 11.5px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #fbf6e6; margin-top: 4px;
+  padding: 3px 8px; border-radius: 99px; background: rgba(20, 45, 18, .35); text-shadow: none; }
+.rw__pick { font: 600 13px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--laterite-d); margin-bottom: 4px; }
+.rw__tip { margin-top: 8px; font: italic 400 18px/1.4 var(--serif); color: var(--laterite-d); }
+@media (max-width: 899px) { .stone__often { font-size: 10px; padding: 2px 6px; } }
