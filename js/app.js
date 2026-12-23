@@ -653,7 +653,7 @@
      A tap on a ritual card opens it in its own window. Its products stamp in
      one by one, joined by arrows that draw themselves; on each arrow is what
      you do next (the next product's first step). Every product can be added
-     from here, or the whole set with one button; where a kstep is a choice,
+     from here, or the whole set with one button; where a step is a choice,
      the other product is one tap away. */
   function rwStep(p) {
     var s = (p.steps || [])[0];
@@ -693,7 +693,7 @@
       rwMade(ps) +
       '<div class="rw__foot">' + (ps.length > 1 ? addSetBtn(r) : "") +
         '<p class="rw__said" role="status" aria-live="polite"></p>' +
-        '<a class="more" href="#/ritual/' + r.id + '">Every kstep of ' + esc(r.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a></div></div>';
+        '<a class="more" href="#/ritual/' + r.id + '">Every step of ' + esc(r.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a></div></div>';
   }
   /* What this ritual is made from: its products' main ingredients, as niche
      bricks in a short laterite wall; a tap opens the ingredient right here. */

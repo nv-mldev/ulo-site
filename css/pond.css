@@ -271,3 +271,15 @@ canvas.ripple { position: absolute; inset: 0; width: 100%; height: 100%; display
 @media (prefers-reduced-motion: reduce) { .stone, .pondbg::after { animation: none; } }
 /* narrow phones: the edition name on one line */
 @media (max-width: 479px) { .hero__ed { font-size: 12.5vw; letter-spacing: .1em; margin-right: -.1em; overflow-wrap: normal; } }
+/* in the ritual window: only the ingredient bricks, no mortar frame, ledge or filler bricks */
+.rw__made .lwall { background: none; padding: 0; box-shadow: none; }
+.rw__made .lwall__cope, .rw__made .lf { display: none; }
+.rw__made .lwall__row { gap: 10px; justify-content: center; }
+.rw__made .lwall__row + .lwall__row { margin-top: 10px; }
+.rw__made .lb { flex: 0 1 220px; border-radius: 4px; }
+.rw__made .lwall__panel { background: #f6f1e7; border-color: rgba(0, 0, 0, .1); }
+/* the ritual window keeps its own light colours, even on the pond page */
+.view--home .rw { --ink: #1b1812; --ink-soft: #514b43; --rule: rgba(27, 24, 18, .18); --ground: #ecebe3; color: var(--ink); }
+.view--home .rw .btn { --btn-bg: #1b1812; --btn-fg: #f3eee1; }
+.view--home .rw .btn--ghost { color: var(--ink); }
+.lwall__panel[hidden] { display: none; }
