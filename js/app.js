@@ -617,6 +617,17 @@
      a tick is a product in the set. Tapping a column's name or any tick in
      it chooses that ritual; its steps are shown below as the flow. Rows and
      their labels are `ritualRows` in data.js. */
+  /* A drop of water in a product's colour: the pond theme's mark for "a product". */
+  function drop(p) {
+    return '<i class="drop" style="' + pStock(p) + '"><svg viewBox="0 0 20 26" aria-hidden="true" focusable="false">' +
+      '<path d="M10 1C10 1 2 11 2 16.6a8 8 0 0 0 16 0C18 11 10 1 10 1Z"/><ellipse cx="7" cy="16" rx="1.8" ry="3" transform="rotate(-20 7 16)"/></svg></i>';
+  }
+  /* A flowing water arrow: a wave, with water running along it. */
+  var WAVE_H = '<svg class="wave wave--h" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+    '<path class="wave__b" d="M0 7Q7.5 1 15 7T30 7T45 7T60 7T75 7T90 7T105 7T120 7"/><path class="wave__f" d="M0 7Q7.5 1 15 7T30 7T45 7T60 7T75 7T90 7T105 7T120 7"/></svg>';
+  var WAVE_V = '<svg class="wave wave--v" viewBox="0 0 14 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+    '<path class="wave__b" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/><path class="wave__f" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/></svg>';
+
   function chooser(seq) {
     /* Five large cards, one tap each. A card shows the ritual's name, what it
        is for, and a dot of colour for each product in it (the current picks). */
@@ -627,7 +638,7 @@
         '<span class="pick__nm">' + esc(r.name) + "</span>" +
         (r.local ? '<span class="pick__local" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") +
         '<span class="pick__for">' + esc(r.when || "") + "</span>" +
-        '<span class="pick__dots" aria-hidden="true">' + ps.map(function (p) { return '<i style="' + pStock(p) + '"></i>'; }).join("") + "</span>" +
+        '<span class="pick__dots" aria-hidden="true">' + ps.map(drop).join("") + "</span>" +
         '<span class="pick__n">' + cap(words(slotsOf(r).length)) + " product" + (slotsOf(r).length > 1 ? "s" : "") + "</span></button>";
     }).join("") + "</div>";
   }
@@ -659,11 +670,11 @@
           '<div class="rw__btns">' + addBtn(p, { cls: "btn--sm" }) +
           others.map(function (q) {
             return '<button type="button" class="rw__or" style="' + pStock(q) + '" data-rw-pick="' + slotKey(sl) + ":" + q.id + '" aria-label="Or ' + esc(q.name) + ': use it instead">' +
-              '<em class="rw__orw" aria-hidden="true">or</em><i class="rw__ord stock" aria-hidden="true">' + seal(q) + "</i><span>" + esc(q.name) + "</span></button>";
+              '<em class="rw__orw" aria-hidden="true">or</em><i class="rw__ord" aria-hidden="true">' + drop(q) + "<b></b></i><span>" + esc(q.name) + "</span></button>";
           }).join("") + "</div></div></li>";
       var next = ps[i + 1];
       var arrow = next ? '<li class="rw__arrow" style="--i:' + i + '" aria-hidden="true"><span class="rw__say">' + rwStep(next) + "</span>" +
-        '<span class="rw__line"><i></i></span></li>' : "";
+        '<span class="rw__line">' + WAVE_H + WAVE_V + "<i></i></span></li>" : "";
       return step + arrow;
     }).join("");
     var spoken = ps.map(function (p, i) { return p.name + (ps[i + 1] ? ", then " : "") ; }).join("");
@@ -684,7 +695,7 @@
     document.querySelectorAll(".pick__c").forEach(function (c) {
       c.classList.toggle("is-sel", c.getAttribute("data-rw") === r.id);
       var dots = c.querySelector(".pick__dots"), rr = ritual(c.getAttribute("data-rw"));
-      if (dots && rr) dots.innerHTML = chosen(rr).map(function (q) { return '<i style="' + pStock(q) + '"></i>'; }).join("");
+      if (dots && rr) dots.innerHTML = chosen(rr).map(drop).join("");
     });
     dlg.innerHTML = ritualWin(r);
     dlg.classList.toggle("is-playing", !!play && !REDUCE);
@@ -1641,7 +1652,7 @@
         st.innerHTML = flowStage(ritual(flowSel));
         fl.querySelectorAll(".pick__c").forEach(function (c) {
           var dots = c.querySelector(".pick__dots"), rr = ritual(c.getAttribute("data-flow"));
-          if (dots && rr) dots.innerHTML = chosen(rr).map(function (q) { return '<i style="' + pStock(q) + '"></i>'; }).join("");
+          if (dots && rr) dots.innerHTML = chosen(rr).map(drop).join("");
         });
         paintButtons(); window.scrollTo(0, y);
         var nb = st.querySelector(".flow__chosen"); if (nb) nb.closest(".flow__item").focus({ preventScroll: true });
