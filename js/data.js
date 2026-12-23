@@ -535,40 +535,67 @@ window.ULO = {
      `then` names the ritual that follows. A product may sit in any
      number of rituals. Steps come from the products themselves.
   ------------------------------------------------------------------ */
-  /* RITUALS, as in the recipe handbook of 23 Dec 2026 (section D). Each is a
-     list of slots in the order they are used; a slot with two products is a
-     choice ("Chembarathi or Enna"). The site remembers a choice across rituals. */
+  /* RITUALS, as in Ulo-Rituals.pdf (23 Dec 2026). Each is a list of slots
+     in the order they are used; a slot with two products is a choice
+     ("Chembarathi or Enna"). The site remembers a choice across rituals.
+     `when` is the line under the name (from the sheet). */
   rituals: [
     {
-      id: "daily",
-      name: "Daily",
+      id: "ennum",
+      name: "Ennum",
+      local: "എന്നും",
       when: "Every day",
       intro: "Wash, then seal. Chembarathi or Enna in the bath, Venna or Elam after it.",
       slots: [["chembarathi", "enna"], ["venna", "elam"]]
     },
     {
-      id: "face",
-      name: "Face",
-      when: "Morning and night",
-      intro: "Podi to wash, Poovu as the gel, and Kunkumam as the last thing at night.",
-      slots: [["podi"], ["poovu"], ["kunkumam"]]
+      id: "thechukuli",
+      name: "Thechukuli",
+      local: "തേച്ചുകുളി",
+      when: "Body polish",
+      intro: "The bath with a polish: wash with Chembarathi or Enna, polish with Chamba or Kaappi, then seal with Venna or Elam.",
+      need: "For Chamba: a dry bowl, a spoon and water.",
+      slots: [["chembarathi", "enna"], ["chamba", "kaappi"], ["venna", "elam"]]
     },
     {
-      id: "full-bath",
-      name: "Full bath",
-      when: "On a hair-wash day",
-      intro: "Hair, wash, polish and seal: Mulla, then Chembarathi or Enna, then Chamba or Kaappi, then Venna or Elam.",
+      id: "kuli",
+      name: "Kuli",
+      local: "കുളി",
+      when: "Body polish with hair wash",
+      intro: "The whole bath: Mulla for the hair, then wash, polish and seal.",
       need: "For Chamba: a dry bowl, a spoon and water.",
       slots: [["mulla"], ["chembarathi", "enna"], ["chamba", "kaappi"], ["venna", "elam"]]
     },
     {
-      id: "head-to-toe",
-      name: "Head to toe",
-      when: "Hair-wash day, and that night",
-      intro: "The full bath, and Veru on the heels at night, under cotton socks.",
-      need: "For Chamba: a dry bowl, a spoon and water. For Veru: cotton socks.",
-      slots: [["mulla"], ["chembarathi", "enna"], ["chamba", "kaappi"], ["venna", "elam"], ["veru"]]
+      id: "adimudi",
+      name: "Adimudi",
+      local: "അടിമുടി",
+      when: "Head to toe",
+      intro: "From the hair to the heels: Mulla, then wash and seal, and Veru on the heels at night, under cotton socks.",
+      need: "For Veru: cotton socks.",
+      slots: [["mulla"], ["chembarathi", "enna"], ["venna", "elam"], ["veru"]]
+    },
+    {
+      id: "mukham",
+      name: "Mukham",
+      local: "മുഖം",
+      when: "Face",
+      intro: "Podi to wash, Poovu as the gel, and Kunkumam as the last thing at night.",
+      slots: [["podi"], ["poovu"], ["kunkumam"]]
     }
+  ],
+
+  /* The rows of the ritual chooser on the home page, top to bottom, as in
+     Ulo-Rituals.pdf: each is a step (one product or a choice) and its label. */
+  ritualRows: [
+    { slot: ["mulla"],                label: "Shampoo butter" },
+    { slot: ["chembarathi", "enna"],  label: "Body wash" },
+    { slot: ["chamba", "kaappi"],     label: "Body polish" },
+    { slot: ["venna", "elam"],        label: "Body balm" },
+    { slot: ["veru"],                 label: "Foot balm" },
+    { slot: ["podi"],                 label: "Face wash powder" },
+    { slot: ["poovu"],                label: "Face gel" },
+    { slot: ["kunkumam"],             label: "Face balm" }
   ],
 
   /* Shown on hover (or briefly after a tap) wherever a choice is made. No season or month is assumed: people buy from everywhere. */
@@ -600,10 +627,11 @@ window.ULO = {
     },
     sub: "Things for the bath, each with the ritual that goes with it: what to use, how to use it, and in its right order. Choose a ritual and everything it needs comes with it.",   // PROVISIONAL
     sequenceTitle: "Choose your ritual",
-    sequenceIntro: "Four ways to put the range together, from the daily wash to the whole bath, head to toe. Choose one, and everything it needs comes with it.",
+    sequenceIntro: "Choose a ritual and read down its column. Each tick is one product, in the order you use it. Where it says or, pick one.",
+    chooserCaption: "Ulo rituals: the products in each, in the order you use them",
     builderTitle: "Build your bath",
     builderIntro: "One product for each step. Change any of the choices, then add the lot.",
-    sequence: ["daily", "face", "full-bath", "head-to-toe"]
+    sequence: ["ennum", "thechukuli", "kuli", "adimudi", "mukham"]
   },
 
   story: {

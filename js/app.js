@@ -603,11 +603,45 @@
         '<a class="more" href="#/ritual/' + r.id + '">Every step of ' + esc(r.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a></div>';
   }
 
+  /* The ritual chooser: the rituals sheet as a table. A column is a ritual,
+     a row is a step (a product, or a choice such as "Chembarathi or Enna"),
+     a tick is a product in the set. Tapping a column's name or any tick in
+     it chooses that ritual; its steps are shown below as the flow. Rows and
+     their labels are `ritualRows` in data.js. */
+  function chooser(seq) {
+    var rows = (D.ritualRows || []).filter(function (row) {
+      return seq.some(function (r) { return slotsOf(r).some(function (sl) { return slotKey(sl) === slotKey(row.slot); }); });
+    });
+    var sel = function (r) { return r.id === flowSel ? " is-sel" : ""; };
+    var tick = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>';
+    return '<div class="cho__wrap"><table class="cho">' +
+      '<caption class="sr">' + esc(D.home.chooserCaption || "Rituals and the products in each") + "</caption>" +
+      '<thead><tr><td class="cho__corner"></td>' + seq.map(function (r) {
+        return '<th scope="col" class="cho__h' + sel(r) + '" data-col="' + r.id + '" style="' + rStock(r) + '">' +
+          '<button type="button" class="cho__b" data-flow="' + r.id + '" aria-pressed="' + (r.id === flowSel) + '" aria-controls="flow-stage">' +
+          '<span class="cho__nm">' + esc(r.name) + "</span>" + (r.local ? '<span class="cho__local" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") +
+          '<span class="cho__sub">' + esc(r.when || "") + "</span></button></th>";
+      }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (row) {
+        var key = slotKey(row.slot), ps = slotProducts(row.slot);
+        return '<tr><th scope="row" class="cho__row"><span class="cho__p">' + ps.map(function (p) { return esc(p.name); }).join(" <i>or</i> ") + "</span>" +
+          '<span class="cho__d">' + esc(row.label || "") + "</span></th>" +
+          seq.map(function (r) {
+            var has = slotsOf(r).some(function (sl) { return slotKey(sl) === key; });
+            return '<td class="cho__c' + sel(r) + '" data-col="' + r.id + '"' + (has ? ' data-flow="' + r.id + '"' : "") + ">" +
+              (has ? '<span class="cho__tick">' + tick + '</span><span class="sr">In ' + esc(r.name) + "</span>" : "") + "</td>";
+          }).join("") + "</tr>";
+      }).join("") + "</tbody>" +
+      '<tfoot><tr><th scope="row" class="cho__row">Products in the set</th>' + seq.map(function (r) {
+        return '<td class="cho__c' + sel(r) + '" data-col="' + r.id + '" data-flow="' + r.id + '">' + slotsOf(r).length + "</td>";
+      }).join("") + "</tr></tfoot></table></div>";
+  }
+
   function flow(seq) {
     if (!seq.length) return "";
     if (!flowSel || !ritual(flowSel)) flowSel = seq[0].id;
-    return '<div class="flow">' + flowMap(seq) +
-      '<p class="flow__hint"><span aria-hidden="true">↑</span> Choose a ritual to see what goes in</p>' +
+    return '<div class="flow flow--table">' + (D.ritualRows ? chooser(seq) : flowMap(seq) +
+      '<p class="flow__hint"><span aria-hidden="true">↑</span> Choose a ritual to see what goes in</p>') +
       '<div class="flow__stage" id="flow-stage">' + flowStage(ritual(flowSel)) + "</div>" +
       '<p class="sr" aria-live="polite" id="flow-say"></p></div>';
   }
@@ -666,7 +700,8 @@
     root.classList.remove("is-settled");
     flowClicked = true;
     root.classList.add("is-used");   /* the "click me" ripple stops once someone has clicked */
-    root.querySelectorAll("[data-flow]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
+    root.querySelectorAll("button[data-flow]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-flow") === r.id)); });
+    root.querySelectorAll("[data-col]").forEach(function (c) { c.classList.toggle("is-sel", c.getAttribute("data-col") === r.id); });
     flowLight(root);
     t.classList.remove("is-hit"); void t.offsetWidth; t.classList.add("is-hit");
     var stage = root.querySelector(".flow__stage");
@@ -1191,7 +1226,7 @@
       '<h1 class="rit__name">' + esc(r.name) + "</h1>" + local(r.local, "rit__local emboss") +
       '<p class="rit__intro">' + esc(r.intro || "") + "</p>" +
       '<dl class="rit__meta">' +
-        (r.when ? "<div><dt>When</dt><dd>" + esc(r.when) + "</dd></div>" : "") +
+        (r.when ? "<div><dt>Ritual</dt><dd>" + esc(r.when) + "</dd></div>" : "") +
         "<div><dt>With</dt><dd>" + esc(slotWords(r)) + "</dd></div>" +
         (before.length ? "<div><dt>Follows</dt><dd>" + before.map(function (b) { return '<a href="#/ritual/' + b.id + '">' + esc(b.name) + "</a>"; }).join(" or ") + "</dd></div>" : "") +
         (r.need ? "<div><dt>From your house</dt><dd>" + esc(r.need) + "</dd></div>" : "") + "</dl></div></section>" +
