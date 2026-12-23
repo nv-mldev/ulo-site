@@ -137,16 +137,21 @@ window.ULO = {
       photo: { src: "images/green-gram.jpg", alt: "A heap of whole green gram", w: 1200, h: 800,
                credit: "Sanjay Acharya, CC BY-SA 4.0, via Wikimedia Commons",
                href: "https://commons.wikimedia.org/wiki/File:Green_Mung_Beans.jpg" } },
-    { id: "jasmine", name: "Jasmine", local: "മുല്ല",
-      note: "Jasmine, mulla, was strung fresh into Keralam hair every morning. It is the scent of Mulla, as an essential oil.",
-      photo: { src: "images/jasmine.jpg", alt: "White jasmine flowers and buds on a green bush", w: 1200, h: 675,
-               credit: "Mokkie, CC BY-SA 3.0, via Wikimedia Commons",
-               href: "https://commons.wikimedia.org/wiki/File:Jasmine_(Jasminum_sambac).jpg" } },
     { id: "kokum", name: "Kokum butter", local: "പുനാർപുളി",   // Punaarpuli
       note: "The fat of a Western Ghats fruit tree, pressed from the seeds of the kokum fruit.",
       photo: { src: "images/kokum.jpg", alt: "Dark red kokum fruits, some cut open, on a steel plate", w: 1200, h: 1034,
                credit: "Kokum fruit. Phadke09, CC BY-SA 4.0, via Wikimedia Commons",
-               href: "https://commons.wikimedia.org/wiki/File:Garcinia_indica_fruit.jpg" } }
+               href: "https://commons.wikimedia.org/wiki/File:Garcinia_indica_fruit.jpg" } },
+    { id: "sal-butter", name: "Sal butter",   // no Malayalam name: sal is not a Keralam tree
+      note: "The fat pressed from the seeds of the sal tree, a forest tree of central and eastern India. It is softer than kokum and stays easy to spread in the cold.",
+      photo: { src: "images/sal-butter.jpg", alt: "A winged sal fruit lying on a large green sal leaf", w: 1200, h: 1000,
+               credit: "Sal fruit. Debuapriyo, CC BY-SA 4.0, via Wikimedia Commons",
+               href: "https://commons.wikimedia.org/wiki/File:Fruit_of_Sal.jpg" } },
+    { id: "coconut-oil", name: "Coconut oil", local: "വെളിച്ചെണ്ണ",
+      note: "Velichenna, the oil of every Keralam bath. We use it refined in the balms, and its light, liquid part in Enna.",
+      photo: { src: "images/coconut-oil.jpg", alt: "A glass jar of white, set coconut oil with a small wooden scoop", w: 1200, h: 800,
+               credit: "Stock photograph by Greek Food Ta Mystika, CC0, via Wikimedia Commons",
+               href: "https://commons.wikimedia.org/wiki/File:Coconut-oil-on-wooden-spoon.jpg" } }
   ],
 
   /* ------------------------------------------------------------------
@@ -225,7 +230,7 @@ window.ULO = {
         { verb: "Add",     text: "A little water, until it turns milky." },
         { verb: "Rinse",   text: "Rinse well." }
       ],
-      main: [],
+      main: ["coconut-oil"],
       cautions: [
         "Body only. Avoid the eyes; rinse with water if it gets in.",
         "Makes the floor very slippery: rinse it.",
@@ -248,14 +253,14 @@ window.ULO = {
       price: null,                            // PLACEHOLDER
       stock: "rose",
       art: "leaf",
-      short: "Cherupayar podi, ground green gram, was the soap of the Keralam bathroom before soap. Podi keeps green gram at its heart, so it never leaves skin dry, with a little mild cleanser for a light lather. It stays dry until you wake it with water.",
+      short: "Cherupayar podi, ground green gram, was the soap of the Keralam bathroom before soap. Podi keeps green gram at its heart, with oats, hibiscus and rose petal, and a little mild cleanser for a light lather, so it never leaves skin dry. It stays dry until you wake it with water.",
       steps: [
         { verb: "Wet",     text: "One level teaspoon in a wet palm, with a teaspoon of water or rose water." },
         { verb: "Lather",  text: "Work it into a lather." },
         { verb: "Massage", text: "Massage for 30–60 seconds." },
         { verb: "Rinse",   text: "Rinse." }
       ],
-      main: ["green-gram"],
+      main: ["green-gram", "hibiscus"],
       cautions: [
         "A wash, not a mask: rinse it off.",
         "Keep away from the eye area.",
@@ -310,7 +315,7 @@ window.ULO = {
         { verb: "Wash",  text: "Work it into wet hair and scalp." },
         { verb: "Rinse", text: "Rinse well." }
       ],
-      main: ["kokum", "coconut-milk", "jasmine"],
+      main: ["kokum", "coconut-milk"],
       cautions: [
         "Avoid the eyes; rinse with water if it gets in.",
         "Keep water out of the jar.",
@@ -371,7 +376,7 @@ window.ULO = {
         { verb: "Warm",  text: "A little with dry fingers, warmed between the palms." },
         { verb: "Press", text: "Press it on." }
       ],
-      main: ["kokum", "coconut-milk"],
+      main: ["kokum", "coconut-milk", "coconut-oil"],
       cautions: [
         "Keep water out of the jar.",
         "Softens in heat; keep it cool.",
@@ -399,7 +404,7 @@ window.ULO = {
         { verb: "Warm",  text: "A little, warmed between dry palms." },
         { verb: "Press", text: "Press it over the skin." }
       ],
-      main: ["coconut-milk"],
+      main: ["sal-butter", "coconut-milk", "coconut-oil"],
       cautions: [
         "Keep water out of the jar.",
         "Melts sooner than Venna in a warm room.",
@@ -624,6 +629,6 @@ window.ULO = {
 
   legal: {
     disclaimer: "Disclaimer: Our products are cosmetics. They clean and condition skin and hair. They do not treat or cure any condition. Most contain coconut; each product's cautions say what it contains. Full ingredient lists, including preservatives, are printed on the pack.",
-    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch (Pexels), and Krzysztof Ziarnek, Mokkie and Phadke09 (Wikimedia Commons, CC BY-SA). Each is credited under its picture."
+    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch (Pexels), and Krzysztof Ziarnek, Sanjay Acharya, Phadke09 and Debuapriyo (Wikimedia Commons, CC BY-SA), and Greek Food Ta Mystika (Wikimedia Commons, CC0). Each is credited under its picture."
   }
 };
