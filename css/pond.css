@@ -159,3 +159,50 @@
   .hero::before, .hero::after, .wave__f, .rw__ord b, .rw.is-playing .rw__p::before, .rw.is-playing .rw__p::after, .rip { animation: none !important; }
   .hero::after, .rw.is-playing .rw__p::before, .rw.is-playing .rw__p::after { display: none; }
 }
+
+/* ===================== the kulam, in 3D: rituals as terraces =====================
+   Drawn by kulamSvg() in app.js. Laterite treads and walls step down on all
+   four sides to the water; each terrace is a ritual, its name on the far wall. */
+.kulam { margin-top: 18px; }
+.kl { display: block; width: 100%; height: auto; overflow: visible; }
+.kl polygon { stroke: rgba(60, 25, 12, .35); stroke-width: .6; stroke-linejoin: round; }
+.kl__cope { fill: #d8c7ab; }
+.kl__cope.kl__near { fill: #cdb999; }
+.kl__tread { fill: #c47c56; }
+.kl__tread.kl__far { fill: #c98563; }
+.kl__tread.kl__l { fill: #bb7350; }
+.kl__tread.kl__r { fill: #b36b48; }
+.kl__tread.kl__near { fill: #be7652; }
+.kl__wall { fill: #8f4529; }
+.kl__wf { fill: #9a4f31; }
+.kl__wl { fill: #a55838; }
+.kl__wr { fill: #7c3a22; }
+.kl__wall + .kl__wall, .kl__wf { }
+.kl__step polygon:not(.kl__water) { filter: none; transition: fill .2s, filter .2s; }
+.kl__step { cursor: pointer; outline: none; }
+.kl__step:hover polygon:not(.kl__water), .kl__step:focus-visible polygon:not(.kl__water) { filter: brightness(1.12) saturate(1.05); }
+.kl__step:focus-visible .kl__tread { stroke: var(--pond); stroke-width: 2.5; }
+.kl__step.is-sel .kl__tread { fill: #e3a487; }
+.kl__nm { fill: #fbf3e6; font-family: var(--serif); font-weight: 400; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: rgba(60, 20, 8, .35); stroke-width: 1.2; pointer-events: none; }
+.kl__for { font-style: italic; fill: #f1dccb; }
+.kl__drop { stroke: rgba(255, 255, 255, .6); stroke-width: .9; fill: var(--stock); pointer-events: none; }
+.kl__water { fill: url(#kl-water); fill-opacity: .9; stroke: rgba(255, 255, 255, .35); }
+.kl__rip { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: klRip 6s ease-out infinite; animation-delay: calc(var(--n) * 2s); }
+@keyframes klRip { 0% { transform: scale(.15); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+.kl__lily ellipse { fill: #4f7b3a; stroke: #3b5f2b; stroke-width: .8; }
+.kl__flower { fill: var(--lily); stroke: #c98794; stroke-width: .6; }
+.kl__lily { animation: klFloat 9s ease-in-out infinite; }
+@keyframes klFloat { 50% { transform: translate(4px, 1.5px); } }
+/* the terraces settle in, top first, when the page opens */
+.kl__step { animation: klIn .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc((4 - var(--i)) * 0s + var(--i) * .12s); }
+@keyframes klIn { from { opacity: 0; transform: translateY(-10px); } }
+.kulam__hint { font: italic 400 16px/1.35 var(--serif); color: var(--ink-soft); text-align: center; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .kl__rip, .kl__lily, .kl__step { animation: none !important; }
+}
+.kulam__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.kulam__b { display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--laterite); color: var(--laterite-d); background: rgba(255, 255, 255, .35); cursor: pointer; }
+.kulam__b span { font: 400 19px/1.1 var(--serif); }
+.kulam__b small { font-size: 13px; color: var(--ink-soft); }
+.kulam__b:hover, .kulam__b.is-sel { background: var(--laterite); color: #fbf3e6; }
+.kulam__b:hover small, .kulam__b.is-sel small { color: #f1dccb; }

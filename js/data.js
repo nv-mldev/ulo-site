@@ -627,7 +627,11 @@ window.ULO = {
     },
     sub: "Things for the bath, each with the ritual that goes with it: what to use, how to use it, and in its right order. Choose a ritual and everything it needs comes with it.",   // PROVISIONAL
     sequenceTitle: "Choose your ritual",
-    sequenceIntro: "Tap a ritual to see its steps. One button adds the whole set to your bath.",
+    sequenceIntro: "Five steps down into the kulam. The further down, the fuller the bath. Tap a step to see its ritual; one button adds the whole set to your bath.",
+    /* The rituals as steps down into the kulam: the face at the top, head to toe in the water. */
+    kadavu: ["mukham", "ennum", "thechukuli", "kuli", "adimudi"],
+    kadavuTop: "Tap a step. The face is at the top; head to toe is down in the water.",
+    kadavuWater: "The kulam",
     chooserCaption: "Ulo rituals: the products in each, in the order you use them",
     builderTitle: "Build your bath",
     builderIntro: "One product for each step. Change any of the choices, then add the lot.",
