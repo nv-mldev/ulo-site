@@ -1488,7 +1488,12 @@
     var summary = lines.length
       ? '<ul class="mini">' + lines.map(function (p) { return '<li><span class="dot stock" style="' + pStock(p) + '" aria-hidden="true"></span>' + cart[p.id] + " × " + esc(p.name) + " <small>" + esc(p.descriptor) + "</small></li>"; }).join("") + "</ul>"
       : '<p class="fine">' + esc(B.cartName) + ' is empty. You can still join the list. <a href="#/shop">See the shop</a>.</p>';
-    var msg = "Hi, please add me to the " + B.name + " list." + (lines.length ? " " + B.cartName + ": " + lines.map(function (p) { return cart[p.id] + " x " + p.name; }).join(", ") + "." : "");
+    /* The Ulo bot reads these: "ULO order: ..." becomes a basket ready to place
+       (once the shop is open), "ULO list: ..." a name on the list. */
+    var items = lines.map(function (p) { return cart[p.id] + " x " + p.name; }).join(", ");
+    var ordering = ["pilot", "open"].indexOf(D.launch.stage) >= 0 && lines.length;
+    var msg = ordering ? "ULO order: " + items + "."
+      : "ULO list: please tell me when I can order." + (lines.length ? " " + B.cartName + ": " + items + "." : "");
     var wa = "https://wa.me/" + B.whatsapp + "?text=" + encodeURIComponent(msg);
 
     var html = '<section class="pilot wrap"><div class="pilot__txt"><p class="label">' + esc(L.listEyebrow || "") + '</p><h1 class="h-serif h-serif--xl">' + esc(L.listTitle) + "</h1>" +
