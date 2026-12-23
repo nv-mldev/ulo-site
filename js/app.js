@@ -1038,6 +1038,62 @@
       (opts.note && i.note ? '<p class="ingt__note">' + esc(i.note) + "</p>" : "") +
       (opts.used ? usedDots(i, opts.except) : "") + "</li>";
   }
+  /* "What it is made from" as a laterite wall with lamp niches (vilakku
+     maadam): each ingredient sits in a niche brick, plain bricks fill the
+     courses in a running bond. A tap slides the brick out and opens a stone
+     panel below with the photo, the note and the products it goes into. */
+  function ingWall(list) {
+    var per = 3, rows = [];
+    for (var r = 0; r * per < list.length; r++) rows.push(list.slice(r * per, r * per + per));
+    var brick = function (i) {
+      var ps = productsWith(i);
+      return '<button type="button" class="lb" data-ing="' + i.id + '" aria-expanded="false" aria-controls="lwall-panel">' +
+        '<span class="lb__niche">' + ingPhoto(i) + "</span>" +
+        '<span class="lb__nm">' + esc(i.name) + "</span>" + (i.local ? '<span class="lb__local" lang="' + esc(B.localLang || "ml") + '">' + esc(i.local) + "</span>" : "") +
+        '<span class="lb__drops" aria-hidden="true">' + ps.map(drop).join("") + "</span></button>";
+    };
+    var fill = function (cls) { return '<span class="lf' + (cls ? " " + cls : "") + '" aria-hidden="true"></span>'; };
+    return '<div class="lwall" role="group" aria-label="Ingredients">' + rows.map(function (row, n) {
+      var odd = n % 2 === 1, cells = [];
+      if (odd) cells.push(fill("lf--half"));
+      row.forEach(function (i, k) { if (k) cells.push(fill()); cells.push(brick(i)); });
+      if (row.length < per) for (var e = row.length; e < per; e++) { cells.push(fill()); cells.push(fill("lf--wide")); }
+      if (odd) cells.push(fill("lf--half"));
+      return '<div class="lwall__row' + (odd ? " lwall__row--odd" : "") + '">' + cells.join("") + "</div>";
+    }).join("") + '<div class="lwall__cope" aria-hidden="true"></div></div>' +
+      '<div class="lwall__panel" id="lwall-panel" role="region" aria-live="polite" hidden></div>';
+  }
+  function ingPanel(i) {
+    var ps = productsWith(i), ph = i.photo;
+    return '<div class="lp__photo">' + ingPhoto(i) + (ph && ph.credit ? '<small class="lp__credit">' + (ph.href ? '<a href="' + esc(ph.href) + '" target="_blank" rel="noopener">' + esc(ph.credit) + "</a>" : esc(ph.credit)) + "</small>" : "") + "</div>" +
+      '<div class="lp__txt"><p class="label">Ingredient</p><h3 class="lp__nm">' + esc(i.name) + (i.local ? ' <span lang="' + esc(B.localLang || "ml") + '">' + esc(i.local) + "</span>" : "") + "</h3>" +
+        (i.note ? '<p class="lp__note">' + esc(i.note) + "</p>" : "") +
+        (ps.length ? '<p class="lp__in">Goes into</p><div class="lp__ps">' + ps.map(function (p) {
+          return '<a class="lp__p" href="#/product/' + p.id + '" style="' + pStock(p) + '">' + drop(p) + "<span>" + esc(p.name) + "</span><small>" + esc(p.descriptor || "") + "</small></a>";
+        }).join("") + "</div>" : "") +
+        '<div class="lp__act"><a class="more" href="#/ingredients#ing-' + i.id + '">More about ' + esc(i.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a>' +
+        '<button type="button" class="lp__x" data-lwall-close>Put the brick back</button></div></div>';
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var b = e.target.closest(".lb"), x = e.target.closest("[data-lwall-close]");
+    if (!b && !x) return;
+    var wall = (b || x).closest(".sec") || document, panel = wall.querySelector(".lwall__panel");
+    var cur = wall.querySelector(".lb.is-out");
+    if (cur) { cur.classList.remove("is-out"); cur.setAttribute("aria-expanded", "false"); }
+    if (x || (b && b === cur)) { if (panel) { panel.hidden = true; panel.innerHTML = ""; } if (cur) cur.focus({ preventScroll: true }); return; }
+    var i = (D.ingredients || []).filter(function (q) { return q.id === b.getAttribute("data-ing"); })[0];
+    if (!i || !panel) return;
+    b.classList.add("is-out"); b.setAttribute("aria-expanded", "true");
+    /* on a phone the panel opens right under the brick; wider, under the wall */
+    if (window.matchMedia("(max-width: 759px)").matches) b.after(panel);
+    else { var lw = wall.querySelector(".lwall"); if (lw && panel.previousElementSibling !== lw) lw.after(panel); }
+    panel.innerHTML = ingPanel(i); panel.hidden = false;
+    panel.classList.remove("is-in"); void panel.offsetWidth; panel.classList.add("is-in");
+    var r = panel.getBoundingClientRect();
+    if (r.bottom > window.innerHeight || r.top < 0) panel.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "nearest" });
+  });
+
   function ingStrip(list, opts) {
     return '<ul class="ings" data-n="' + list.length + '">' + list.map(function (i) { return ingTile(i, opts); }).join("") + "</ul>";
   }
@@ -1109,7 +1165,7 @@
     if ((D.ingredients || []).length) {
       html += '<section class="sec wrap" id="ingredients" aria-labelledby="ings-h"><header class="sec__head"><p class="label">' + cap(words(D.ingredients.length)) + " main ingredients</p>" +
         '<h2 class="h-serif" id="ings-h">What it is made from</h2><p class="lede">' + esc(D.ingredientsIntro || "") + "</p></header>" +
-        ingStrip(D.ingredients, { used: true }) +
+        ingWall(D.ingredients) +
         '<p class="ings__more"><a class="more" href="#/ingredients">About each ingredient <span aria-hidden="true">→</span></a></p></section>';
     }
 
