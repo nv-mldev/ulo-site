@@ -120,7 +120,7 @@
       if (!canvas.isConnected) return;
       var r = host.getBoundingClientRect(); self.drop((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, true);
     }
-    ear.addEventListener("pointermove", onMove); ear.addEventListener("pointerdown", onDown);
+    if (!opts.still) { ear.addEventListener("pointermove", onMove); ear.addEventListener("pointerdown", onDown); }
     self.stop = function () { running = false; ear.removeEventListener("pointermove", onMove); ear.removeEventListener("pointerdown", onDown); };
   }
 
@@ -130,7 +130,7 @@
     document.querySelectorAll("canvas[data-ripple]:not([data-on])").forEach(function (c) {
       c.setAttribute("data-on", "");
       var kind = c.getAttribute("data-ripple");
-      var w = kind === "page" ? new Water(c, { scale: 6, rain: 2600, light: .5, max: 34, soft: .55, every: 90, damp: .968, tick: 42, everywhere: true })
+      var w = kind === "page" ? new Water(c, { scale: 6, rain: 2600, light: .5, max: 34, soft: .55, damp: .968, tick: 42, still: true })   /* the page's water: only its own slow drops, never the pointer */
         : new Water(c, { scale: 3, rain: 1100, light: .9, max: 80 });
       if (c.getAttribute("data-ripple") === "pond") pond = w;
     });
