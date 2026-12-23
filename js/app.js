@@ -1263,7 +1263,7 @@
       '<div class="foot__legal">' + (B.parent ? "<p>" + esc(B.name) + " is a " + esc(B.parent) + " brand." + (B.parentNote ? " " + esc(B.parentNote) : "") + "</p>" : "") + "<p>" + esc(B.name) + "™ · Proprietor: " + esc(B.proprietor) + " · " + esc(B.location) + "</p>" +
       "<p>Write to " + esc(B.proprietor.split(" ")[0]) + ': <a href="mailto:' + esc(B.email) + '">' + esc(B.email) + "</a></p>" +
       "<p>" + esc(D.legal.disclaimer) + "</p><p>" + esc(D.legal.photos) + "</p>" +
-      "<p>© " + B.copyrightYear + " " + esc(B.proprietor) + " · " + esc(B.domain) + "</p></div></div>";
+      "<p>© " + B.copyrightYear + " " + esc(B.proprietor) + " · " + esc(B.domain) + ' · <a href="privacy.html">Privacy</a></p></div></div>';
   }
 
   /* ============================== router =============================== */
