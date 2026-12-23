@@ -771,9 +771,23 @@
         '<h2 class="rw__title" id="rw-title">' + esc(r.name) + (r.local ? ' <span class="rw__tl" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") + "</h2>" +
         (r.intro ? '<p class="rw__intro">' + esc(r.intro) + "</p>" : "") + "</header>" +
       '<ol class="rw__chain" style="--k:' + ps.length + '" aria-label="' + esc(spoken) + '">' + chain + "</ol>" +
+      rwMade(ps) +
       '<div class="rw__foot">' + (ps.length > 1 ? addSetBtn(r) : "") +
         '<p class="rw__said" role="status" aria-live="polite"></p>' +
         '<a class="more" href="#/ritual/' + r.id + '">Every kstep of ' + esc(r.name.toLowerCase()) + ' <span aria-hidden="true">→</span></a></div></div>';
+  }
+  /* What this ritual is made from: its products' main ingredients, as niche
+     bricks in a short laterite wall; a tap opens the ingredient right here. */
+  function rwMade(ps) {
+    var seen = {}, ings = [];
+    ps.forEach(function (p) { (p.main || []).forEach(function (id) {
+      if (seen[id]) return; seen[id] = 1;
+      var i = (D.ingredients || []).filter(function (q) { return q.id === id; })[0]; if (i) ings.push(i);
+    }); });
+    if (!ings.length) return "";
+    return '<section class="rw__made" aria-labelledby="rw-made-h"><p class="label" id="rw-made-h">What it is made from</p>' +
+      '<p class="rw__madesub">' + cap(words(ings.length)) + " main ingredient" + (ings.length > 1 ? "s" : "") + ". Tap a brick to read about it.</p>" +
+      ingWall(ings, { only: ps, panel: "rw-ing-panel", per: Math.ceil(ings.length / Math.ceil(ings.length / 4)) }) + "</section>";
   }
   function rwOpen(r, play) {
     var dlg = document.getElementById("ritual-win");
@@ -1042,12 +1056,14 @@
      maadam): each ingredient sits in a niche brick, plain bricks fill the
      courses in a running bond. A tap slides the brick out and opens a stone
      panel below with the photo, the note and the products it goes into. */
-  function ingWall(list) {
-    var per = 3, rows = [];
+  function ingWall(list, opts) {
+    opts = opts || {};
+    var only = opts.only, pid = opts.panel || "lwall-panel";
+    var per = opts.per || 3, rows = [];
     for (var r = 0; r * per < list.length; r++) rows.push(list.slice(r * per, r * per + per));
     var brick = function (i) {
-      var ps = productsWith(i);
-      return '<button type="button" class="lb" data-ing="' + i.id + '" aria-expanded="false" aria-controls="lwall-panel">' +
+      var ps = productsWith(i).filter(function (p) { return !only || only.indexOf(p) > -1; });
+      return '<button type="button" class="lb" data-ing="' + i.id + '" aria-expanded="false" aria-controls="' + pid + '">' +
         '<span class="lb__niche">' + ingPhoto(i) + "</span>" +
         '<span class="lb__nm">' + esc(i.name) + "</span>" + (i.local ? '<span class="lb__local" lang="' + esc(B.localLang || "ml") + '">' + esc(i.local) + "</span>" : "") +
         '<span class="lb__drops" aria-hidden="true">' + ps.map(drop).join("") + "</span></button>";
@@ -1061,10 +1077,10 @@
       if (odd) cells.push(fill("lf--half"));
       return '<div class="lwall__row' + (odd ? " lwall__row--odd" : "") + '">' + cells.join("") + "</div>";
     }).join("") + '<div class="lwall__cope" aria-hidden="true"></div></div>' +
-      '<div class="lwall__panel" id="lwall-panel" role="region" aria-live="polite" hidden></div>';
+      '<div class="lwall__panel" id="' + pid + '" role="region" aria-live="polite" hidden' + (only ? ' data-only="' + only.map(function (p) { return p.id; }).join(",") + '"' : "") + "></div>";
   }
-  function ingPanel(i) {
-    var ps = productsWith(i), ph = i.photo;
+  function ingPanel(i, only) {
+    var ps = productsWith(i).filter(function (p) { return !only || only.indexOf(p.id) > -1; }), ph = i.photo;
     return '<div class="lp__photo">' + ingPhoto(i) + (ph && ph.credit ? '<small class="lp__credit">' + (ph.href ? '<a href="' + esc(ph.href) + '" target="_blank" rel="noopener">' + esc(ph.credit) + "</a>" : esc(ph.credit)) + "</small>" : "") + "</div>" +
       '<div class="lp__txt"><p class="label">Ingredient</p><h3 class="lp__nm">' + esc(i.name) + (i.local ? ' <span lang="' + esc(B.localLang || "ml") + '">' + esc(i.local) + "</span>" : "") + "</h3>" +
         (i.note ? '<p class="lp__note">' + esc(i.note) + "</p>" : "") +
@@ -1078,7 +1094,7 @@
     if (!e.target.closest) return;
     var b = e.target.closest(".lb"), x = e.target.closest("[data-lwall-close]");
     if (!b && !x) return;
-    var wall = (b || x).closest(".sec") || document, panel = wall.querySelector(".lwall__panel");
+    var wall = (b || x).closest(".rw, .sec") || document, panel = wall.querySelector(".lwall__panel");
     var cur = wall.querySelector(".lb.is-out");
     if (cur) { cur.classList.remove("is-out"); cur.setAttribute("aria-expanded", "false"); }
     if (x || (b && b === cur)) { if (panel) { panel.hidden = true; panel.innerHTML = ""; } if (cur) cur.focus({ preventScroll: true }); return; }
@@ -1088,7 +1104,7 @@
     /* on a phone the panel opens right under the brick; wider, under the wall */
     if (window.matchMedia("(max-width: 759px)").matches) b.after(panel);
     else { var lw = wall.querySelector(".lwall"); if (lw && panel.previousElementSibling !== lw) lw.after(panel); }
-    panel.innerHTML = ingPanel(i); panel.hidden = false;
+    panel.innerHTML = ingPanel(i, panel.getAttribute("data-only") ? panel.getAttribute("data-only").split(",") : null); panel.hidden = false;
     panel.classList.remove("is-in"); void panel.offsetWidth; panel.classList.add("is-in");
     var r = panel.getBoundingClientRect();
     if (r.bottom > window.innerHeight || r.top < 0) panel.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "nearest" });

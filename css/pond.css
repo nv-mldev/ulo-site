@@ -291,3 +291,12 @@
   .lwall__row .lwall__panel { margin: 2px 0 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .lb, .lwall__panel.is-in { transition: none; animation: none; } }
+
+/* the ritual window's own wall: what this ritual is made from */
+.rw__made { margin-top: 34px; }
+.rw__madesub { font-size: 17px; color: var(--ink-soft); margin-top: 6px; }
+.rw__made .lwall { margin-top: 14px; }
+.rw__made .lb, .rw__made .lf { min-height: 128px; }
+.rw__made .lb__niche { width: 62px; height: 62px; }
+.rw__made .lwall__panel { margin-top: 12px; }
+.rw__made .lp__nm { font-size: 26px; }
