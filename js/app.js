@@ -629,22 +629,21 @@
     '<path class="wave__b" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/><path class="wave__f" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/></svg>';
 
   function chooser(seq) {
-    /* The kulam seen from the top of its steps: five laterite terraces as
-       nested squares, tilted a little away from you, the water in the middle.
-       Each terrace is a ritual; its name is on the near edge of its step. */
-    var order = (D.home.kadavu || []).map(ritual).filter(Boolean), steps = order.length ? order : seq, N = steps.length;
-    return '<div class="aer" style="--n:' + N + '"><div class="aer__tilt">' +
+    /* The rituals as five stones on the pond, from the face (1) to head to
+       toe (5): the further along, the deeper the bath. One tap opens one. */
+    var order = (D.home.kadavu || []).map(ritual).filter(Boolean), steps = order.length ? order : seq;
+    return '<div class="stones" role="group" aria-label="' + esc(D.home.chooserCaption || "Rituals") + '">' +
       steps.map(function (r, k) {
         var on = flowClicked && r.id === flowSel, ps = chosen(r);
-        return '<button type="button" class="aer__r' + (on ? " is-sel" : "") + '" style="--k:' + k + '" data-rw="' + r.id + '" aria-haspopup="dialog">' +
-          '<span class="aer__lbl"><b aria-hidden="true">' + (k + 1) + "</b><span>" + esc(r.name) + "</span><small>" + esc(r.when || "") + "</small>" +
-          '<span class="aer__drops" aria-hidden="true">' + ps.map(drop).join("") + "</span></span></button>";
-      }).join("") +
-      '<div class="aer__water" style="--k:' + N + '" aria-hidden="true"><canvas class="ripple" data-ripple="pond"></canvas>' +
-        '<i class="aer__lily" style="--x:22%;--y:30%;--s:1"></i><i class="aer__lily" style="--x:66%;--y:62%;--s:.8"></i></div>' +
-      "</div></div>" +
-      '<p class="kulam__hint">' + esc(D.home.kadavuTop || "") + "</p>";
+        return '<button type="button" class="stone' + (on ? " is-sel" : "") + '" style="--k:' + k + '" data-rw="' + r.id + '" aria-haspopup="dialog">' +
+          '<b class="stone__no" aria-hidden="true">' + (k + 1) + "</b>" +
+          '<span class="stone__nm">' + esc(r.name) + "</span>" +
+          (r.local ? '<span class="stone__local" lang="' + esc(B.localLang || "ml") + '">' + esc(r.local) + "</span>" : "") +
+          '<span class="stone__for">' + esc(r.when || "") + "</span>" +
+          '<span class="stone__drops" aria-hidden="true">' + ps.map(drop).join("") + "</span></button>";
+      }).join("") + "</div>";
   }
+
 
 
 
@@ -713,7 +712,7 @@
     var dlg = document.getElementById("ritual-win");
     if (!dlg || !r) return;
     flowSel = r.id; flowClicked = true;
-    document.querySelectorAll(".pick__c, .aer__r").forEach(function (c) {
+    document.querySelectorAll(".pick__c, .stone").forEach(function (c) {
       c.classList.toggle("is-sel", c.getAttribute("data-rw") === r.id);
       var dots = c.querySelector(".pick__dots"), rr = ritual(c.getAttribute("data-rw"));
       if (dots && rr) dots.innerHTML = chosen(rr).map(drop).join("");
@@ -1072,7 +1071,8 @@
     var ed = (D.collections || []).filter(function (c) { return c.current; })[0] || (D.collections || [])[0];
     var edCount = ed ? D.products.filter(function (p) { return p.collection === ed.id; }).length : 0;
     var ph = D.home.philosophy;
-    var html = '<section class="hero stock"><canvas class="ripple ripple--hero" data-ripple="hero" aria-hidden="true"></canvas><div class="wrap hero__in">' +
+    var html = '<div class="pondbg" aria-hidden="true"><canvas class="ripple" data-ripple="page"></canvas></div>' +
+      '<section class="hero stock"><div class="wrap hero__in">' +
         LOGO.lockup(B.name, B.triad) +
         '<div class="hero__txt">' + (ph
           ? '<p class="label hero__line">' + esc(ph.label) + '</p><h1 class="hero__h hero__h--ph"><span class="sr">' + esc(B.name) + ". </span>" + esc(ph.title) + "</h1>" +

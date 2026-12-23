@@ -96,6 +96,7 @@
     }
     function frame(now) {
       if (!running) return;
+      if (!canvas.isConnected) { self.stop(); return; }     /* the page moved on */
       if (now - last > 15) {
         last = now;
         if (now > rainAt) { drop(0.08 + Math.random() * 0.84, 0.1 + Math.random() * 0.8, 2 + (Math.random() * 2 | 0), 70 + Math.random() * 120); rainAt = now + (opts.rain || 1400) * (0.5 + Math.random()); }
@@ -107,14 +108,19 @@
     size();
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) wake(); else running = false; }).observe(host);
     if (window.ResizeObserver) new ResizeObserver(size).observe(host);
-    var lastMove = 0;
-    host.addEventListener("pointermove", function (e) {
+    /* the page's water hears the pointer anywhere; a smaller pond only over itself */
+    var ear = opts.everywhere ? document : host, lastMove = 0;
+    function onMove(e) {
+      if (!canvas.isConnected) return;
       var now = performance.now(); if (now - lastMove < 40) return; lastMove = now;
       var r = host.getBoundingClientRect(); self.drop((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, false);
-    });
-    host.addEventListener("pointerdown", function (e) {
+    }
+    function onDown(e) {
+      if (!canvas.isConnected) return;
       var r = host.getBoundingClientRect(); self.drop((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, true);
-    });
+    }
+    ear.addEventListener("pointermove", onMove); ear.addEventListener("pointerdown", onDown);
+    self.stop = function () { running = false; ear.removeEventListener("pointermove", onMove); ear.removeEventListener("pointerdown", onDown); };
   }
 
   /* Start the water on any new canvas the page draws. */
@@ -122,8 +128,8 @@
   function scan() {
     document.querySelectorAll("canvas[data-ripple]:not([data-on])").forEach(function (c) {
       c.setAttribute("data-on", "");
-      var w = c.getAttribute("data-ripple") === "hero"
-        ? new Water(c, { scale: 5, rain: 1300, light: .75, max: 58 })
+      var kind = c.getAttribute("data-ripple");
+      var w = kind === "page" ? new Water(c, { scale: 6, rain: 900, light: .7, max: 52, everywhere: true })
         : new Water(c, { scale: 3, rain: 1100, light: .9, max: 80 });
       if (c.getAttribute("data-ripple") === "pond") pond = w;
     });
@@ -133,13 +139,8 @@
 
   /* The kulam: a tap on a step drops a stone into its water; the mouse tilts it a little. */
   document.addEventListener("pointerdown", function (e) {
-    var r = e.target.closest && e.target.closest(".aer__r");
+    var r = e.target.closest && e.target.closest(".stone");
     if (r && pond) pond.drop(0.5 + (Math.random() - .5) * .3, 0.5 + (Math.random() - .5) * .3, true);
   });
-  document.addEventListener("pointermove", function (e) {
-    var t = e.target.closest && e.target.closest(".aer"); if (!t || e.pointerType !== "mouse") return;
-    var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    t.style.setProperty("--ry", (x * 6).toFixed(2) + "deg"); t.style.setProperty("--rx", (-y * 4).toFixed(2) + "deg");
-  });
-  document.addEventListener("pointerleave", function () {}, true);
+
 })();
