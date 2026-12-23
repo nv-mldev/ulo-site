@@ -637,8 +637,8 @@
       '<p class="kulam__hint">' + esc(D.home.kadavuTop || "") + "</p>" +
       /* the same five, as plain buttons, for anyone who would rather not tap the picture */
       '<div class="kulam__list" role="group" aria-label="' + esc(D.home.chooserCaption || "Rituals") + '">' +
-      (order.length ? order : seq).map(function (r) {
-        return '<button type="button" class="kulam__b" data-rw="' + r.id + '" aria-haspopup="dialog"><span>' + esc(r.name) + "</span><small>" + esc(r.when || "") + "</small></button>";
+      (order.length ? order : seq).map(function (r, n) {
+        return '<button type="button" class="kulam__b" data-rw="' + r.id + '" aria-haspopup="dialog"><b class="kulam__no" aria-hidden="true">' + (n + 1) + "</b><span>" + esc(r.name) + "</span><small>" + esc(r.when || "") + "</small></button>";
       }).join("") + "</div>";
   }
 
@@ -717,8 +717,12 @@
       var order = (D.home.kadavu || []).map(ritual).filter(Boolean);
       var steps = order.length ? order : sequence();
       var W = el.clientWidth || 360;
-      if (el._w === W && el.firstChild) return;
-      el._w = W; el.innerHTML = kulamSvg(steps, W);
+      if (el._k3 === "on") return;                       /* the 3D kulam has taken over */
+      if (el._w !== W || !el.firstChild) { el._w = W; el.innerHTML = kulamSvg(steps, W); }
+      /* then the real 3D kulam, where the device can draw it */
+      if (window.kulam3d && !el._k3) window.kulam3d(el, { steps: steps.map(function (r) {
+        return { id: r.id, name: r.name, when: r.when, drops: chosen(r).map(function (p) { return (D.stocks && D.stocks[p.stock]) || p.stock || ""; }) };
+      }) });
       if (!el._ro && window.ResizeObserver) { el._ro = new ResizeObserver(function () { if (el.clientWidth !== el._w) drawKulams(); }); el._ro.observe(el); }
     });
   }
@@ -793,7 +797,7 @@
     var dlg = document.getElementById("ritual-win");
     if (!dlg || !r) return;
     flowSel = r.id; flowClicked = true;
-    document.querySelectorAll(".pick__c, .kstep, .kl__step, .kulam__b").forEach(function (c) {
+    document.querySelectorAll(".pick__c, .kstep, .kl__step, .kulam__b, .k3__lbl").forEach(function (c) {
       c.classList.toggle("is-sel", c.getAttribute("data-rw") === r.id);
       var dots = c.querySelector(".pick__dots"), rr = ritual(c.getAttribute("data-rw"));
       if (dots && rr) dots.innerHTML = chosen(rr).map(drop).join("");

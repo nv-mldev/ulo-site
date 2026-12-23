@@ -300,3 +300,30 @@
 .rw__made .lb__niche { width: 62px; height: 62px; }
 .rw__made .lwall__panel { margin-top: 12px; }
 .rw__made .lp__nm { font-size: 26px; }
+
+/* ============ the kulam in 3D (kulam3d.js) ============ */
+.kulam--3d { margin-top: 10px; }
+.k3 { position: relative; user-select: none; -webkit-user-select: none; }
+.k3__c { display: block; touch-action: pan-y; cursor: grab; border-radius: 4px; }
+.k3__c:active { cursor: grabbing; }
+.k3__lbls { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.k3__lbl {
+  position: absolute; left: 0; top: 0; pointer-events: auto; display: inline-flex; align-items: center; gap: 0;
+  height: 34px; min-width: 34px; padding: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  border: 2px solid #fbf3e6; background: rgba(78, 32, 16, .88); color: #fbf3e6;
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, .45); transition: background .2s, padding .2s;
+}
+.k3__no { display: grid; place-items: center; width: 30px; font: 600 15px/1 var(--sans); }
+.k3__nm { max-width: 0; overflow: hidden; font: 400 17px/1 var(--serif); transition: max-width .3s, padding .3s; }
+.k3__lbl:hover .k3__nm, .k3__lbl.is-hot .k3__nm, .k3__lbl.is-sel .k3__nm { max-width: 10em; padding-right: 12px; }
+.k3__lbl:hover, .k3__lbl.is-hot { background: rgba(120, 52, 26, .95); z-index: 2; }
+.k3__lbl.is-sel { background: var(--pond); z-index: 1; }
+.k3__ctr { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; align-items: center; gap: 12px; pointer-events: none; }
+.k3__turn { pointer-events: auto; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .8); background: rgba(22, 51, 42, .72); color: #fff; font-size: 22px; cursor: pointer; }
+.k3__turn:hover { background: var(--pond); }
+.k3__tip { font: italic 400 14px/1.2 var(--serif); color: #fff; background: rgba(22, 51, 42, .55); padding: 6px 12px; border-radius: 999px; }
+@media (max-width: 639px) { .k3__tip { display: none; } .k3__lbl { height: 28px; min-width: 28px; border-width: 1.5px; } .k3__no { width: 25px; font-size: 13px; } }
+.kulam__b { grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; }
+.kulam__b .kulam__no { grid-row: span 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--laterite); color: #fbf3e6; font: 600 13px/1 var(--sans); }
+.kulam__b span, .kulam__b small { grid-column: 2; justify-self: start; }
+.kulam__b:hover .kulam__no, .kulam__b.is-sel .kulam__no { background: #fbf3e6; color: var(--laterite-d); }
