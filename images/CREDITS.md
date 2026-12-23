@@ -6,3 +6,5 @@
 - kokum.jpg: Phadke09, Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Garcinia_indica_fruit.jpg (resized to 1200 px; shows kokum fruit)
 - green-gram.jpg: Sanjay Acharya, Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Green_Mung_Beans.jpg (resized to 1200 px)
 - supriya.jpg: own photo, Supriya AR.
+- robusta-coffee.jpg: Dinesh Valke, Wikimedia Commons, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Coffea_canephora_Pierre_ex_A.Froehner_(49093833872).jpg (resized to 1200 px)
+- mango-butter.jpg: Salil Kumar Mukherjee, Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:%27Chaunsa%27_mango_stone_(seed).jpg (cropped and resized to 900x1200; shows a mango stone)

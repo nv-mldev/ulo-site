@@ -56,7 +56,8 @@ window.ULO = {
     sandal:   "#b58a5c",
     rose:     "#e6c3c1",              // Podi: light pink powder (green gram, hibiscus and rose petals)
     shankhu:  "#5b3f8c",              // Poovu: the violet of the butterfly pea gel
-    bark:     "#4a4433"
+    bark:     "#4a4433",
+    coffee:   "#4b2e22"               // Kaappi: roasted coffee and cocoa
   },
 
   /* ------------------------------------------------------------------
@@ -89,7 +90,8 @@ window.ULO = {
   ------------------------------------------------------------------ */
   whens: [
     { id: "daily",  name: "Daily" },
-    { id: "weekly", name: "Once a week" },
+    { id: "weekly", name: "Each week" },
+    { id: "night",  name: "At night" },
     { id: "after",  name: "After the bath" }
   ],
   scents: [
@@ -98,6 +100,8 @@ window.ULO = {
     { id: "cardamom",  name: "Cardamom" },
     { id: "rose-geranium", name: "Rose geranium" },
     { id: "vanilla",   name: "Vanilla" },
+    { id: "coffee",    name: "Coffee" },
+    { id: "ramacham",  name: "Ramacham" },
     { id: "unscented", name: "Unscented" }
   ],
 
@@ -106,7 +110,8 @@ window.ULO = {
   categories: [
     { id: "body", name: "Body" },
     { id: "face", name: "Face" },
-    { id: "hair", name: "Hair" }
+    { id: "hair", name: "Hair" },
+    { id: "feet", name: "Feet" }
   ],
 
   /* ------------------------------------------------------------------
@@ -151,7 +156,17 @@ window.ULO = {
       note: "Velichenna, the oil of every Keralam bath. We use it refined in the balms, and its light, liquid part in Enna.",
       photo: { src: "images/coconut-oil.jpg", alt: "A glass jar of white, set coconut oil with a small wooden scoop", w: 1200, h: 800,
                credit: "Stock photograph by Greek Food Ta Mystika, CC0, via Wikimedia Commons",
-               href: "https://commons.wikimedia.org/wiki/File:Coconut-oil-on-wooden-spoon.jpg" } }
+               href: "https://commons.wikimedia.org/wiki/File:Coconut-oil-on-wooden-spoon.jpg" } },
+    { id: "robusta-coffee", name: "Robusta coffee", local: "കാപ്പി",
+      note: "Robusta is the coffee of the Wayanad hills. We use it dry and finely ground, never brewed.",
+      photo: { src: "images/robusta-coffee.jpg", alt: "A robusta coffee bush with clusters of green and red coffee cherries", w: 1200, h: 900,
+               credit: "Dinesh Valke, CC BY-SA 2.0, via Wikimedia Commons",
+               href: "https://commons.wikimedia.org/wiki/File:Coffea_canephora_Pierre_ex_A.Froehner_(49093833872).jpg" } },
+    { id: "mango-butter", name: "Mango butter", local: "മാങ്ങയണ്ടി",   // maangayandi, the mango stone
+      note: "Every Keralam yard has a mango tree. The butter is pressed from the kernel inside the mango stone, the maangayandi.",
+      photo: { src: "images/mango-butter.jpg", alt: "A mango stone, its golden fibres dried, on a grey surface", w: 900, h: 1200,
+               credit: "Mango stone. Salil Kumar Mukherjee, CC BY-SA 4.0, via Wikimedia Commons",
+               href: "https://commons.wikimedia.org/wiki/File:%27Chaunsa%27_mango_stone_(seed).jpg" } }
   ],
 
   /* ------------------------------------------------------------------
@@ -410,6 +425,69 @@ window.ULO = {
         "Melts sooner than Venna in a warm room.",
         "Contains coconut and cardamom essential oil."
       ]
+    },
+    {
+      id: "kaappi",
+      name: "Kaappi",
+      local: "കാപ്പി",
+      descriptor: "Coffee, cocoa and kokum body scrub",
+      format: "Water-free scrub. Rinse-off, for the body.",
+      pack: "Wide-mouthed glass jar",          // PLACEHOLDER: size not set
+      when: "weekly",
+      scent: "coffee",
+      category: "body",
+      collection: "neeratu",
+      status: "coming",
+      statusNote: "Kaappi is still being made at the bench.",
+      price: null,                            // PLACEHOLDER
+      stock: "coffee",
+      art: "seed",
+      short: "Kaappi is coffee, and in Keralam the Wayanad hills grow robusta in the shade of their trees. Our scrub is finely ground robusta and cocoa in kokum butter, with green gram and oat flour, so it polishes the skin and rinses away clean.",
+      steps: [
+        { verb: "Scoop",   text: "A heaped tablespoon, with a dry spoon." },
+        { verb: "Circle",  text: "Light circles over damp skin." },
+        { verb: "Wait",    text: "Leave it a minute." },
+        { verb: "Rinse",   text: "Rinse with lukewarm water. Two or three times a week, not on a Chamba day." }
+      ],
+      main: ["robusta-coffee", "kokum", "green-gram"],
+      cautions: [
+        "Body only. Not on broken, freshly shaved or sunburnt skin.",
+        "Makes the floor slippery: rinse it, and let the drain run.",
+        "Can mark light towels and grout.",
+        "Keep water out of the jar.",
+        "Contains coconut, oat and soy."
+      ]
+    },
+    {
+      id: "veru",
+      name: "Veru",
+      local: "വേര്",
+      descriptor: "Mango butter and ramacham heel balm",
+      format: "Rich leave-on balm, made without water. For the heels and feet, at night.",
+      pack: "In a jar",                       // PLACEHOLDER: size not set
+      when: "night",
+      scent: "ramacham",
+      category: "feet",
+      collection: "neeratu",
+      status: "coming",
+      statusNote: "Veru is still being made at the bench.",
+      price: null,                            // PLACEHOLDER
+      stock: "sandal",
+      art: "bark",
+      short: "Veru means root. Ramacham, the root of vetiver, was woven into Keralam mats and fans for its cool, earthy scent. Veru is a thick night balm for dry, rough heels, made on mango butter and beeswax, with ramacham and a touch of clove.",
+      steps: [
+        { verb: "Wash",   text: "Wash and dry the feet at night." },
+        { verb: "Warm",   text: "A small scoop, warmed between dry fingers." },
+        { verb: "Rub",    text: "Rub it into the heels and the dry parts of the feet." },
+        { verb: "Cover",  text: "Put on cotton socks and leave it overnight." }
+      ],
+      main: ["mango-butter"],
+      cautions: [
+        "Feet only. Not on broken or bleeding skin.",
+        "Floors become slippery: wear socks after putting it on.",
+        "Keep water out of the jar.",
+        "Contains beeswax, lanolin (from wool) and clove leaf oil. Not vegan."
+      ]
     }
   ],
 
@@ -629,6 +707,6 @@ window.ULO = {
 
   legal: {
     disclaimer: "Disclaimer: Our products are cosmetics. They clean and condition skin and hair. They do not treat or cure any condition. Most contain coconut; each product's cautions say what it contains. Full ingredient lists, including preservatives, are printed on the pack.",
-    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch (Pexels), and Krzysztof Ziarnek, Sanjay Acharya, Phadke09 and Debuapriyo (Wikimedia Commons, CC BY-SA), and Greek Food Ta Mystika (Wikimedia Commons, CC0). Each is credited under its picture."
+    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch (Pexels), and Krzysztof Ziarnek, Sanjay Acharya, Phadke09, Debuapriyo, Dinesh Valke and Salil Kumar Mukherjee (Wikimedia Commons, CC BY-SA), and Greek Food Ta Mystika (Wikimedia Commons, CC0). Each is credited under its picture."
   }
 };
