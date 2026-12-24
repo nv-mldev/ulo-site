@@ -545,6 +545,7 @@ window.ULO = {
     {
       id: "thechukuli",
       name: "Thechukuli",
+      stock: "coffee",                         // the polish: coffee brown, set apart from Ennum's red
       local: "തേച്ചുകുളി",
       when: "Body polish",
       often: "Once or twice a week",

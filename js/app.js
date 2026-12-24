@@ -351,9 +351,16 @@
       if (bump) { holder.classList.remove("stamp"); void holder.offsetWidth; holder.classList.add("stamp"); }
     });
     document.querySelectorAll("[data-count-sr]").forEach(function (el) { el.textContent = n + (n === 1 ? " item" : " items"); });
+    paintBar();
   }
   function paintButtons() {
+    document.querySelectorAll("[data-step]").forEach(function (el) {
+      var p = product(el.getAttribute("data-step"));
+      if (p) el.innerHTML = stepInner(p);
+    });
+    paintBar();
     document.querySelectorAll("[data-add]").forEach(function (btn) {
+      if (btn.hasAttribute("data-plain")) return;
       var p = product(btn.getAttribute("data-add"));
       if (!p) return;
       var n = cart[p.id];
@@ -381,6 +388,31 @@
     return '<button class="btn ' + (opts.cls || "") + '" type="button" data-add="' + p.id + '"' + (opts.long ? " data-long" : "") +
            ' aria-label="Add ' + esc(p.name) + " to " + esc(CART) + '">Add</button>';
   }
+  /* Add, then − n + : the one control a product card needs. Painted by paintButtons. */
+  function stepper(p) { return '<div class="qtyc" data-step="' + p.id + '">' + stepInner(p) + "</div>"; }
+  function stepInner(p) {
+    var n = cart[p.id] || 0;
+    if (!n) return '<button class="btn btn--block" type="button" data-add="' + p.id + '" data-plain aria-label="Add ' + esc(p.name) + " to " + esc(CART) + '">Add</button>';
+    return '<button type="button" class="qtyc__b" data-qty="-1" data-id="' + p.id + '" aria-label="One less ' + esc(p.name) + '">−</button>' +
+      '<span class="qtyc__n" aria-live="polite"><b>' + n + "</b> added</span>" +
+      '<button type="button" class="qtyc__b" data-qty="1" data-id="' + p.id + '" aria-label="One more ' + esc(p.name) + '">+</button>';
+  }
+  /* A bar along the bottom, on every page but the bath itself, once something is in it. */
+  var barEl = null;
+  function paintBar() {
+    var n = count(), on = n > 0 && ["bath", "list", "pilot"].indexOf(parse().name) < 0;
+    if (!barEl) {
+      if (!on) return;
+      barEl = document.createElement("div");
+      barEl.className = "bathbar";
+      document.body.appendChild(barEl);
+    }
+    barEl.innerHTML = '<span class="bathbar__n"><b>' + n + "</b> " + (n === 1 ? "product" : "products") + " in " + esc(CART.toLowerCase()) + "</span>" +
+      '<a class="btn bathbar__go" href="#/bath">See ' + esc(CART.toLowerCase()) + ' <span aria-hidden="true">→</span></a>';
+    barEl.classList.toggle("is-on", on);
+    document.body.classList.toggle("has-bathbar", on);
+  }
+
   /* The ritual's one big button: everything in its set, as chosen, in one tap. */
   function addSetBtn(r) {
     var ps = chosen(r);
@@ -402,7 +434,7 @@
   }
 
   /* Shop card: a plate of coloured stock with the seal pressed into it. */
-  function card(p) {
+  function card(p, easy) {
     var href = "#/product/" + p.id;
     var meta = [scentName(p), whenName(p)].filter(Boolean).join(" · ");
     return '<article class="card' + (buyable(p) ? "" : " card--coming") + '" style="' + pStock(p) + '">' +
@@ -413,10 +445,12 @@
       '<div class="card__body">' +
         '<h3 class="card__name"><a href="' + href + '">' + esc(p.name) + "</a></h3>" +
         '<p class="card__desc">' + esc(p.descriptor) + "</p>" +
-        (mainOf(p).length ? '<p class="card__ings"><span class="sr">Main ingredients: </span>' + mainOf(p).map(function (i) { return esc(i.name); }).join(" · ") + "</p>" : "") +
+        (!easy && mainOf(p).length ? '<p class="card__ings"><span class="sr">Main ingredients: </span>' + mainOf(p).map(function (i) { return esc(i.name); }).join(" · ") + "</p>" : "") +
         (meta ? '<p class="card__meta">' + esc(meta) + "</p>" : "") +
-        ritualLinks(p) +
-        '<div class="card__buy">' + (buyable(p) ? price(p) + addBtn(p) : '<span class="card__later">Not yet for sale</span>') + "</div>" +
+        (easy ? "" : ritualLinks(p)) +
+        (easy
+          ? '<div class="card__buy card__buy--easy">' + (buyable(p) ? stepper(p) : '<span class="card__later">Not yet for sale</span>') + "</div>"
+          : '<div class="card__buy">' + (buyable(p) ? price(p) + addBtn(p) : '<span class="card__later">Not yet for sale</span>') + "</div>") +
       "</div></article>";
   }
 
@@ -1161,12 +1195,12 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-find]");
     if (!t) return;
-    var v = t.getAttribute("data-find"), sel = v === "clear" ? {} : finderSel(parse().q.f);
+    var v = t.getAttribute("data-find"), sel = v === "clear" || t.classList.contains("ftab") ? {} : finderSel(parse().q.f);
     if (v !== "clear") { var k = v.split(":")[0], id = v.slice(k.length + 1); if (sel[k] === id) delete sel[k]; else sel[k] = id; }
     var f = finderStr(sel);
     history.replaceState(history.state, "", "#/shop" + (f ? "?f=" + f : ""));
     render(true);
-    var again = main.querySelector('[data-find="' + v + '"]') || main.querySelector("#finder .chip");
+    var again = main.querySelector('[data-find="' + v + '"]') || main.querySelector("#finder .ftab, #finder .chip");
     if (again) again.focus({ preventScroll: true });
     var fd = document.getElementById("finder");
     if (fd && fd.getBoundingClientRect().top < 0) fd.scrollIntoView({ block: "start" });
@@ -1269,38 +1303,37 @@
     var sel = finderSel(q.f), picked = Object.keys(sel).length;
     var list = D.products.filter(function (p) { return finderMatch(p, sel); })
       .sort(function (a, b) { return (buyable(b) ? 1 : 0) - (buyable(a) ? 1 : 0); });
-    var colls = (D.collections || []).filter(function (c) { return D.products.some(function (p) { return p.collection === c.id; }); });
 
-    var groups = FINDER.map(function (g) {
-      var opts = g.list().filter(function (x) { return D.products.some(function (p) { return g.has(p, x.id); }); });
-      if (opts.length < 2) return "";
-      return '<div class="find__g" role="group" aria-label="' + esc(g.label) + '"><span class="find__l">' + esc(g.label) + "</span>" +
-        '<div class="find__opts">' + opts.map(function (x) {
-          var on = sel[g.key] === x.id;
-          var n = D.products.filter(function (p) { return g.has(p, x.id); }).length;
-          return '<button type="button" class="chip" data-find="' + g.key + ":" + x.id + '" aria-pressed="' + on + '">' + esc(x.name) + " <small>" + n + "</small></button>";
-        }).join("") + "</div></div>";
-    }).join("");
+    /* The easy shop: rituals first, each a whole set in one tap; then the
+       products, with one simple row of choices (what it is for). */
+    var forOpts = D.categories.filter(function (c) { return D.products.some(function (p) { return p.category === c.id; }); });
+    var tabs = '<button type="button" class="ftab" data-find="clear" aria-pressed="' + !picked + '">All <small>' + D.products.length + "</small></button>" +
+      forOpts.map(function (c) {
+        var n = D.products.filter(function (p) { return p.category === c.id; }).length;
+        return '<button type="button" class="ftab" data-find="c:' + c.id + '" aria-pressed="' + (sel.c === c.id && Object.keys(sel).length === 1) + '">' + esc(c.name) + " <small>" + n + "</small></button>";
+      }).join("");
 
-    var html = '<section class="page-head wrap"><p class="label">Shop</p><h1 class="h-serif h-serif--xl">Everything we make</h1>' +
-      '<p class="lede">' + cap(words(D.products.length)) + " products for the bath. Choose what you are looking for, or tap any product to see it. " + esc(B.priceNote) + "</p></section>";
+    var html = '<section class="page-head wrap shop-head"><p class="label">Shop</p><h1 class="h-serif h-serif--xl">Choose your bath</h1>' +
+      '<p class="lede">The easy way: pick a ritual and add the whole set with one tap. Or add products one at a time, further down. ' + esc(B.priceNote) + "</p></section>";
 
-    html += '<section class="wrap" aria-labelledby="all-h"><h2 class="sr" id="all-h">Products</h2>' +
-      '<div class="find" id="finder"><div class="find__groups">' + groups + "</div>" +
-      '<p class="find__sum" aria-live="polite"><span>' + (picked ? "Showing " + list.length + " of " + D.products.length : "Showing all " + D.products.length) + "</span>" +
-        (picked ? '<button type="button" class="find__clear" data-find="clear">Clear <span aria-hidden="true">×</span></button>' : "") + "</p></div>" +
-      '<div class="grid" id="grid">' + (list.length ? list.map(card).join("")
-        : '<div class="empty"><p class="lede">Nothing matches all of those.</p><button type="button" class="btn btn--ghost" data-find="clear">Clear the choices</button></div>') + "</div></section>";
-
-    html += '<section class="wrap sets-wrap" aria-labelledby="sets-h"><h2 class="label" id="sets-h">Or shop by ritual</h2><div class="sets">' +
+    html += '<section class="wrap easy" aria-labelledby="sets-h"><h2 class="easy__h" id="sets-h"><span class="easy__n">1</span>Pick a ritual</h2><div class="esets">' +
       D.rituals.map(function (r) {
-        var ps = ritualBuyable(r);
-        return '<article class="set stock" style="' + rStock(r) + '"><p class="label">' + esc(r.when || "") + "</p>" +
-          '<h3 class="set__name"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a></h3>" +
-          '<p class="set__with">' + (ps.length ? esc(slotWords(r)) : "Nothing for sale yet") + "</p>" +
-          '<div class="set__act">' + (isOne(r) && ps.length > 1 ? '<a class="btn btn--sm" href="#/ritual/' + r.id + '">Choose one</a>' : addRitualBtn(r, "btn--sm")) +
-          '<a class="more" href="#/ritual/' + r.id + '">The steps <span aria-hidden="true">→</span></a></div></article>';
+        var ps = chosen(r).filter(buyable);
+        return '<article class="eset stock" style="' + rStock(r) + '">' +
+          '<p class="eset__when">' + esc(r.when || "") + (r.often ? " · " + esc(r.often) : "") + "</p>" +
+          '<h3 class="eset__name"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a>" + local(r.local, "eset__local") + "</h3>" +
+          '<ul class="eset__ps">' + chosen(r).map(function (p) {
+            return '<li><i style="' + pStock(p) + '" class="stock" aria-hidden="true"></i>' + esc(p.name) + "</li>";
+          }).join("") + "</ul>" +
+          (ps.length ? '<button class="btn btn--lg eset__add" type="button" data-add-ritual="' + r.id + '" aria-label="Add ' + esc(listNames(ps)) + " to " + esc(CART) + '">' +
+              "Add all " + words(ps.length) + "</button>" : '<p class="eset__later">Not for sale yet</p>') +
+          '<a class="eset__more" href="#/ritual/' + r.id + '">See the steps, or swap a product <span aria-hidden="true">→</span></a></article>';
       }).join("") + "</div></section>";
+
+    html += '<section class="wrap easy" aria-labelledby="all-h"><h2 class="easy__h" id="all-h"><span class="easy__n">2</span>Or pick products one by one</h2>' +
+      '<div class="ftabs" id="finder" role="group" aria-label="What it is for">' + tabs + "</div>" +
+      '<div class="grid grid--easy" id="grid">' + (list.length ? list.map(function (p) { return card(p, true); }).join("")
+        : '<div class="empty"><p class="lede">Nothing matches that.</p><button type="button" class="btn btn--ghost" data-find="clear">Show everything</button></div>') + "</div></section>";
 
     return { title: "Shop", html: html + pilotStrip() };
   };
@@ -1727,7 +1760,9 @@
     var said = function (ps) { return esc(listNames(ps)) + (ps.length > 1 ? " are in " : " is in ") + esc(CART) + "." + link; };
     if (t.hasAttribute("data-add")) {
       var p = product(t.getAttribute("data-add"));
+      var stepEl = t.closest("[data-step]");
       addMany([p.id]); press(t); toast(said([p]));
+      if (stepEl) { var plus = stepEl.querySelector('[data-qty="1"]'); if (plus) plus.focus(); }
     } else if (t.hasAttribute("data-add-ritual")) {
       var ps = chosen(ritual(t.getAttribute("data-add-ritual")));
       addMany(ps.map(function (x) { return x.id; })); press(t); toast(said(ps));
@@ -1757,6 +1792,13 @@
     } else if (t.hasAttribute("data-qty")) {
       var id = t.getAttribute("data-id"), d = +t.getAttribute("data-qty");
       setQty(id, (cart[id] || 0) + d);
+      var inStep = t.closest("[data-step]");
+      if (inStep) {
+        paintButtons();
+        var again = inStep.querySelector('[data-qty="' + d + '"]') || inStep.querySelector("[data-add]");
+        if (again) again.focus();
+        return;
+      }
       render(true);
       refocus(main.querySelector('[data-qty="' + d + '"][data-id="' + id + '"]') ? '[data-qty="' + d + '"][data-id="' + id + '"]' : "h1");
     } else if (t.hasAttribute("data-remove")) {
