@@ -1107,7 +1107,7 @@
   function pilotStrip() {
     return '<section class="band stock band--pilot"><div class="wrap band__in">' +
       '<div class="band__txt"><h2 class="h-serif">' + esc(L.bandTitle) + "</h2>" +
-      "<p>" + esc(L.bandText) + '</p><a class="btn btn--lg" href="#/list">' + esc(L.cta) + "</a></div>" +
+      (L.bandText ? "<p>" + esc(L.bandText) + "</p>" : "") + '<a class="btn btn--lg" href="#/list">' + esc(L.cta) + "</a></div>" +
       stageTrack() + "</div></section>";
   }
 

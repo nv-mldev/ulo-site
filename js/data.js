@@ -730,7 +730,7 @@ window.ULO = {
         note: "We are collecting feedback from the first set of our users.",
         notice: ["Not on sale yet. We are still trialling these at home.", "No payment is taken."],
         bandTitle: "We are at the home trial stage",
-        bandText: "The products are still being trialled at home and have not been lab-tested. Leave your name and contact details and we will inform you when they are ready. This is only a list: nothing is on sale and no payment is taken.",
+        bandText: "",
         listTitle: "Tell me when it opens",
         listBody: "Nothing is for sale yet. We are a new company and the products are still being trialled at home; they have not been lab-tested. After the home trials comes a bench test, then a small pilot, then sale. We cannot yet say when. Leave your name and WhatsApp number and we will message you when you can buy.",
         done: "We will message {phone} when you can buy. Nothing has been charged, and nothing is on sale yet."
