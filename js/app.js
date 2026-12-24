@@ -1135,7 +1135,7 @@
         "</div></div>" +
         (ph && ph.principles ? '<ul class="wrap ethos">' + ph.principles.map(function (x, i) {
           return '<li style="--i:' + i + '">' + (ETHOS_ICON[x.icon] ? '<span class="ethos__i" aria-hidden="true">' + ETHOS_ICON[x.icon] + "</span>" : "") +
-            '<div><p class="ethos__t">' + esc(x.title) + '</p><p class="ethos__x">' + esc(x.text) + "</p></div></li>"; }).join("") + "</ul>" : "") +
+            '<div><p class="ethos__t">' + esc(x.title) + "</p>" + (x.text ? '<p class="ethos__x">' + esc(x.text) + "</p>" : "") + "</div></li>"; }).join("") + "</ul>" : "") +
       "</section>";
 
     if (ed) {

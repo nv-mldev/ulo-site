@@ -631,3 +631,7 @@ body.has-bathbar { padding-bottom: 90px; }
 .foot__more summary::after { content: "+"; font-size: 15px; text-decoration: none; }
 .foot__more[open] summary::after { content: "−"; }
 .foot__more p { margin-top: 8px; }
+
+/* the three promises: icon and a short title only */
+.ethos li { align-items: center; }
+.ethos__t { font-size: 15px; letter-spacing: .1em; }

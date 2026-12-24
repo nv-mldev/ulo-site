@@ -611,9 +611,10 @@ window.ULO = {
       lead: "A bath that brings you back to your body, the way it was done at home in Keralam.",
       text: "",                                 // the longer story lives on the Our story page
       principles: [
-        { icon: "home", title: "Not Ayurveda as a word", text: "How it was practised in ordinary households, by women who never called it anything." },
-        { icon: "leaf", title: "True to the ingredients", text: "Modern cosmetic science only where it helps: a mild cleanser, water-free formulas, a gentle preservative." },
-        { icon: "hand", title: "Made by hand", text: "In small batches in Thiruvananthapuram." }
+        // titles only on the home page; the longer words are on the Our story page ("How we make them")
+        { icon: "home", title: "Home recipes, not Ayurveda" },
+        { icon: "leaf", title: "True to the ingredients" },
+        { icon: "hand", title: "Made by hand in Thiruvananthapuram" }
       ]
     },
     sub: "Things for the bath, each with the ritual that goes with it: what to use, how to use it, and in its right order. Choose a ritual and everything it needs comes with it.",   // PROVISIONAL
@@ -654,7 +655,8 @@ window.ULO = {
                "Kaappi: coffee and cocoa scrub for the body"] },
       { title: "How we make them",
         text: ["We stay as close as we can to the original ingredients. Modern cosmetic science comes in only where it helps: a mild cleanser in place of harsh soap, water-free formulas that do not spoil, and a gentle preservative where one is needed.",
-               "We are not selling Ayurveda as a label. This is how the bath was done in ordinary Keralam homes, by women who never called it anything."] },
+               "We are not selling Ayurveda as a label. This is how the bath was done in ordinary Keralam homes, by women who never called it anything.",
+               "We make them by hand, in small batches, in Thiruvananthapuram."] },
       { title: "Where we are now",
         text: ["We are trying the products at home with our first users and collecting their feedback. They have not been lab-tested yet, and nothing is for sale. We will sell only once the cosmetic manufacturing licence is issued and the products have passed safety and stability testing."],
         track: true },
