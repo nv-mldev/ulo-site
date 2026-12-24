@@ -612,7 +612,7 @@ window.ULO = {
       text: "",                                 // the longer story lives on the Our story page
       principles: [
         // titles only on the home page; the longer words are on the Our story page ("How we make them")
-        { icon: "home", title: "Home recipes, not Ayurveda" },
+        { icon: "home", title: "Home recipes" },
         { icon: "leaf", title: "True to the ingredients" },
         { icon: "hand", title: "Handmade" }
       ]
