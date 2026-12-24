@@ -779,6 +779,6 @@ window.ULO = {
 
   legal: {
     disclaimer: "Disclaimer: Our products are cosmetics. They clean and condition skin and hair. They do not treat or cure any condition. Most contain coconut; each product's cautions say what it contains. Full ingredient lists, including preservatives, are printed on the pack.",
-    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch (Pexels), and Krzysztof Ziarnek, Sanjay Acharya, Phadke09, Debuapriyo and Salil Kumar Mukherjee (Wikimedia Commons, CC BY-SA), Alex Lomas (Wikimedia Commons, CC BY) and Greek Food Ta Mystika (Wikimedia Commons, CC0). Each is credited under its picture."
+    photos: "Photographs by Roberto Muñoz and Polina Tankilevitch (Pexels), and Krzysztof Ziarnek, Sanjay Acharya, Phadke09, Debuapriyo, Salil Kumar Mukherjee and Riyasa hilmy (Wikimedia Commons, CC BY-SA), Alex Lomas (Wikimedia Commons, CC BY) and Greek Food Ta Mystika (Wikimedia Commons, CC0). Each is credited under its picture; the water-lily pads under the rituals are Riyasa hilmy's."
   }
 };

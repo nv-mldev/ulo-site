@@ -8,3 +8,4 @@
 - supriya.jpg: own photo, Supriya AR.
 - mango-butter.jpg: Salil Kumar Mukherjee, Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:%27Chaunsa%27_mango_stone_(seed).jpg (cropped and resized to 900x1200; shows a mango stone)
 - arabica-coffee.jpg: Alex Lomas, Wikimedia Commons, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Coffea_arabica_(3307537718).jpg (resized to 1200 px)
+- lily-pad-1.webp to lily-pad-4.webp: Riyasa hilmy, Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Blending_with_the_green.jpg (one pad cut out of the pond, a small brown spot at its centre softened, resized to 640 px; versions 2-4 are the same pad flipped or turned). Shared under the same licence.
