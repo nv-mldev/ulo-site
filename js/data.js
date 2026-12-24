@@ -613,8 +613,8 @@ window.ULO = {
       principles: [
         // titles only on the home page; the longer words are on the Our story page ("How we make them")
         { icon: "home", title: "Home recipes" },
-        { icon: "leaf", title: "True to the ingredients" },
-        { icon: "hand", title: "Handmade" }
+        { icon: "leaf", title: "True ingredients" },
+        { icon: "hand", title: "Hand made" }
       ]
     },
     sub: "Things for the bath, each with the ritual that goes with it: what to use, how to use it, and in its right order. Choose a ritual and everything it needs comes with it.",   // PROVISIONAL
