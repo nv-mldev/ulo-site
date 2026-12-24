@@ -444,7 +444,7 @@
       "</a>" +
       '<div class="card__body">' +
         '<h3 class="card__name"><a href="' + href + '">' + esc(p.name) + "</a></h3>" +
-        '<p class="card__desc">' + esc(p.descriptor) + "</p>" +
+        '<p class="card__desc">' + esc(p.descriptor) + "</p>" + where(p) +
         (!easy && mainOf(p).length ? '<p class="card__ings"><span class="sr">Main ingredients: </span>' + mainOf(p).map(function (i) { return esc(i.name); }).join(" · ") + "</p>" : "") +
         (meta ? '<p class="card__meta">' + esc(meta) + "</p>" : "") +
         (easy ? "" : ritualLinks(p)) +
@@ -461,7 +461,7 @@
     return '<li class="row' + (opts.current ? " is-current" : "") + '">' +
       '<a class="row__seal stock" style="' + pStock(p) + '" href="' + href + '" tabindex="-1" aria-hidden="true">' + sealSmall() + "</a>" +
       '<div class="row__txt"><a class="row__name" href="' + href + '">' + esc(p.name) + local(p.local) + "</a>" +
-      '<span class="row__desc">' + esc(p.descriptor) + (scentName(p) ? " · " + esc(scentName(p)) : "") + "</span>" +
+      '<span class="row__desc">' + esc(p.descriptor) + (scentName(p) ? " · " + esc(scentName(p)) : "") + "</span>" + where(p) +
       (opts.verbs && v.length ? '<span class="row__verbs">' + v.map(esc).join(' <span aria-hidden="true">›</span> ') + "</span>" : "") + "</div>" +
       addBtn(p, { cls: "btn--sm" }) + "</li>";
   }
@@ -663,8 +663,13 @@
      their labels are `ritualRows` in data.js. */
   /* A drop of water in a product's colour: the pond theme's mark for "a product". */
   function drop(p) {
-    return '<i class="drop" style="' + pStock(p) + '"><svg viewBox="0 0 20 26" aria-hidden="true" focusable="false">' +
-      '<path d="M10 1C10 1 2 11 2 16.6a8 8 0 0 0 16 0C18 11 10 1 10 1Z"/><ellipse cx="7" cy="16" rx="1.8" ry="3" transform="rotate(-20 7 16)"/></svg></i>';
+    return '<i class="drop" style="' + pStock(p) + '"></i>';
+  }
+  /* Where a product is used, said plainly on every card and step (feedback, 23 Dec). */
+  var WHERE = { face: "Face only", body: "Body only", hair: "Hair", feet: "Feet only" };
+  function where(p, cls) {
+    var w = WHERE[p.category];
+    return w ? '<span class="where where--' + p.category + (cls ? " " + cls : "") + '">' + w + "</span>" : "";
   }
   /* A flowing water arrow: a wave, with water running along it. */
   var WAVE_H = '<svg class="wave wave--h" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
@@ -717,7 +722,7 @@
         '<a class="flow__disc stock" href="' + href + '" tabindex="-1" aria-hidden="true">' + seal(p) + '<span class="flow__num">' + (i + 1) + "</span></a>" +
         '<div class="rw__txt">' + (others.length ? '<p class="rw__pick">Step ' + (i + 1) + " · Pick one: " + esc(slotBuyable(sl).map(function (q) { return q.name; }).join(" or ")) + "</p>" : "") +
           '<a class="rw__nm" href="' + href + '">' + esc(p.name) + "</a>" + local(p.local, "rw__local") +
-          '<p class="rw__desc">' + esc(p.descriptor) + "</p>" +
+          '<p class="rw__desc">' + esc(p.descriptor) + "</p>" + where(p) +
           (i === 0 ? '<p class="rw__first">' + rwStep(p) + "</p>" : "") +
           '<div class="rw__btns">' + addBtn(p, { cls: "btn--sm" }) +
           others.map(function (q) {
@@ -1314,7 +1319,8 @@
       }).join("");
 
     var html = '<section class="page-head wrap shop-head"><p class="label">Shop</p><h1 class="h-serif h-serif--xl">Choose your bath</h1>' +
-      '<p class="lede">The easy way: pick a ritual and add the whole set with one tap. Or add products one at a time, further down. ' + esc(B.priceNote) + "</p></section>";
+      '<p class="lede">The easy way: pick a ritual and add the whole set with one tap. Or add products one at a time, further down. ' + esc(B.priceNote) + "</p>" +
+      '<p class="shop-names">Our names are Malayalam, the language of Keralam. Each one comes with its meaning in English.</p></section>';
 
     html += '<section class="wrap easy" aria-labelledby="sets-h"><h2 class="easy__h" id="sets-h"><span class="easy__n">1</span>Pick a ritual</h2><div class="esets">' +
       D.rituals.map(function (r) {
@@ -1323,7 +1329,7 @@
           '<p class="eset__when">' + esc(r.when || "") + (r.often ? " · " + esc(r.often) : "") + "</p>" +
           '<h3 class="eset__name"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a>" + local(r.local, "eset__local") + "</h3>" +
           '<ul class="eset__ps">' + chosen(r).map(function (p) {
-            return '<li><i style="' + pStock(p) + '" class="stock" aria-hidden="true"></i>' + esc(p.name) + "</li>";
+            return '<li><i style="' + pStock(p) + '" class="stock" aria-hidden="true"></i><span>' + esc(p.name) + ' <small>' + esc(p.descriptor) + "</small></span></li>";
           }).join("") + "</ul>" +
           (ps.length ? '<button class="btn btn--lg eset__add" type="button" data-add-ritual="' + r.id + '" aria-label="Add ' + esc(listNames(ps)) + " to " + esc(CART) + '">' +
               "Add all " + words(ps.length) + "</button>" : '<p class="eset__later">Not for sale yet</p>') +
@@ -1354,7 +1360,7 @@
       '<h1 class="pdp__name">' + esc(p.name) + "</h1>" +
       '<p class="pdp__desc">' + esc(p.descriptor) + "</p>" +
       '<p class="pdp__short">' + esc(p.short || "") + "</p>" +
-      '<ul class="pills">' + [whenName(p), scentName(p), p.pack].filter(Boolean).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+      '<ul class="pills">' + [WHERE[p.category], whenName(p), scentName(p), p.pack].filter(Boolean).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
       (buyable(p)
         ? '<div class="pdp__cta">' + price(p) + addBtn(p, { cls: "btn--lg", long: true }) + "</div>" +
           '<p class="fine">' + esc(B.priceNote) + " " + esc((L.notice || [])[0] || "") + "</p>"
