@@ -23,7 +23,7 @@ window.ULO = {
     stock: "khaki",                           // the brand's own paper colour (hero, pilot card)
     parent: "House of Raadha LLP",                        // parent company, shown in the footer
     parentNote: "Supriya is starting House of Raadha LLP to bring her mother's ideas to life.",  // PLACEHOLDER wording from the founders
-    proprietor: "Supriya",
+    company: "House of Raadha LLP",           // the legal entity: an LLP, so no proprietor (footer and ©)
     location: "Vellayani, Thiruvananthapuram, Keralam, India",
     email: "hello@ulobodycare.com",           // PLACEHOLDER: mailbox not confirmed
     whatsapp: "917994116171",                 // orders and the list go to the Ulo bot (same number as the guide)

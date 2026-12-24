@@ -1616,10 +1616,12 @@
     document.getElementById("foot").innerHTML =
       '<div class="wrap foot__in"><div class="foot__brand">' + LOGO.lockup(B.name, B.triad) + '<p class="foot__tag">' + esc(B.tagline) + "</p></div>" +
       '<nav class="foot__nav" aria-label="Footer"><a href="#/shop">Shop</a><a href="#/ingredients">Ingredients</a><a href="#/rituals">Rituals</a><a href="#/story">Our story</a><a href="#/bath">' + esc(B.cartName) + '</a><a href="#/list">' + esc(L.cta) + "</a></nav>" + guideBlock() +
-      '<div class="foot__legal">' + (B.parent ? "<p>" + esc(B.name) + " is a " + esc(B.parent) + " brand." + (B.parentNote ? " " + esc(B.parentNote) : "") + "</p>" : "") + "<p>" + esc(B.name) + "™ · Proprietor: " + esc(B.proprietor) + " · " + esc(B.location) + "</p>" +
-      "<p>Write to " + esc(B.proprietor.split(" ")[0]) + ': <a href="mailto:' + esc(B.email) + '">' + esc(B.email) + "</a></p>" +
-      "<p>" + esc(D.legal.disclaimer) + "</p><p>" + esc(D.legal.photos) + "</p>" +
-      "<p>© " + B.copyrightYear + " " + esc(B.proprietor) + " · " + esc(B.domain) + ' · <a href="privacy.html">Privacy</a></p></div></div>';
+      '<div class="foot__legal">' +
+        "<p>" + esc(B.name) + "™ is a brand of " + esc(B.company) + " · " + esc(B.location) + ' · <a href="mailto:' + esc(B.email) + '">' + esc(B.email) + "</a></p>" +
+        '<details class="foot__more"><summary>Disclaimer and credits</summary>' +
+          (B.parentNote ? "<p>" + esc(B.parentNote) + "</p>" : "") +
+          "<p>" + esc(D.legal.disclaimer) + "</p><p>" + esc(D.legal.photos) + "</p></details>" +
+        "<p>© " + B.copyrightYear + " " + esc(B.company) + " · " + esc(B.domain) + ' · <a href="privacy.html">Privacy</a></p></div></div>';
   }
 
   /* ============================== router =============================== */

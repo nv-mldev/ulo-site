@@ -624,3 +624,10 @@ body.has-bathbar { padding-bottom: 90px; }
 .rw__line--rip, .rw.is-playing .rw__line--rip { height: 40px; }
 .rip3 path { stroke-width: 2.4; }
 @media (max-width: 759px) { .rw__line--rip, .rw.is-playing .rw__line--rip { width: 40px; height: 66px; } .rip3 { width: 52px; height: 32px; } }
+
+/* footer: the legal small print folded under one line (24 Dec) */
+.foot__more summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.foot__more summary::-webkit-details-marker { display: none; }
+.foot__more summary::after { content: "+"; font-size: 15px; text-decoration: none; }
+.foot__more[open] summary::after { content: "−"; }
+.foot__more p { margin-top: 8px; }
