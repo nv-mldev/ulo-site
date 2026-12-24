@@ -601,3 +601,26 @@ body.has-bathbar { padding-bottom: 90px; }
 
 /* the instruction between steps names its product */
 .rw__who { font: 600 15px/1.3 var(--serif); color: var(--ink); margin-right: 2px; }
+
+/* ======= between steps: ripples spreading the way you go (24 Dec) =======
+   Replaces the small pads. Three curved ripples, growing outward; they ripple
+   out once when the ritual opens, then stay still. No chevron: they point. */
+.rw__line--rip, .rw.is-playing .rw__line--rip {
+  display: flex; align-items: center; justify-content: center; width: max-content; height: 28px;
+  margin: 0 auto; background: none; transform: none; animation: none; padding: 0; }
+.rw__line--rip::after { content: none; }
+.rip3 { width: 44px; height: 28px; overflow: visible; }
+.rip3 path { fill: none; stroke: #4f7d3f; stroke-width: 2; stroke-linecap: round; }
+.rip3 path[style*="--n:1"] { opacity: .7; }
+.rip3 path[style*="--n:2"] { opacity: .45; }
+.rw.is-playing .rip3 path { animation: ripOut .7s ease-out both; animation-delay: calc(.7s + var(--i) * .9s + var(--n) * .16s); }
+@keyframes ripOut { from { opacity: 0; transform: translateX(-6px); } }
+@media (max-width: 759px) {
+  .rw__line--rip, .rw.is-playing .rw__line--rip { width: 28px; height: 52px; }
+  .rip3 { transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) { .rw.is-playing .rip3 path { animation: none; } }
+.rip3 { width: 64px; height: 40px; }
+.rw__line--rip, .rw.is-playing .rw__line--rip { height: 40px; }
+.rip3 path { stroke-width: 2.4; }
+@media (max-width: 759px) { .rw__line--rip, .rw.is-playing .rw__line--rip { width: 40px; height: 66px; } .rip3 { width: 52px; height: 32px; } }

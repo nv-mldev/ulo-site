@@ -700,6 +700,9 @@
      you do next (the next product's first step). Every product can be added
      from here, or the whole set with one button; where a step is a choice,
      the other product is one tap away. */
+  /* Between steps: ripples spreading the way you go, ")))". Drawn once, then still. */
+  var RIPPLE = '<svg class="rip3" viewBox="0 0 44 28" aria-hidden="true" focusable="false">' +
+    '<path style="--n:0" d="M8 9Q12 14 8 19"/><path style="--n:1" d="M17 5Q24 14 17 23"/><path style="--n:2" d="M27 1Q37 14 27 27"/></svg>';
   function rwStep(p, named) {
     var s = (p.steps || [])[0];
     if (!s) return "";
@@ -727,7 +730,7 @@
           }).join("") + "</div></div></li>";
       var next = ps[i + 1];
       var arrow = next ? '<li class="rw__arrow" style="--i:' + i + '" aria-hidden="true"><span class="rw__say">' + rwStep(next, true) + "</span>" +
-        '<span class="rw__line rw__line--pads"><b class="rw__pad" style="--n:0"></b><b class="rw__pad" style="--n:1"></b><b class="rw__pad" style="--n:2"></b></span></li>' : "";
+        '<span class="rw__line rw__line--rip">' + RIPPLE + "</span></li>" : "";
       return kstep + arrow;
     }).join("");
     var spoken = ps.map(function (p, i) { return p.name + (ps[i + 1] ? ", then " : "") ; }).join("");
