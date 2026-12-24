@@ -1156,7 +1156,7 @@
 
     html += '<section class="sec wrap" id="sequence" tabindex="-1">' +
       '<header class="sec__head"><p class="label">' + cap(words(seq.length)) + " ritual" + (seq.length === 1 ? "" : "s") + (seq.some(function (r) { return r.then; }) ? ", in order" : "") + "</p>" +
-      '<h2 class="h-serif">' + esc(D.home.sequenceTitle) + '</h2><p class="lede">' + esc(D.home.sequenceIntro) + "</p></header>" +
+      '<h2 class="h-serif">' + esc(D.home.sequenceTitle) + "</h2>" + (D.home.sequenceIntro ? '<p class="lede">' + esc(D.home.sequenceIntro) + "</p>" : "") + "</header>" +
       flow(seq) + "</section>";
 
     if (coming.length) {
