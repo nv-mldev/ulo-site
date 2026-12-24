@@ -598,3 +598,6 @@ body.has-bathbar { padding-bottom: 90px; }
 }
 @media (prefers-reduced-motion: reduce) { .rw.is-playing .rw__pad { animation: none; } }
 @media (min-width: 760px) { .rw__line--pads, .rw.is-playing .rw__line--pads { width: max-content; margin: 0 auto; align-self: center; } }
+
+/* the instruction between steps names its product */
+.rw__who { font: 600 15px/1.3 var(--serif); color: var(--ink); margin-right: 2px; }

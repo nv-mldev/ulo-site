@@ -700,12 +700,13 @@
      you do next (the next product's first step). Every product can be added
      from here, or the whole set with one button; where a step is a choice,
      the other product is one tap away. */
-  function rwStep(p) {
+  function rwStep(p, named) {
     var s = (p.steps || [])[0];
     if (!s) return "";
     var t = s.text, v = s.verb;
     var rest = t.toLowerCase().indexOf(v.toLowerCase()) === 0 ? t.slice(v.length) : " " + t.charAt(0).toLowerCase() + t.slice(1);
-    return "<b>" + esc(v) + "</b>" + esc(rest);
+    /* named, so "a pea-sized amount" is read as Poovu's, not the step before it (feedback, 23 Dec) */
+    return (named ? '<span class="rw__who">' + esc(p.name) + ":</span> " : "") + "<b>" + esc(v) + "</b>" + esc(rest);
   }
   function ritualWin(r) {
     var sls = slotsOf(r).filter(function (sl) { return slotBuyable(sl).length; });
@@ -725,7 +726,7 @@
               '<em class="rw__orw" aria-hidden="true">or</em><i class="rw__ord" aria-hidden="true">' + drop(q) + "<b></b></i><span>" + esc(q.name) + "</span></button>";
           }).join("") + "</div></div></li>";
       var next = ps[i + 1];
-      var arrow = next ? '<li class="rw__arrow" style="--i:' + i + '" aria-hidden="true"><span class="rw__say">' + rwStep(next) + "</span>" +
+      var arrow = next ? '<li class="rw__arrow" style="--i:' + i + '" aria-hidden="true"><span class="rw__say">' + rwStep(next, true) + "</span>" +
         '<span class="rw__line rw__line--pads"><b class="rw__pad" style="--n:0"></b><b class="rw__pad" style="--n:1"></b><b class="rw__pad" style="--n:2"></b></span></li>' : "";
       return kstep + arrow;
     }).join("");
