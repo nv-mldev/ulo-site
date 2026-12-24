@@ -36,12 +36,12 @@
   function collectionPanel(c) {
     var n = D.products.filter(function (p) { return p.collection === c.id; }).length;
     if (c.showTitle === false) {   // title block hidden in data.js: only the mark and the note
-      return '<section class="coll coll--plain" aria-label="' + esc(c.name) + '">' + LOGO.mark("mark--ink") + '<p class="coll__note">' + esc(c.note || "") + "</p></section>";
+      return '<section class="coll coll--plain" aria-label="' + esc(c.name) + '">' + LOGO.mark("mark--ink") + (c.note ? '<p class="coll__note">' + esc(c.note) + "</p>" : "") + "</section>";
     }
     return '<section class="coll" aria-labelledby="coll-' + c.id + '">' + LOGO.mark("mark--ink") +
       '<div class="coll__head"><p class="label">' + esc(collectionLabel(c)) + '</p><h2 class="coll__name" id="coll-' + c.id + '">' + esc(c.name) + "</h2>" +
       '<p class="coll__meta">' + [c.meaning ? "“" + esc(c.meaning) + "”" : "", esc(c.origin || ""), n + (n === 1 ? " product" : " products")].filter(Boolean).join(' <span aria-hidden="true">·</span> ') + "</p></div>" +
-      '<p class="coll__note">' + esc(c.note || "") + "</p></section>";
+      (c.note ? '<p class="coll__note">' + esc(c.note) + "</p>" : "") + "</section>";
   }
   function buyable(p) { return p && p.status !== "coming"; }
   /* A ritual is a list of slots, in the order they are used. A slot is one
@@ -1140,11 +1140,11 @@
 
     if (ed) {
       html += '<section class="edition wrap" aria-labelledby="ed-h">' +
-        '<p class="label">' + esc(ed.edition || "") + (ed.label ? ' <span aria-hidden="true">·</span> ' + esc(ed.label) : "") + "</p>" +
+        '<p class="label">' + [ed.edition, ed.label].filter(Boolean).map(esc).join(' <span aria-hidden="true">·</span> ') + "</p>" +
         '<h2 class="hero__ed" id="ed-h">' + esc(ed.name) + '<span class="sr"> edition</span></h2>' +
         '<p class="hero__edsub">' + (ed.local ? '<span class="hero__local" lang="ml">' + esc(ed.local) + "</span>" : "") +
           [ed.meaning ? "“" + esc(ed.meaning) + "”" : "", esc(ed.origin || ""), cap(words(edCount)) + " products"].filter(Boolean).join(' <span aria-hidden="true">·</span> ') + "</p>" +
-        '<p class="edition__note">' + esc(ed.note || "") + "</p>" +
+        (ed.note ? '<p class="edition__note">' + esc(ed.note) + "</p>" : "") +
         '<div class="hero__act"><button class="btn btn--lg" type="button" data-scroll="sequence">Start with the rituals</button>' +
         '<a class="btn btn--ghost btn--lg" href="#/shop">Shop all ' + words(edCount) + "</a></div>" +
         (D.moreEditions ? '<p class="hero__more"><span class="hero__dots" aria-hidden="true"><i></i><i></i><i></i></span>' + esc(D.moreEditions) + "</p>" : "") +

@@ -76,12 +76,12 @@ window.ULO = {
       name: "Neeraattu",
       local: "നീരാട്ട്",
       label: "The Keralam Edition",           // shown in place of "Collection one"
-      edition: "Edition one",                 // shown above the name at the top of the home page
+      edition: "",                            // no "Edition one": more editions will make the idea clear
       current: true,                          // the edition the home page opens with
       meaning: "the ritual bath",
       origin: "Keralam, India",
       showTitle: false,                       // false hides the big "The Keralam Edition / NEERAATTU" title block; the note still shows
-      note: "Neeraattu (Malayalam: നീരാട്ട്) means the ritual bath. This is our Keralam Edition: the bath as it was made at home in Keralam, from the kitchen and the garden."
+      note: ""                                 // the heading already says it: Keralam Edition, നീരാട്ട്, "the ritual bath"
     }
   ],
 
