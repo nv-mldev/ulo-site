@@ -671,11 +671,6 @@
     var w = WHERE[p.category];
     return w ? '<span class="where where--' + p.category + (cls ? " " + cls : "") + '">' + w + "</span>" : "";
   }
-  /* A flowing water arrow: a wave, with water running along it. */
-  var WAVE_H = '<svg class="wave wave--h" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-    '<path class="wave__b" d="M0 7Q7.5 1 15 7T30 7T45 7T60 7T75 7T90 7T105 7T120 7"/><path class="wave__f" d="M0 7Q7.5 1 15 7T30 7T45 7T60 7T75 7T90 7T105 7T120 7"/></svg>';
-  var WAVE_V = '<svg class="wave wave--v" viewBox="0 0 14 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-    '<path class="wave__b" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/><path class="wave__f" d="M7 0Q1 7.5 7 15T7 30T7 45T7 60T7 75T7 90T7 105T7 120"/></svg>';
 
   function chooser(seq) {
     /* The rituals as lotus leaves on the pond, from the face (1) to head to
@@ -731,7 +726,7 @@
           }).join("") + "</div></div></li>";
       var next = ps[i + 1];
       var arrow = next ? '<li class="rw__arrow" style="--i:' + i + '" aria-hidden="true"><span class="rw__say">' + rwStep(next) + "</span>" +
-        '<span class="rw__line">' + WAVE_H + WAVE_V + "<i></i></span></li>" : "";
+        '<span class="rw__line rw__line--pads"><b class="rw__pad" style="--n:0"></b><b class="rw__pad" style="--n:1"></b><b class="rw__pad" style="--n:2"></b></span></li>' : "";
       return kstep + arrow;
     }).join("");
     var spoken = ps.map(function (p, i) { return p.name + (ps[i + 1] ? ", then " : "") ; }).join("");

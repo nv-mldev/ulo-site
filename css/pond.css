@@ -577,3 +577,24 @@ body.has-bathbar { padding-bottom: 90px; }
 /* the photo pads are light: the name in deep green reads better than cream */
 .stone__nm { color: #143a1d !important; text-shadow: 0 1px 0 rgba(255, 255, 255, .35) !important; font-weight: 500; }
 .stone__for { color: #1f4a26 !important; text-shadow: none !important; }
+
+/* ======= between steps: three small lily pads, like stepping across the pond (24 Dec) =======
+   Replaces the wavy arrow with a travelling dot. The pads appear one after
+   another when the ritual opens, then stay still; a small chevron ends the row. */
+.rw__line--pads, .rw.is-playing .rw__line--pads {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: auto; height: 22px; background: none; transform: none; animation: none; padding-right: 14px; }
+.rw__line--pads::after { right: 0; top: 50%; margin-top: -4px; width: 7px; height: 7px; border-width: 2px 2px 0 0; border-color: #4f7d3f; transform: rotate(45deg); }
+.rw__pad { display: block; width: 22px; height: 15px; background: url("../images/lily-pad-1.webp") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(10, 40, 20, .25)); }
+.rw__pad[style*="--n:1"] { background-image: url("../images/lily-pad-2.webp"); transform: translateY(-3px); }
+.rw__pad[style*="--n:2"] { background-image: url("../images/lily-pad-3.webp"); }
+.rw.is-playing .rw__pad { animation: padIn .45s ease-out both; animation-delay: calc(.7s + var(--i) * .9s + var(--n) * .14s); }
+@keyframes padIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; } }
+@media (max-width: 759px) {
+  .rw__line--pads, .rw.is-playing .rw__line--pads { flex-direction: column; width: 22px; height: 74px; padding: 0 0 12px; gap: 5px; }
+  .rw__line--pads::after { right: auto; left: 50%; top: auto; bottom: 0; margin: 0 0 0 -4px; transform: rotate(135deg); }
+  .rw__pad[style*="--n:1"] { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) { .rw.is-playing .rw__pad { animation: none; } }
+@media (min-width: 760px) { .rw__line--pads, .rw.is-playing .rw__line--pads { width: max-content; margin: 0 auto; align-self: center; } }
