@@ -18,7 +18,7 @@ window.ULO = {
     domain: "ulobodycare.com",
     triad: ["Body", "Soul", "Home"],          // the three words in the logo lockup
     localLang: "ml",                          // language code of the `local` names (Malayalam)
-    tagline: "The bath, revisited.",          // PROVISIONAL: the one tagline setting, used in the hero, footer and page title
+    tagline: "Come home to your body.",       // the one tagline setting, used in the footer and page title
     line: "Bath care, with its rituals.",     // PROVISIONAL: short descriptive line under the tagline
     stock: "khaki",                           // the brand's own paper colour (hero, pilot card)
     parent: "House of Raadha LLP",                        // parent company, shown in the footer
