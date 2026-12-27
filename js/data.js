@@ -627,7 +627,7 @@ window.ULO = {
     chooserCaption: "Ulo rituals: the products in each, in the order you use them",
     builderTitle: "Build your bath",
     builderIntro: "One product for each step. Change any of the choices, then add the lot.",
-    sequence: ["ennum", "thechukuli", "kuli", "adimudi", "mukham"]
+    sequence: ["ennum", "thechukuli", "adimudi", "mukham"]
   },
 
   story: {
