@@ -91,7 +91,7 @@
   function addonRow(r) {
     var on = bath.addons.indexOf(r.id) > -1;
     return '<li><label class="addon' + (on ? " is-on" : "") + '"><input type="checkbox" data-addon="' + r.id + '"' + (on ? " checked" : "") + ">" +
-      '<span class="addon__txt"><span class="addon__nm">' + esc(r.name) + " <small>" + esc(r.when) + "</small></span>" +
+      '<span class="addon__txt"><span class="addon__nm">' + esc(r.name) + " " + local(r.local) + " <small>" + esc(r.when) + "</small></span>" +
       '<span class="addon__ps">' + productsOf(r).map(function (p) { return esc(p.descriptor); }).join(" → ") + "</span></span></label></li>";
   }
   function chooser() {
