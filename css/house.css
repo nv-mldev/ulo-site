@@ -110,3 +110,52 @@ body.at-gate .tabs { visibility: hidden; }
 }
 .foot .lockup .mark { color: var(--haldi); }
 .foot .lockup .mark path, .foot .lockup .mark circle { stroke: var(--haldi); }
+
+/* ---------------- one motif from each of several states -----------------
+   Drawn for ULO after each tradition (images/art/), not traced from a
+   maker's piece. Rajasthan arch, Kerala kasavu, Tamil Nadu kolam and temple
+   border, Maharashtra Warli, Gujarat ajrakh, Bihar Madhubani, Bengal
+   alpona, Punjab phulkari. */
+:root { --jharokha: url("../images/art/jharokha.svg") top / 100% 130px no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - 129px) no-repeat; }
+
+/* Rajasthan: the jharokha arch on the gate and the doors */
+.gate__arch, .door { position: relative; isolation: isolate; border: 0; outline: 0; border-radius: 0; background: var(--marigold); -webkit-mask: var(--jharokha); mask: var(--jharokha); }
+.gate__arch::before, .door::before { content: ""; position: absolute; inset: 6px; z-index: -1; -webkit-mask: var(--jharokha); mask: var(--jharokha); }
+.gate__arch::before { background: linear-gradient(180deg, var(--rani), #7c0f45); }
+.door::before { background: var(--c) var(--buti); }
+.gate__arch { padding: 104px 24px 32px; }
+.door { padding-top: 110px; }
+.door:focus-visible { -webkit-mask: none; mask: none; outline: 3px solid var(--haldi); }
+
+/* Kerala: off-white and gold kasavu */
+.path--began { background: #fbf6e9; color: var(--ink-warm); padding-block: 92px; }
+.path--began::before, .path--began::after { content: ""; position: absolute; left: 0; right: 0; height: 34px; background: url("../images/art/kasavu.svg") repeat-x; transform: none; }
+.path--began::before { top: 0; }
+.path--began::after { bottom: 0; transform: scaleY(-1); }
+.path--began .path__fig img { border-color: #b8861b; border-radius: 4px; }
+
+/* Tamil Nadu: a row of kolam on the ritual section */
+.path--need { background: var(--peacock); padding-block: 110px; }
+.path--need::before, .path--need::after { content: ""; position: absolute; left: 0; right: 0; height: 60px; background: url("../images/art/kolam.svg") repeat-x center; transform: none; opacity: .75; }
+.path--need::before { top: 14px; }
+.path--need::after { bottom: 14px; }
+
+/* Maharashtra: Warli on a mud wall */
+.path--way { background: #8e3a1f; color: #fff3df; padding-bottom: 150px; }
+.path--way::before { display: none; }
+.path--way::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 92px; background: url("../images/art/warli.svg") repeat-x center; }
+.path--way .path__h { color: var(--haldi); }
+.path--way .ethos { color: #fff3df; border-color: currentColor; }
+.path--way .ethos__i { background: #fff3df; color: #8e3a1f; }
+
+/* Gujarat: ajrakh behind the two doors */
+.hall { background: #1c2766 url("../images/art/ajrakh.svg"); }
+
+/* Bengal: an alpona behind each bath's name. Bihar: a Madhubani border. */
+.room__head { background: var(--c) url("../images/art/alpona.svg") center 44% / 300px no-repeat; padding-bottom: 66px; }
+.room__head > * { position: relative; text-shadow: 0 0 10px var(--c), 0 0 4px var(--c); }
+.room__head::after { height: 36px; background: url("../images/art/madhubani.svg") repeat-x center; }
+
+/* Punjab: phulkari above the footer */
+.foot { position: relative; border-top: 0; padding-top: 72px; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 32px; background: url("../images/art/phulkari.svg") repeat-x center; }
