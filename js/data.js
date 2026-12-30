@@ -188,35 +188,50 @@ window.ULO = {
      `steps` names the four steps of a box, matching `slots`.
   ------------------------------------------------------------------ */
   rituals: [
-    { id: "thodi", kind: "box", name: "Thodi", local: "തൊടി", when: "The garden", often: "", colour: "#4f4a1c",
+    { id: "thodi", kind: "box", name: "Thodi", local: "തൊടി", when: "The garden", often: "", colour: "#14603c",
       intro: "Hibiscus, red rice and cardamom.",
       steps: ["Hair", "Cleanse", "Polish", "Seal"],
       slots: [["mulla"], ["chembarathi"], ["chamba"], ["elam"]],
       allergens: "Coconut, rice, mango, beeswax, lanolin (from wool). Oils of jasmine, patchouli, rose geranium and cardamom." },
-    { id: "akam", kind: "box", name: "Akam", local: "അകം", when: "The hearth", often: "", colour: "#8a4219",
+    { id: "akam", kind: "box", name: "Akam", local: "അകം", when: "The hearth", often: "", colour: "#9e2a1b",
       intro: "Coconut, coffee and vanilla.",
       steps: ["Hair", "Cleanse", "Polish", "Seal"],
       slots: [["mulla"], ["enna"], ["kaappi"], ["venna"]],
       allergens: "Coconut, rice, oats, green gram, soy, coffee, cocoa, beeswax. Oils of jasmine and vanilla; coconut and vanilla fragrance." },
-    { id: "kannaadi", kind: "addon", name: "Kannaadi", local: "കണ്ണാടി", when: "Face, 3 steps", often: "", colour: "#213a66",
+    { id: "kannaadi", kind: "addon", name: "Kannaadi", local: "കണ്ണാടി", when: "Face, 3 steps", often: "", colour: "#26337a",
       intro: "Wash, mask and balm for the face.",
       slots: [["podi"], ["poovu"], ["kunkumam"]],
       allergens: "Coconut, rice, oats, green gram, beeswax, lanolin. Oils of spearmint and frankincense." },
-    { id: "curls", kind: "addon", name: "Churul", local: "ചുരുൾ", when: "Curl conditioner, for curly hair", often: "", colour: "#213a66",
+    { id: "curls", kind: "addon", name: "Churul", local: "ചുരുൾ", when: "Curl conditioner, for curly hair", often: "", colour: "#26337a",
       intro: "A conditioner for curly hair, after the shampoo.",
       slots: [["churul"]],
       allergens: "Mango, rice. Oils of sweet orange and ylang ylang." },
-    { id: "feet", kind: "addon", name: "Veru", local: "വേര്", when: "Mango foot balm, for feet", often: "", colour: "#213a66",
+    { id: "feet", kind: "addon", name: "Veru", local: "വേര്", when: "Mango foot balm, for feet", often: "", colour: "#26337a",
       intro: "A balm for the heels, last thing at night.",
       slots: [["veru"]],
       allergens: "Mango, rice, coconut, beeswax, lanolin. Clove leaf oil." }
   ],
 
+  /* The home page is a house: the gate, a short path, then two doors.
+     PROVISIONAL copy. The "why a ritual" lines are a draft for the founders:
+     no health or treatment claims belong here. */
   home: {
-    title: "Choose your bath",
-    lead: "Four steps. Pick Thodi or Akam, then add what you like.",   // from the ritual card
-    boxTitle: "In your box",
-    addonTitle: "Add if you like",
+    gate: { line: "A bath the way our homes knew it: a few plants, a few steps, and time.",
+            enter: "Come in", skip: "See the rituals" },
+    path: [
+      { id: "began", title: "Where it began",
+        text: ["ULO began at home, with a grandmother’s bath of rice, coconut milk and a few plants from the backyard."],
+        photo: { src: "images/coconut-milk.jpg", alt: "Hands cracking a coconut, milk pouring out", w: 1200, h: 800, caption: "Stock photograph by Roberto Muñoz." },
+        more: "Read our story" },
+      { id: "need", title: "Why a ritual",
+        text: ["Most days the bath is over in minutes: one bottle, a quick rinse, out of the door.",
+               "In our homes it was never only washing. Something from the kitchen, something from the garden, a little waiting, water poured slowly.",
+               "A ritual is those few steps, in the same order, until they become a time you keep for yourself."] },
+      { id: "way", title: "Our way",
+        text: ["One bath in four steps: hair, cleanse, polish, seal. You do not pick bottles. You pick a bath."] }
+    ],
+    doorsTitle: "Two baths. Which is yours?",
+    addonTitle: "Also, if you like",
     principles: [
       { icon: "home", title: "Home recipes" },
       { icon: "leaf", title: "True ingredients" },

@@ -6,7 +6,7 @@
   /* A ripple spreads from where a button or card was tapped. */
   document.addEventListener("pointerdown", function (e) {
     if (REDUCE || !e.target.closest) return;
-    var el = e.target.closest(".btn, .bathpick");
+    var el = e.target.closest(".btn, .door, .extra__btn");
     if (!el) return;
     var r = el.getBoundingClientRect(), s = document.createElement("span");
     s.className = "rip"; s.setAttribute("aria-hidden", "true");

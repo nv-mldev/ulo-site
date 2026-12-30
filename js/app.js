@@ -1,6 +1,7 @@
 /*
   ULO - front end. Vanilla JS, no build step; everything shown comes from data.js.
-  ULO sells a ritual: one bath box plus any add-ons. There are no single
+  The site is a house: gate, path, doors, rooms. ULO sells a ritual: one bath
+  box plus any add-ons. There are no single
   products to buy, so there is no shop, product page or quantity.
 */
 (function () {
@@ -72,66 +73,57 @@
     return box.name + " box" + (extra.length ? " + " + extra.join(", ") : "");
   }
 
-  /* ============================== chooser ============================== */
+  /* ============================== the house ============================
+     Gate and path (home), two doors (rituals), then one room per ritual.
+     A bath is chosen inside its room; add-ons appear only after that. */
 
-  function boxCard(r) {
-    var on = bath.box === r.id;
-    return '<button type="button" class="bathpick" data-box="' + r.id + '" aria-pressed="' + on + '" style="' + tint(r) + '">' +
-      '<span class="bathpick__nm">' + esc(r.name) + " " + local(r.local) + "</span>" +
-      '<span class="bathpick__wh">' + esc(r.when) + "</span>" +
-      '<span class="bathpick__in">' + esc(r.intro) + "</span>" +
-      '<span class="bathpick__tick" aria-hidden="true">' + (on ? "✓ Chosen" : "Choose") + "</span></button>";
-  }
-  function stepRow(box, p, i) {
-    return '<li class="boxrow"><span class="boxrow__n" aria-hidden="true">' + (i + 1) + "</span>" +
-      '<div class="boxrow__step"><b>' + esc(box.steps[i]) + "</b><small>" + esc(p.often) + "</small></div>" +
-      '<div class="boxrow__p"><span class="boxrow__title">' + esc(p.descriptor) + '</span><span class="boxrow__sub">' +
-        "<i>" + esc(p.name) + "</i> · " + esc(p.note) + (p.flag ? ' · <em>' + esc(p.flag) + "</em>" : "") + "</span></div></li>";
+  var H_ = "#/rituals";
+  function doors(level) {
+    return '<div class="doors">' + BOXES.map(function (r) {
+      var on = bath.box === r.id;
+      return '<a class="door" href="#/ritual/' + r.id + '" style="' + tint(r) + '"><' + level + ' class="door__nm">' + esc(r.name) + local(r.local) + "</" + level + ">" +
+        '<span class="door__wh">' + esc(r.when) + '</span><span class="door__in">' + esc(r.intro) + "</span>" +
+        '<span class="door__go">' + (on ? "✓ Yours" : "Step in →") + "</span></a>";
+    }).join("") + "</div>";
   }
   function addonRow(r) {
     var on = bath.addons.indexOf(r.id) > -1;
-    return '<li><label class="addon' + (on ? " is-on" : "") + '"><input type="checkbox" data-addon="' + r.id + '"' + (on ? " checked" : "") + ">" +
-      '<span class="addon__txt"><span class="addon__nm">' + esc(r.name) + " " + local(r.local) + " <small>" + esc(r.when) + "</small></span>" +
-      '<span class="addon__ps">' + productsOf(r).map(function (p) { return esc(p.descriptor); }).join(" → ") + "</span></span></label></li>";
+    return '<li class="extra" style="' + tint(r) + '"><div class="extra__txt"><a href="#/ritual/' + r.id + '">' + esc(r.name) + "</a> " + local(r.local) +
+      "<small>" + esc(r.when) + "</small></div>" +
+      '<button type="button" class="extra__btn" data-addon="' + r.id + '" aria-pressed="' + on + '" aria-label="' + esc((on ? "Remove " : "Add ") + r.name) + '">' + (on ? "✓ Added" : "Add") + "</button></li>";
   }
-  function chooser() {
-    var box = chosenBox();
-    return '<div class="chooser__baths" role="group" aria-label="Choose your bath">' + BOXES.map(boxCard).join("") + "</div>" +
-      (box
-        ? '<section class="boxin" style="' + tint(box) + '" aria-labelledby="boxin-h"><h2 class="boxin__h" id="boxin-h">' + esc(H.boxTitle) + "</h2>" +
-          '<ol class="boxrows">' + productsOf(box).map(function (p, i) { return stepRow(box, p, i); }).join("") + "</ol>" +
-          '<a class="more" href="#/ritual/' + box.id + '">How to use it, and what’s in it <span aria-hidden="true">→</span></a></section>'
-        : '<p class="boxin boxin--none">Pick one to see its four steps.</p>') +
-      '<section class="addons" aria-labelledby="addons-h"><h2 class="boxin__h" id="addons-h">' + esc(H.addonTitle) + " <small>with either bath</small></h2>" +
-      "<ul>" + ADDONS.map(addonRow).join("") + "</ul></section>";
-  }
-  /* The one action, fixed to the bottom of the home page. */
+  /* The one action on the rituals pages, once a bath is chosen. */
   function actionBar() {
-    var box = chosenBox();
-    return '<div class="bathbar is-on"><span class="bathbar__n" role="status">' + (box ? "<b>" + esc(bathWords()) + "</b>" : "Choose Thodi or Akam") + "</span>" +
-      (box ? '<a class="btn bathbar__go" href="#/list">' + esc(L.cartCta) + "</a>" : "") + "</div>";
-  }
-  function paintChooser(focus) {
-    document.getElementById("chooser").innerHTML = chooser();
-    document.getElementById("actionbar").innerHTML = actionBar();
-    paintNav();
-    var el = focus && main.querySelector(focus);
-    if (el) el.focus({ preventScroll: true });
+    if (!chosenBox()) return "";
+    return '<div class="bathbar is-on"><span class="bathbar__n" role="status"><b>' + esc(bathWords()) + '</b> <button type="button" class="link" data-change>Change</button></span>' +
+      '<a class="btn bathbar__go" href="#/list">' + esc(L.cartCta) + "</a></div>";
   }
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-box]");
+    var t = e.target.closest && e.target.closest("[data-box],[data-addon],[data-change],[data-to],.top__logo");
     if (!t) return;
-    bath.box = t.getAttribute("data-box");
+    if (t.classList.contains("top__logo")) {             /* already home: go back up to the gate */
+      if (parse().name === "home") { e.preventDefault(); window.scrollTo({ top: 0, behavior: REDUCE ? "auto" : "smooth" }); }
+      return;
+    }
+    if (t.hasAttribute("data-to")) { scrollToId(t.getAttribute("data-to")); return; }
+    if (t.hasAttribute("data-change")) {
+      bath = { box: null, addons: [] };
+      write(BATH_KEY, bath);
+      if (parse().name === "rituals") render(true); else location.hash = H_;
+      return;
+    }
+    var box = t.getAttribute("data-box"), id = t.getAttribute("data-addon"), focus;
+    if (box) { bath.box = box; focus = ".chosen"; }
+    else {
+      var had = bath.addons.indexOf(id) > -1;
+      bath.addons = bath.addons.filter(function (x) { return x !== id; });
+      if (!had) bath.addons.push(id);
+      focus = '[data-addon="' + id + '"]';
+    }
     write(BATH_KEY, bath);
-    paintChooser('[data-box="' + bath.box + '"]');
-  });
-  document.addEventListener("change", function (e) {
-    var id = e.target.getAttribute && e.target.getAttribute("data-addon");
-    if (!id) return;
-    bath.addons = bath.addons.filter(function (x) { return x !== id; });
-    if (e.target.checked) bath.addons.push(id);
-    write(BATH_KEY, bath);
-    paintChooser('[data-addon="' + id + '"]');
+    render(true);
+    var el = main.querySelector(focus);
+    if (el) el.focus({ preventScroll: true });
   });
 
   /* ============================ small delights ========================== */
@@ -200,7 +192,7 @@
   function stageTrack() {
     return '<div class="track"><p class="label">' + esc(D.launch.trackTitle || "Where we are") + '</p><ol class="track__list">' + STAGES.map(function (st, i) {
       var state = i < STAGE_I ? "done" : i === STAGE_I ? "now" : "next";
-      return '<li class="track__s track__s--' + state + '"' + (i === STAGE_I ? ' aria-current="step"' : "") + ">" + ring(i + 1, i === STAGE_I ? "ring--full" : i < STAGE_I ? "" : "ring--empty") +
+      return '<li class="track__s track__s--' + state + '"' + (i === STAGE_I ? ' aria-current="rstep"' : "") + ">" + ring(i + 1, i === STAGE_I ? "ring--full" : i < STAGE_I ? "" : "ring--empty") +
         '<span class="track__n">' + esc(st.name) + (i === STAGE_I ? ' <span class="track__here">we are here</span>' : i < STAGE_I ? ' <span class="sr">(done)</span>' : "") + "</span>" +
         "</li>";
     }).join("") + "</ol>" + (STAGES[STAGE_I].note ? '<p class="track__note">' + esc(STAGES[STAGE_I].name) + ": " + esc(STAGES[STAGE_I].note.charAt(0).toLowerCase() + STAGES[STAGE_I].note.slice(1)) + "</p>" : "") + "</div>";
@@ -225,32 +217,39 @@
   var views = {};
 
   views.home = function () {
-    var html = '<div class="pondbg" aria-hidden="true"><canvas class="ripple" data-ripple="page"></canvas></div>' +
-      '<header class="wrap intro"><h1 class="h-serif h-serif--xl">' + esc(H.title) + '</h1><p class="intro__lead">' + esc(H.lead) + "</p></header>" +
-      '<div class="wrap"><div class="chooser" id="chooser">' + chooser() + "</div></div>" +
-      '<ul class="wrap ethos">' + H.principles.map(function (x) {
-        return '<li><span class="ethos__i" aria-hidden="true">' + ETHOS_ICON[x.icon] + '</span><div><p class="ethos__t">' + esc(x.title) + "</p></div></li>";
-      }).join("") + "</ul>" +
-      '<p class="wrap intro__story"><a class="more" href="#/story">Read our story <span aria-hidden="true">→</span></a></p>' +
-      '<div id="actionbar">' + actionBar() + "</div>";
+    var box = chosenBox(), G = H.gate;
+    var html = '<section class="gate"><div class="toran" aria-hidden="true"></div><div class="gate__arch">' +
+      '<h1 class="gate__name">' + esc(B.name) + '</h1><p class="gate__tag">' + esc(B.tagline) + '</p><p class="gate__line">' + esc(G.line) + "</p>" +
+      '<button type="button" class="btn btn--lg gate__in" data-to="began">' + esc(G.enter) + "</button>" +
+      '<a class="gate__skip" href="' + (box ? "#/ritual/" + box.id : H_) + '">' + esc(box ? "Continue with " + box.name : G.skip) + "</a></div></section>" +
+      H.path.map(function (x) {
+        var ph = x.photo;
+        return '<section class="path path--' + x.id + '" id="' + x.id + '" tabindex="-1"><div class="path__in"><h2 class="path__h">' + esc(x.title) + "</h2>" +
+          (ph ? '<figure class="path__fig"><img src="' + esc(ph.src) + '" alt="' + esc(ph.alt) + '" width="' + ph.w + '" height="' + ph.h + '" loading="lazy"><figcaption>' + esc(ph.caption) + "</figcaption></figure>" : "") +
+          x.text.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+          (x.id === "way" ? '<ul class="ethos">' + H.principles.map(function (p) {
+            return '<li><span class="ethos__i" aria-hidden="true">' + ETHOS_ICON[p.icon] + '</span><p class="ethos__t">' + esc(p.title) + "</p></li>";
+          }).join("") + "</ul>" : "") +
+          (x.more ? '<a class="more" href="#/story">' + esc(x.more) + ' <span aria-hidden="true">→</span></a>' : "") + "</div></section>";
+      }).join("") +
+      '<section class="hall"><h2 class="hall__h">' + esc(H.doorsTitle) + "</h2>" + doors("h3") + "</section>";
     return { title: B.name + " — " + B.tagline, html: html };
   };
 
-  function howTo(r, p, i) {
+  views.rituals = function () {
+    return { title: "Rituals", html: '<section class="hall hall--page"><h1 class="hall__h">' + esc(H.doorsTitle) + "</h1>" + doors("h2") + "</section>" + actionBar() };
+  };
+
+  function stepRow(r, p, i) {
     var mains = p.main.map(ingredient).filter(Boolean);
-    return '<li class="how"><span class="boxrow__n" aria-hidden="true">' + (i + 1) + '</span><div class="how__txt">' +
-      '<p class="how__step">' + (r.steps ? esc(r.steps[i]) + " · " : "") + esc(p.often) + "</p>" +
-      '<h3 class="how__title">' + esc(p.descriptor) + " <i>" + esc(p.name) + "</i> " + local(p.local) + "</h3>" +
-      '<p><b>How to use it:</b> ' + esc(p.how) + "</p>" +
-      '<p><b>What’s in it, and why:</b> ' + esc(p.why) + "</p>" +
-      (mains.length ? '<p class="how__main">Main ingredients: ' + mains.map(function (m) {
-        return '<a href="#/ingredients#ing-' + m.id + '">' + esc(m.name) + "</a>";
-      }).join(", ") + "</p>" : "") + "</div></li>";
-  }
-  function howSection(r, h) {
-    return '<section class="howsec" id="how-' + r.id + '" tabindex="-1" style="' + tint(r) + '"><' + h + ' class="howsec__h">' + esc(r.name) + " " + local(r.local) +
-      " <small>" + esc(r.when) + '</small></' + h + '><ol class="hows">' + productsOf(r).map(function (p, i) { return howTo(r, p, i); }).join("") + "</ol>" +
-      '<p class="howsec__al"><b>If you have allergies.</b> ' + esc(r.allergens) + " Each pack lists everything in it.</p></section>";
+    return '<li class="rstep"><span class="rstep__n" aria-hidden="true">' + (i + 1) + '</span><div class="rstep__txt">' +
+      '<p class="rstep__when">' + (r.steps ? esc(r.steps[i]) + " · " : "") + esc(p.often) + "</p>" +
+      '<h2 class="rstep__title">' + esc(p.descriptor) + "</h2>" +
+      '<p class="rstep__sub"><i>' + esc(p.name) + "</i> " + local(p.local) + (p.flag ? " · <em>" + esc(p.flag) + "</em>" : "") + "</p>" +
+      '<details class="rstep__more"><summary>How to use it, and what’s in it</summary>' +
+        "<p><b>How to use it:</b> " + esc(p.how) + "</p><p><b>What’s in it, and why:</b> " + esc(p.why) + "</p>" +
+        (mains.length ? "<p>Main ingredients: " + mains.map(function (m) { return '<a href="#/ingredients#ing-' + m.id + '">' + esc(m.name) + "</a>"; }).join(", ") + "</p>" : "") +
+      "</details></div></li>";
   }
   function safetyBlock() {
     return '<aside class="safety" aria-labelledby="safety-h">' + LOGO.mark("mark--ink") + '<div><h2 class="label" id="safety-h">' + esc(D.safety.title) + "</h2><ul>" +
@@ -259,16 +258,18 @@
   views.ritual = function (id) {
     var r = ritual(id);
     if (!r) return views.missing();
-    var isBox = r.kind === "box";
-    var html = '<div class="wrap howpage">' +
-      (isBox ? '<nav class="howtabs" aria-label="Which bath">' + BOXES.map(function (b) {
-        return '<a href="#/ritual/' + b.id + '" style="' + tint(b) + '"' + (b === r ? ' aria-current="page"' : "") + ">" + esc(b.name) + "</a>";
-      }).join("") + "</nav>" : "") +
-      '<header class="howpage__head"><p class="label">How to use</p><h1 class="h-serif h-serif--xl">' + (isBox ? "The " + esc(r.name) + " bath" : esc(r.name)) + "</h1></header>" +
-      howSection(r, "h2") +
-      (isBox ? '<h2 class="howpage__sub">The add-ons</h2>' + ADDONS.map(function (a) { return howSection(a, "h3"); }).join("") : "") +
-      safetyBlock() +
-      '<p><a class="btn btn--lg" href="#/">Choose your bath</a></p></div>';
+    var isBox = r.kind === "box", mine = isBox && bath.box === r.id, added = bath.addons.indexOf(r.id) > -1;
+    var act = isBox
+      ? (mine ? '<p class="chosen" tabindex="-1">✓ ' + esc(r.name) + " is your bath</p>"
+              : '<button type="button" class="btn btn--lg btn--block choose" data-box="' + r.id + '">Choose ' + esc(r.name) + "</button>")
+      : (bath.box ? '<button type="button" class="btn btn--lg btn--block choose" data-addon="' + r.id + '" aria-pressed="' + added + '">' + (added ? "✓ Added. Tap to remove" : "Add " + esc(r.name)) + "</button>"
+                  : '<a class="btn btn--lg btn--block choose" href="#/rituals">Choose a bath first</a>');
+    var html = '<div class="room" style="' + tint(r) + '"><header class="room__head"><a class="room__back" href="#/rituals">← ' + (isBox ? "Both baths" : "The baths") + "</a>" +
+      '<h1 class="room__name">' + esc(r.name) + local(r.local) + '</h1><p class="room__when">' + esc(r.when) + '</p><p class="room__in">' + esc(r.intro) + "</p></header>" +
+      '<div class="room__body"><ol class="rsteps">' + productsOf(r).map(function (p, i) { return stepRow(r, p, i); }).join("") + "</ol>" +
+      '<p class="room__al"><b>If you have allergies.</b> ' + esc(r.allergens) + " Each pack lists everything in it.</p>" + act +
+      (mine ? '<section class="extras" aria-labelledby="extras-h"><h2 class="extras__h" id="extras-h">' + esc(H.addonTitle) + "</h2><ul>" + ADDONS.map(addonRow).join("") + "</ul></section>" : "") +
+      safetyBlock() + "</div></div>" + actionBar();
     return { title: isBox ? "The " + r.name + " bath" : r.name, html: html };
   };
 
@@ -297,8 +298,8 @@
       ? '<ul class="mini">' + picked.map(function (r) {
           return '<li><span class="dot" style="' + tint(r) + '" aria-hidden="true"></span>' + esc(r.name) + (r.kind === "box" ? " box" : " add-on") +
             " <small>" + productsOf(r).map(function (p) { return esc(p.descriptor); }).join(", ") + "</small></li>";
-        }).join("") + '</ul><p class="fine"><a href="#/">Change it</a></p>'
-      : '<p class="fine">No bath chosen yet. You can still join the list. <a href="#/">Choose your bath</a>.</p>';
+        }).join("") + '</ul><p class="fine"><a href="#/rituals">Change it</a></p>'
+      : '<p class="fine">No bath chosen yet. You can still join the list. <a href="#/rituals">Choose your bath</a>.</p>';
     /* The Ulo bot reads these. An order names each product, because the bot
        matches product names; a list message is kept as written. */
     var ordering = ["pilot", "open"].indexOf(D.launch.stage) >= 0 && box;
@@ -317,7 +318,7 @@
         "<p>" + esc(L.done || "").replace("{phone}", esc(joined.phone)) + "</p>" +
         '<h3 class="label label--rule">What you asked for</h3>' + summary +
         '<p class="proto">Prototype: nothing was sent. Your details are stored only in this browser.</p>' +
-        '<div class="pilot__act"><a class="btn btn--ghost" href="#/">Back to your bath</a><button class="link" type="button" data-pilot-reset>Change my details</button></div></div>';
+        '<div class="pilot__act"><a class="btn btn--ghost" href="#/rituals">Back to your bath</a><button class="link" type="button" data-pilot-reset>Change my details</button></div></div>';
     } else {
       html += '<form class="pilot__card stock" id="pilot-form" novalidate><h2 class="label">' + esc(B.cartName) + "</h2>" + summary +
         '<a class="btn btn--lg btn--block" href="' + esc(wa) + '" rel="noopener">Send it on WhatsApp</a><p class="or"><span>or</span></p>' +
@@ -357,7 +358,7 @@
   };
 
   views.missing = function () {
-    return { title: "Not found", html: '<section class="page-head wrap"><p class="label">Not found</p><h1 class="h-serif h-serif--xl">That page is not here.</h1>' + mascot("missing") + '<p><a class="more" href="#/">Choose your bath <span aria-hidden="true">→</span></a></p></section>' };
+    return { title: "Not found", html: '<section class="page-head wrap"><p class="label">Not found</p><h1 class="h-serif h-serif--xl">That page is not here.</h1>' + mascot("missing") + '<p><a class="more" href="#/rituals">Choose your bath <span aria-hidden="true">→</span></a></p></section>' };
   };
 
   /* ============================== chrome =============================== */
@@ -377,10 +378,6 @@
       '<div><p class="foot__wa-h">Questions about a product?</p>' +
       "<p>Scan to chat with the Ulo guide on WhatsApp, or tap " + '<a href="' + esc(href) + '" rel="noopener">' + esc(shown) + "</a>.</p></div></div>";
   }
-  /* "How to use" opens the chosen bath. */
-  function paintNav() {
-    document.querySelectorAll('[data-nav="ritual"]').forEach(function (a) { a.setAttribute("href", "#/ritual/" + (bath.box || BOXES[0].id)); });
-  }
   function paintChrome() {
     stockVarsForBrand();
     document.querySelectorAll("[data-ico]").forEach(function (el) { el.innerHTML = ICONS[el.getAttribute("data-ico")] || ""; });
@@ -389,7 +386,7 @@
     document.getElementById("notice").innerHTML = esc(notice[0]) + " <span>" + esc(notice[1] || "") + "</span>";
     document.getElementById("foot").innerHTML =
       '<div class="wrap foot__in"><div class="foot__brand">' + LOGO.lockup(B.name, B.triad) + '<p class="foot__tag">' + esc(B.tagline) + "</p></div>" +
-      '<nav class="foot__nav" aria-label="Footer"><a href="#/">Choose your bath</a><a href="#/ritual/thodi" data-nav="ritual">How to use</a><a href="#/ingredients">Ingredients</a><a href="#/story">Our story</a><a href="#/list">' + esc(L.cta) + "</a></nav>" + guideBlock() +
+      '<nav class="foot__nav" aria-label="Footer"><a href="#/">Home</a><a href="#/rituals">Rituals</a><a href="#/ingredients">Ingredients</a><a href="#/story">Our story</a><a href="#/list">' + esc(L.cta) + "</a></nav>" + guideBlock() +
       '<div class="foot__legal">' +
         "<p>" + esc(B.name) + "™ is a brand of " + esc(B.company) + " · " + esc(B.location) + ' · <a href="mailto:' + esc(B.email) + '">' + esc(B.email) + "</a></p>" +
         '<details class="foot__more"><summary>Disclaimer and credits</summary>' +
@@ -414,12 +411,12 @@
   }
   /* Links from the old shop and product pages still land somewhere sensible. */
   function redirect(r) {
-    if (r.name === "shop" || r.name === "rituals" || r.name === "bath") return "#/";
+    if (r.name === "shop" || r.name === "bath") return "#/rituals";
     if (r.name === "pilot") return "#/list";
-    if (r.name === "ritual" && !ritual(r.arg)) return "#/";
+    if (r.name === "ritual" && !ritual(r.arg)) return "#/rituals";
     if (r.name === "product") {
       var has = D.rituals.filter(function (x) { return productsOf(x).some(function (p) { return p.id === r.arg; }); })[0];
-      return has ? "#/ritual/" + has.id : "#/";
+      return has ? "#/ritual/" + has.id : "#/rituals";
     }
     return null;
   }
@@ -435,21 +432,32 @@
     var view = (views[r.name] || views.missing)(r.arg);
     main.innerHTML = view.html;
     main.className = "view view--" + (views[r.name] ? r.name : "missing");
-    document.body.classList.toggle("has-bathbar", r.name === "home");
+    document.body.classList.toggle("has-bathbar", !!main.querySelector(".bathbar"));
+    var section = r.name === "ritual" ? "rituals" : r.name;
     document.title = view.title.indexOf(B.name) === 0 ? view.title : view.title + " — " + B.name;
     document.querySelectorAll(".top__nav [data-nav], .tabs [data-nav]").forEach(function (a) {
       var nav = a.getAttribute("data-nav");
-      if (nav === r.name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (nav === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    paintNav();
     watchReveal();
     if (!keepScroll && lastPath !== r.path) {
-      window.scrollTo(0, 0);
+      /* Back returns to where the visitor was; a new page starts at the top. */
+      window.scrollTo(0, (history.state && history.state.y) || 0);
       if (lastPath !== null) main.focus({ preventScroll: true });
     }
     lastPath = r.path;
     if (r.anchor) setTimeout(function () { scrollToId(r.anchor); }, 30);
+    atGate();
   }
+  /* On the gate itself the phone tabs stay out of the way. */
+  function atGate() { document.body.classList.toggle("at-gate", parse().name === "home" && window.pageYOffset < window.innerHeight * 0.4); }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  var yTimer;
+  window.addEventListener("scroll", function () {
+    atGate();
+    clearTimeout(yTimer);
+    yTimer = setTimeout(function () { history.replaceState({ y: window.pageYOffset }, ""); }, 120);
+  }, { passive: true });
 
   document.addEventListener("submit", function (e) {
     if (e.target.id !== "pilot-form") return;
@@ -469,7 +477,7 @@
     try { localStorage.removeItem(PILOT_KEY); } catch (err) { /* ignore */ }
     render(true);
   });
-  window.addEventListener("hashchange", function () { render(false); });
+  window.addEventListener("hashchange", function () { clearTimeout(yTimer); render(false); });
   window.addEventListener("storage", function (e) {
     if (e.key === BATH_KEY) { bath = loadBath(); render(true); }
   });
