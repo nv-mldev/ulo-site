@@ -2,7 +2,7 @@
    Colours and patterns are Indian: marigold toran, temple (saree) border,
    block-print dots, arched doorways. All drawn here; --c is a ritual's colour. */
 :root {
-  --maroon: #5c0f2e; --rani: #a8125a; --sindoor: #b4271c; --marigold: #f6a609; --haldi: #ffd45c;
+  --maroon: #5c0f2e; --rani: #7a1433; --sindoor: #b4271c; --marigold: #f6a609; --haldi: #ffd45c;
   --peacock: #005f66; --indigo: #26337a; --cream: #fdf1d6; --ink-warm: #2a1410;
   --ground: #fdf1d6; --ground-2: #fff8e8;
   /* small temple points, as on a saree border */
@@ -121,18 +121,20 @@ body.at-gate .tabs { visibility: hidden; }
 /* Rajasthan: the jharokha arch on the gate and the doors */
 .gate__arch, .door { position: relative; isolation: isolate; border: 0; outline: 0; border-radius: 0; background: var(--marigold); -webkit-mask: var(--jharokha); mask: var(--jharokha); }
 .gate__arch::before, .door::before { content: ""; position: absolute; inset: 6px; z-index: -1; -webkit-mask: var(--jharokha); mask: var(--jharokha); }
-.gate__arch::before { background: linear-gradient(180deg, var(--rani), #7c0f45); }
+.gate__arch::before { background: #fbf6e9; }
+.gate__arch { background: #c99a2e; color: var(--maroon); }
+.gate__arch .gate__name { color: #9a6c0c; }
+.gate__arch .gate__line { color: var(--ink-warm); }
+.gate .gate__arch .gate__in { background: var(--maroon); color: var(--cream); border-color: var(--maroon); }
+.gate { position: relative; padding-bottom: 34px; }
+.gate::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: #fbf6e9 url("../images/art/kasavu.svg") repeat-x; }
 .door::before { background: var(--c) var(--buti); }
 .gate__arch { padding: 104px 24px 32px; }
 .door { padding-top: 110px; }
 .door:focus-visible { -webkit-mask: none; mask: none; outline: 3px solid var(--haldi); }
 
-/* Kerala: off-white and gold kasavu */
-.path--began { background: #fbf6e9; color: var(--ink-warm); padding-block: 92px; }
-.path--began::before, .path--began::after { content: ""; position: absolute; left: 0; right: 0; height: 34px; background: url("../images/art/kasavu.svg") repeat-x; transform: none; }
-.path--began::before { top: 0; }
-.path--began::after { bottom: 0; transform: scaleY(-1); }
-.path--began .path__fig img { border-color: #b8861b; border-radius: 4px; }
+.path--began::before { display: none; }
+.path--began .path__fig img { border-color: var(--maroon); }
 
 /* Tamil Nadu: a row of kolam on the ritual section */
 .path--need { background: var(--peacock); padding-block: 110px; }
