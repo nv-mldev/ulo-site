@@ -27,12 +27,11 @@ nav{display:flex;gap:18px;font-size:16px}
 #arrive .word{font:200 clamp(66px,17vw,104px)/1 Jost,sans-serif;letter-spacing:.2em;margin-right:-.2em}
 #arrive h1{font-size:clamp(28px,6vw,40px);margin:14px 0 10px}
 #arrive .mean{color:#dccdb4;margin-bottom:22px}
-#in{background:#ffc83d}
-#door{display:block;width:min(100%,520px,50svh);height:auto;margin-top:auto;overflow:visible}
-#leaf{transform-origin:262px 0;transform:scaleX(.62);transition:transform 1s ease-in-out}
-#spill{transform-origin:200px 268px;animation:breathe 9s ease-in-out infinite;transition:transform 1s}
-.open #leaf{transform:scaleX(.12)}.open #spill{animation:none;transform:scaleX(1.7)}
-@keyframes breathe{50%{opacity:.72}}
+#front{position:relative;width:min(100%,520px,50svh);margin-top:auto}#in{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:1;background:#ffc83d;white-space:nowrap;padding:0 20px;box-shadow:0 6px 18px #0009;transition:opacity .3s}.open #in{opacity:0;pointer-events:none}#lf,#leaf{cursor:pointer}
+#door{display:block;width:100%;height:auto;overflow:visible}
+#lf,#leaf{transform-origin:262px 0;transition:transform 1s ease-in-out}
+#spill{transform-origin:195px 268px;opacity:0;transform:scaleX(.2);transition:transform 1s,opacity 1s}
+#lf{transform-origin:128px 0}.open #lf,.open #leaf{transform:scaleX(.12)}.open #spill{opacity:1;transform:scaleX(1.7)}
 
 
 #welcome{background:linear-gradient(#efe2c6,#e6cd9f 58%,#dcb27a);display:flex;flex-direction:column;align-items:center;padding:clamp(20px,4vh,46px) 20px 0;min-height:max(calc(var(--top) - 94px),600px)}
@@ -123,5 +122,30 @@ nav a.go-rituals{background:#ffc83d;color:var(--wood);border-radius:22px;padding
 header nav{align-items:center}
 @media(max-width:420px){header nav{gap:12px;font-size:15px}nav a.go-rituals{padding:0 13px}.logo{font-size:22px}}
 
-@media(max-width:600px){#door{width:min(112%,56svh);flex:none}}
-@media(min-width:601px){#door{width:min(100%,520px,46svh)}}
+@media(max-width:600px){#front{width:min(112%,56svh);flex:none}}
+@media(min-width:601px){#front{width:min(100%,520px,46svh)}}
+/* the edition's name above the two baths and on each bath */
+#rituals .ask h2 .ml{font-size:.6em}
+#rituals .ask p.ed{margin:2px auto 0;color:#ffc83d;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+#v-bath .pool p.ed{position:relative;margin:18px 0 4px;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+/* share the spare height above the name and above the roof */
+#arrive .word{margin-top:auto}
+/* garden life */
+.flit{animation:flit 7s ease-in-out infinite}.hop{animation:hop 5s ease-in-out infinite}.flap{animation:flap .7s ease-in-out infinite}
+@keyframes flit{25%{transform:translate(14px,-9px)}50%{transform:translate(-4px,6px)}75%{transform:translate(-12px,-6px)}}
+@keyframes hop{0%,82%,100%{transform:none}88%{transform:translateY(-6px)}}
+@keyframes flap{50%{transform:scaleX(.55)}}
+.tail{transform-box:fill-box;transform-origin:0 100%;animation:tail 3.5s ease-in-out infinite}.wag{animation-duration:.9s}
+@keyframes tail{50%{transform:rotate(9deg)}}
+/* walking in through the door */
+#front{transform-origin:50% 51.8%}
+#arrive.walk #front{transform:scale(7);transition:transform 1.3s cubic-bezier(.55,0,.8,.4)}
+#arrive>:not(#front){transition:opacity .5s}#arrive.walk>:not(#front){opacity:0}
+#through{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;background:radial-gradient(circle,#fbe2a6,#efe2c6);transition:opacity .9s}
+#through.on{opacity:1;transition:opacity .6s}
+#welcome.enter>*{animation:enter 1.4s ease-out both}
+@keyframes enter{from{opacity:0;transform:scale(.9)}}
+.peck{transform-box:fill-box;transform-origin:50% 100%;animation:peck 4s ease-in-out infinite}
+@keyframes peck{0%,70%,90%,100%{transform:none}80%{transform:rotate(10deg)}}
+@media(min-width:1100px){.pl{transform:translateX(-170px)}.pr{transform:translateX(170px)}}
+@media(min-width:1100px){.hen{transform:translateX(55px)}}
