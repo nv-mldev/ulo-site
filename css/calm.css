@@ -1,0 +1,9 @@
+/* Calmer palette: wood brown, off-white and kasavu gold; leaf for Thodi, amber for Akam. */
+/* Products: off-white groups with gold headings */
+.grp{color:var(--wood);background-color:var(--lime)}.grp h2{color:#7d5a0f;padding-bottom:6px;border-bottom:2px solid var(--brass)}
+.grp li+li{border-top-color:#b3a389}.grp svg{background:var(--plaster)}
+/* Extras: no tints of their own */
+#v-more.m-kannaadi,#v-more.m-churul,#v-more.m-veru{background-color:var(--plaster)}
+/* Timeline in gold and brown */
+.stage li,.stage li:nth-child(n){--k:#b3a389}.stage li[aria-current]{--k:#7d5a0f}
+.stage li:not([aria-current])::before{color:var(--wood)}.stage li span{color:#7d5a0f}
