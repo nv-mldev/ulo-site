@@ -1,0 +1,24 @@
+/* Kerala borders and walls (trial). Drawn for ULO after each tradition, not traced.
+   To drop the trial, remove this file's <link> from index.html. */
+:root{--kasavu:#fbf6e9 url("../images/art/kasavu.svg") repeat-x left top/12px 17px;--mural:url("../images/art/mural.svg") repeat-x left top/32px 28px;--kalam:url("../images/art/pookkalam.svg")}
+
+/* borders: kasavu (gold on off-white) */
+header::after,#slow::after,#rituals .ask::after,.pool::after{content:"";position:absolute;left:0;right:0;height:17px;background:var(--kasavu);pointer-events:none}
+header::after{top:100%}
+#slow{padding-bottom:64px}#slow::after{bottom:0}
+#rituals .ask{border-bottom:0}#rituals .ask::after{bottom:-8px}
+.pool{border-bottom:0;padding-bottom:52px}.pool::after{bottom:0}
+footer::before{content:"";display:block;height:17px;background:var(--kasavu);margin-bottom:20px}
+.story h2::before{content:"";display:block;width:96px;height:17px;background:var(--kasavu);margin-bottom:14px}
+
+/* borders: mural frieze, where one room ends and the next begins */
+.end,.shelf{background-image:var(--mural);background-image:url("../images/art/mural.svg");background-repeat:repeat-x;background-position:left top;background-size:32px 28px;padding-top:58px}
+
+/* light walls: pookkalam at the edges */
+#v-bath,#v-more,#v-story,#v-ingredients,#v-products{background-image:var(--kalam),var(--kalam);background-repeat:repeat-y;background-position:left -235px top 420px,right -235px top 780px;background-size:320px 720px}
+#slow{background-image:var(--kalam),var(--kalam);background-repeat:no-repeat;background-position:left -220px top 20px,right -220px bottom 60px;background-size:330px}
+
+/* dark walls: wooden lattice */
+#arrive::before,.pool::before{content:"";position:absolute;inset:0;background:url("../images/art/azhi.svg");pointer-events:none}
+.pool>*{position:relative}
+#arrive::after{content:"";position:absolute;left:0;right:0;top:17px;height:28px;background:var(--mural)}
