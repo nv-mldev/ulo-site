@@ -80,7 +80,7 @@ nav{display:flex;gap:18px;font-size:16px}
 .step>svg{width:72px;height:72px;border-radius:50%;background:var(--d)}
 .thodi{--c:var(--green);--d:#e9eccb}.akam{--c:var(--amber);--d:#e9bd7c}
 .step h3{font-weight:400;font-size:27px;line-height:1.2}.step .ui{color:var(--c);font-weight:500;font-size:16px}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:16px;text-decoration:underline;text-underline-offset:4px;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:8px;font-size:20px}[open]>summary::after{content:"–"}
+summary{cursor:pointer;display:block;min-height:44px;padding:11px 0;line-height:1.4;font-size:16px;text-decoration:underline;text-underline-offset:4px;list-style:none}summary::-webkit-details-marker{display:none}[open]>summary::after{content:"−";display:inline-block;margin-left:10px;font-size:20px;line-height:1}
 details p{margin-bottom:12px}
 .steps>p{padding-top:20px;font-size:16px}.say{margin-top:6px}
 
@@ -93,7 +93,7 @@ details p{margin-bottom:12px}
 .row h3{font-weight:400;font-size:19px;line-height:1.2}.row p{font-size:15px;line-height:1.35;margin:6px 0 12px;color:#e8dcc6}
 .row .top{display:flex;flex-direction:column;align-items:center;min-height:166px}.row a{display:block;color:inherit;text-decoration:none}.row u{font-size:16px;margin-top:auto;padding-bottom:14px}.row p{margin-bottom:6px!important}
 .row button{min-height:44px;width:100%;max-width:120px;border-radius:22px;border:1.5px solid var(--brass);background:none;color:var(--lime);font-size:16px;cursor:pointer}.row button[aria-pressed=true]{background:var(--brass);color:var(--wood);font-weight:500}
-.shelf details{max-width:560px;margin:18px auto 0;text-align:left;padding:0 8px}.shelf summary{justify-content:center}.shelf details h3{font-weight:500;margin-top:12px}
+.shelf details{max-width:560px;margin:18px auto 0;text-align:left;padding:0 8px}.shelf summary{text-align:center}.shelf details h3{font-weight:500;margin-top:12px}
 .end{text-align:center;padding:48px 20px 56px}.end h2{font-size:32px;margin-bottom:10px}.end p{margin-bottom:22px}.end .btn{background:var(--c);color:var(--lime)}.end>a:last-child{display:flex;width:max-content;margin:12px auto 0;align-items:center;min-height:44px;font-size:17px}
 
 
