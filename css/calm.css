@@ -10,3 +10,12 @@
 /* the recoloured mural band, fetched afresh */
 .end,.shelf{background-image:url("../images/art/mural.svg?v=2"),var(--kalam),var(--kalam)}.shelf{background-image:url("../images/art/mural.svg?v=2"),url("../images/art/azhi.svg")}
 #arrive::after{background-image:url("../images/art/mural.svg?v=2")}
+
+/* Thodi and Akam as a pair: sage and clay, equally dark and equally soft */
+.half.t{background:linear-gradient(#66775a,#3d4c36 calc(100% - var(--lb)),#2e3a29 calc(100% - var(--lb)),#242e20)}
+.half.a{background:linear-gradient(#8e6a54,#5c4032 calc(100% - var(--lb)),#463025 calc(100% - var(--lb)),#37251d)}
+.thodi .pool{background:linear-gradient(#66775a,#3d4c36 292px,#2e3a29 292px,#242e20)}
+.akam .pool{background:linear-gradient(#8e6a54,#5c4032 292px,#463025 292px,#37251d)}
+.thodi{--c:#3f5335;--d:#eceddd}.akam{--c:#754631;--d:#f2e4d6}
+.t .btn{background:#b3bf98}.a .btn{background:#d8ac8a}
+#v-bath.thodi{background-color:#e4e6d5}#v-bath.akam{background-color:#eedfce}
