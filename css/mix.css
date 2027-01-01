@@ -1,0 +1,14 @@
+/* Trial: Kerala as the base, plus one motif from each of seven other states, each in one place. */
+/* Tamil Nadu: kolam above the choice of baths */
+#rituals .ask::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:url("../images/art/kolam.svg") repeat-x center/26px;opacity:.7}
+/* Bengal: alpona behind each bath's name */
+.pool #bn{background:url("../images/art/alpona.svg") center/200px no-repeat}
+/* Bihar: Madhubani under each bath's picture wall */
+.pool::after{height:24px;background:url("../images/art/madhubani.svg") repeat-x center/80px 24px}
+/* Punjab: phulkari over the extras */
+.shelf{background-image:url("../images/art/phulkari.svg");background-size:22px;padding-top:50px}
+/* Maharashtra: Warli figures, and Gujarat: ajrakh, in the footer */
+footer{background-image:url("../images/art/ajrakh.svg")}
+footer::after{content:"";display:block;height:70px;margin-top:18px;background:url("../images/art/warli.svg") repeat-x center/auto 70px}
+/* Rajasthan: jharokha arch around the founders */
+.team img{border-radius:0;--j:url("../images/art/jharokha.svg") top/100% 35% no-repeat,linear-gradient(#000 0 0) bottom/100% 66% no-repeat;-webkit-mask:var(--j);mask:var(--j)}
