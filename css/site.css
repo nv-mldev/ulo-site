@@ -182,3 +182,6 @@ footer nav{gap:0 18px}.ing{--c:#7a6a50}#rituals .ask p{text-wrap:balance}
 .team figure,.pets figure{margin:0}.team img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
 .pets svg{width:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .team b,.pets b{display:block;font-weight:500}.team figcaption,.pets figcaption{font-size:14px;line-height:1.35}
+
+/* more room for the Neeraattu heading */
+#rituals{padding-top:210px;height:calc(var(--top) + 0px);min-height:700px}#rituals .ask{height:210px;padding:14px 0}#rituals::after{top:210px}
