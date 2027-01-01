@@ -22,3 +22,10 @@ footer::before{content:"";display:block;height:17px;background:var(--kasavu);mar
 #arrive::before,.pool::before{content:"";position:absolute;inset:0;background:url("../images/art/azhi.svg");pointer-events:none}
 .pool>*{position:relative}
 #arrive::after{content:"";position:absolute;left:0;right:0;top:17px;height:28px;background:var(--mural)}
+
+/* design on the remaining backgrounds: pookkalam on light, wooden lattice on dark */
+#welcome{background:var(--kalam) left -170px top 240px/330px no-repeat,var(--kalam) right -170px top 90px/330px no-repeat,linear-gradient(#efe2c6,#e6cd9f 58%,#dcb27a)}
+.end{background-image:url("../images/art/mural.svg"),var(--kalam),var(--kalam);background-repeat:repeat-x,no-repeat,no-repeat;background-position:left top,left -160px bottom -60px,right -160px top 20px;background-size:32px 28px,320px,320px}
+.shelf{background-image:url("../images/art/mural.svg"),url("../images/art/azhi.svg");background-repeat:repeat-x,repeat;background-size:32px 28px,36px}
+header,footer,.grp,#rituals .ask{background-image:url("../images/art/azhi.svg")}
+.half::before{content:"";position:absolute;inset:0;background:url("../images/art/azhi.svg");pointer-events:none}
