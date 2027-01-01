@@ -7,3 +7,6 @@
 /* Timeline in gold and brown */
 .stage li,.stage li:nth-child(n){--k:#b3a389}.stage li[aria-current]{--k:#7d5a0f}
 .stage li:not([aria-current])::before{color:var(--wood)}.stage li span{color:#7d5a0f}
+/* the recoloured mural band, fetched afresh */
+.end,.shelf{background-image:url("../images/art/mural.svg?v=2"),var(--kalam),var(--kalam)}.shelf{background-image:url("../images/art/mural.svg?v=2"),url("../images/art/azhi.svg")}
+#arrive::after{background-image:url("../images/art/mural.svg?v=2")}
